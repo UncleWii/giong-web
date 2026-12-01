@@ -137,5 +137,20 @@
         "label": "Đặt mẫu thử"
       }
     ]
+  },
+  "meta": {
+    "title": "Cung cấp sỉ — Ngựa Ô",
+    "description": "Ngựa Ô: giải pháp cà phê sỉ chuyên nghiệp cho F&B. Robusta Bảo Lâm & Arabica Cầu Đất rang mộc, đóng gói 1kg, MOQ từ 3kg."
+  },
+  "ui": {
+    "statsAria": "Chính sách cung cấp",
+    "spec": {
+      "notes": "Key notes",
+      "roast": "Độ rang",
+      "brew": "Pha chế",
+      "fit": "Phù hợp"
+    },
+    "galleryAria": "Hành trình hạt cà phê Ngựa Ô",
+    "close": "Đóng"
   }
 }

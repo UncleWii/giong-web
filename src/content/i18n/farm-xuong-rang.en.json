@@ -1,0 +1,99 @@
+{
+ "hero": {
+  "image": "dilinh-ngay1-4",
+  "eyebrow": "Farm & roastery",
+  "title": "Where every cup of coffee begins",
+  "subtitle": "To serve coffee at its best, Gióng sticks to a closed and transparent supply chain. Instead of buying and reselling, we control the whole process ourselves, from the renowned Arabica farms of Cầu Đất to our roasteries, so that every bean meets a premium standard."
+ },
+ "chain": {
+  "ribbon": "Farm to Cup",
+  "title": "Farm to cup, with no middlemen",
+  "image": "giongfarm-231",
+  "steps": [
+   {
+    "name": "Growing",
+    "text": "Gióng manages and develops Arabica growing areas in Cầu Đất, one of Vietnam’s most celebrated coffee lands, with an ideal climate and soil. The trees are grown in harmony with nature to keep the true character of the land."
+   },
+   {
+    "name": "Harvesting",
+    "text": "The coffee is picked by hand, selecting only ripe cherries at their peak. That is the foundation of quality."
+   },
+   {
+    "name": "Processing",
+    "text": "After harvest, the coffee goes through a closed, closely controlled process that preserves its distinctive flavour and meets our High-quality Vietnamese Coffee standard."
+   },
+   {
+    "name": "Roasting",
+    "text": "The green beans go straight to our roasteries in Nha Trang and Thủ Dầu Một, where they are roasted on Giesen machines with a dedicated roast profile for each coffee."
+   },
+   {
+    "name": "In your cup",
+    "text": "Freshly roasted beans reach Gióng cafés to be brewed your way (phin, V60 or espresso), or are packed for you to brew at home."
+   }
+  ]
+ },
+ "station": {
+  "ribbon": "Our farm",
+  "images": [
+   {
+    "file": "Giong-cafe-nongtrai1.jpg",
+    "alt": "Gióng Station coffee farm"
+   },
+   {
+    "file": "Giong-caphe-nongtrai2.jpg",
+    "alt": "Coffee trees at Gióng Station"
+   },
+   {
+    "file": "Giong-caphe-nongtrai3.jpg",
+    "alt": "Coffee cherries at Gióng Station"
+   }
+  ],
+  "text": "This is the heart of our supply, farmed organically. It is also Gióng’s research and development station for coffee varieties, farming techniques and processing methods.",
+  "locations": [
+   "Trạm Hành, Đà Lạt, Lâm Đồng"
+  ]
+ },
+ "roastery": {
+  "ribbon": "Our roasteries",
+  "image": "home-xuong-rang",
+  "text": "To unlock each coffee’s own flavour, green beans go straight to our roasteries in Nha Trang and Thủ Dầu Một. Our roasters master every roast profile on premium Giesen machines, backed by ISO 22000:2018 and FDA certification.",
+  "text2": "Beyond daily roasting, this is where Gióng researches and develops roast profiles to draw out the hidden notes in Vietnamese coffee.",
+  "locations": [
+   "15 Trần Hưng Đạo, Nha Trang, Khánh Hòa",
+   "170 Lê Hồng Phong, Phú Lợi, Ho Chi Minh City"
+  ],
+  "certs": [
+   {
+    "image": "badge-iso",
+    "alt": "Eco Gióng JSC ISO 22000:2018 certificate",
+    "caption": "ISO 22000:2018"
+   },
+   {
+    "image": "badge-fda",
+    "alt": "Eco Gióng JSC FDA registration",
+    "caption": "FDA Registered"
+   }
+  ]
+ },
+ "cta": {
+  "label": "Explore Gióng coffee",
+  "href": "/san-pham"
+ },
+ "cta2": {
+  "label": "Wholesale quote for your café",
+  "href": "/ngua-o#lien-he"
+ },
+ "alts": {
+  "roastery": "Gióng roastery with Giesen roasting machines",
+  "chain": "Hand-picking coffee at Gióng’s farm",
+  "places": "Locations"
+ },
+ "storyLink": {
+  "label": "Read the Gióng story",
+  "href": "/cau-chuyen-giong"
+ },
+ "meta": {
+  "title": "Farm to cup – Vietnamese coffee farm & roastery",
+  "description": "Follow Gióng coffee from farm to cup: Arabica farms in Cầu Đất and Đà Lạt, hand harvesting, processing, roasting on Giesen machines in Nha Trang and Thủ Dầu Một, then brewed in our cafés."
+ }
+}

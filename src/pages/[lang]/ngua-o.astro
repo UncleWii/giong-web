@@ -1,0 +1,11 @@
+---
+import WholesalePage from "../../components/pages/WholesalePage.astro";
+
+export function getStaticPaths() {
+  return (["en", "ko"] as const).map((lang) => ({ params: { lang }, props: { lang } }));
+}
+
+const { lang } = Astro.props;
+---
+
+<WholesalePage lang={lang} />

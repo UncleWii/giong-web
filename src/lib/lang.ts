@@ -17,10 +17,25 @@ export const storeLangPaths: Record<string, Record<Lang, string>> = {
     en: "/en/cua-hang/hoi-an/",
     ko: "/ko/cua-hang/hoi-an/",
   },
+  "ha-noi-hang-thung": {
+    vi: "/cua-hang/ha-noi-hang-thung/",
+    en: "/en/cua-hang/hang-thung/",
+    ko: "/ko/cua-hang/hang-thung/",
+  },
+  "sai-gon-nguyen-du": {
+    vi: "/cua-hang/sai-gon-nguyen-du/",
+    en: "/en/cua-hang/57-nguyen-du/",
+    ko: "/ko/cua-hang/57-nguyen-du/",
+  },
+  "sai-gon-diamond-plaza": {
+    vi: "/cua-hang/sai-gon-diamond-plaza/",
+    en: "/en/cua-hang/diamond-plaza/",
+    ko: "/ko/cua-hang/diamond-plaza/",
+  },
 };
 
 /** Trang có đường dẫn giống nhau ở cả 3 ngôn ngữ (chỉ thêm /en, /ko phía trước). */
-const SAME_PATH = [/^\/menu\/$/, /^\/cau-chuyen-giong\/$/, /^\/san-pham\/$/, /^\/san-pham\/[^/]+\/$/];
+const SAME_PATH = [/^\/$/, /^\/farm-xuong-rang\/$/, /^\/cua-hang\/$/, /^\/ngua-o\/$/, /^\/menu\/$/, /^\/cau-chuyen-giong\/$/, /^\/san-pham\/$/, /^\/san-pham\/[^/]+\/$/];
 
 const withSlash = (p: string) => (p.endsWith("/") ? p : `${p}/`);
 

@@ -4,9 +4,10 @@ import type { BestSellerSlide } from "../lib/best-sellers";
 
 interface Props {
   slides: BestSellerSlide[];
+  text: { bag: string; prev: string; next: string; pause: string; play: string };
 }
 
-const { slides } = Astro.props;
+const { slides, text } = Astro.props;
 
 const shapes = [
   "M421 74c62 38 109 112 101 187-9 76-72 154-143 203-70 49-148 69-221 38C85 470 38 389 50 313c12-77 83-141 154-194 70-53 156-86 217-45Z",
@@ -73,7 +74,7 @@ const slicesGeometry = Array.from({ length: N }, (_, i) => {
           <figure class="ps__bag" data-ps-bag data-active={i === 0 ? "true" : "false"}>
             <div class="ps__bag-tilt">
               <div class="ps__bag-move" data-ps-move>
-                <div class="ps__box" data-ps-spin role="img" aria-label={`Gói cà phê ${s.name}`}>
+                <div class="ps__box" data-ps-spin role="img" aria-label={text.bag.replace("{name}", s.name)}>
                   <div class="ps__front">
                     {slicesGeometry.map((g) => (
                       <div
@@ -123,14 +124,14 @@ const slicesGeometry = Array.from({ length: N }, (_, i) => {
     </div>
 
     <div class="ps__nav">
-      <button type="button" class="ps__arrow" data-ps-prev aria-label="Sản phẩm trước">
+      <button type="button" class="ps__arrow" data-ps-prev aria-label={text.prev}>
         <svg width="22" height="14" viewBox="0 0 22 14" fill="none" aria-hidden="true"><path d="M21 7H1M1 7L7 1M1 7L7 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
       </button>
-      <button type="button" class="ps__arrow ps__toggle" data-ps-toggle aria-label="Tạm dừng tự chuyển" aria-pressed="false">
+      <button type="button" class="ps__arrow ps__toggle" data-ps-toggle aria-label={text.pause} data-label-pause={text.pause} data-label-play={text.play} aria-pressed="false">
         <svg class="ps__icon-pause" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.6" height="12" rx="1" fill="currentColor" /><rect x="9.4" y="2" width="3.6" height="12" rx="1" fill="currentColor" /></svg>
         <svg class="ps__icon-play" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.2v11.6L13.6 8 4 2.2Z" fill="currentColor" /></svg>
       </button>
-      <button type="button" class="ps__arrow" data-ps-next aria-label="Sản phẩm kế tiếp">
+      <button type="button" class="ps__arrow" data-ps-next aria-label={text.next}>
         <svg width="22" height="14" viewBox="0 0 22 14" fill="none" aria-hidden="true"><path d="M1 7H21M21 7L15 1M21 7L15 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
       </button>
     </div>
@@ -268,7 +269,7 @@ const slicesGeometry = Array.from({ length: N }, (_, i) => {
 
     const renderToggle = () => {
       toggle.setAttribute("aria-pressed", String(!playing));
-      toggle.setAttribute("aria-label", playing ? "Tạm dừng tự chuyển" : "Tiếp tục tự chuyển");
+      toggle.setAttribute("aria-label", (playing ? toggle.dataset.labelPause : toggle.dataset.labelPlay) ?? "");
       toggle.classList.toggle("is-paused", !playing);
     };
     toggle.addEventListener("click", () => {

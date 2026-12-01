@@ -1,4 +1,4 @@
-// Nhận form "Yêu cầu báo giá cà phê sỉ" (trang /ngua-o) và gửi email về hộp thư của Gióng.
+// Nhận form "Yêu cầu báo giá cà phê sỉ" (trang /ngua-o, /en/ngua-o, /ko/ngua-o) và gửi email về hộp thư của Gióng.
 // Chạy trên Vercel Functions (gói free), gửi email qua Resend (gói free: 100 thư/ngày).
 //
 // Biến môi trường (đặt ở Vercel > Settings > Environment Variables, KHÔNG ghi vào mã nguồn):
@@ -19,6 +19,7 @@ const FIELDS = [
   ["region", "Khu vực", 120],
   ["need", "Nhu cầu", 40],
   ["use", "Loại hình sử dụng", 150],
+  ["lang", "Ngôn ngữ trang khách điền", 20],
 ];
 
 // Giới hạn tạm thời theo IP (chỉ có tác dụng trong cùng một lần máy chủ đang chạy).

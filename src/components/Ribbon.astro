@@ -7,11 +7,13 @@ interface Props {
 
 const { text } = Astro.props;
 const frame = images["khung-farm-to-cup"];
+// Chữ Hàn rộng gần gấp đôi chữ Latin → tính 2 ký tự để không tràn khung.
+const chars = Math.max(text.length + (text.match(/[\uac00-\ud7a3]/g)?.length ?? 0), 1);
 ---
 
 <div class="ribbon">
   <img src={frame.src} class="ribbon__frame" alt="" />
-  <span class="font-wordmark ribbon__text" style={`--chars:${Math.max(text.length, 1)}`}>{text}</span>
+  <span class="font-wordmark ribbon__text" style={`--chars:${chars}`}>{text}</span>
 </div>
 
 <style>

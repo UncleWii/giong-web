@@ -36,6 +36,29 @@
    "imageAlt": "Menu thức uống Gióng 2026: Cà phê (Cà phê Ta 100% Robusta, Cà phê Bạn 100% Arabica, đá xay, cà phê ủ lạnh), Trà, Trà sữa, Bình trà, Artisan Menu chọn hạt và dụng cụ pha, đồ uống khác và topping. Giá tính theo đơn vị nghìn đồng, đã gồm VAT.",
    "open": "Xem menu kích thước đầy đủ",
    "find": "Tìm quán gần bạn"
+  },
+  "home": {
+   "metaTitle": "Gióng",
+   "metaDescription": "Gióng rang và pha cà phê Việt chất lượng cao, phục vụ bạn trong không gian trải nghiệm văn hoá.",
+   "subtitle": "Đội ngũ Gióng rang và pha cà phê Việt chất lượng cao, phục vụ bạn trong không gian trải nghiệm văn hoá.",
+   "splashAria": "Giới thiệu Gióng",
+   "skip": "Bỏ qua"
+  },
+  "spin": {
+   "bag": "Gói cà phê {name}",
+   "prev": "Sản phẩm trước",
+   "next": "Sản phẩm kế tiếp",
+   "pause": "Tạm dừng tự chuyển",
+   "play": "Tiếp tục tự chuyển",
+   "weight": "250 gram / túi",
+   "altitude": "Độ cao {v}",
+   "process": "Sơ chế: Tự nhiên",
+   "notes": "Vị: {v}",
+   "view": "Xem {name}",
+   "desc": {
+    "giong-gia": "Robusta blend từ vùng Tây Nguyên, rang vừa – đậm, sơ chế tự nhiên. Đậm đà, êm và đầy đặn với vị sô-cô-la.",
+    "nang-can": "Arabica blend từ vùng Tây Nguyên, rang vừa – đậm, sơ chế tự nhiên. Nhẹ nhàng vị trái cây và caramel."
+   }
   }
  },
  "en": {
@@ -75,6 +98,29 @@
    "imageAlt": "Gióng 2026 drinks menu in Vietnamese and English: Vietnamese Robusta and Arabica coffee, ice blended, cold brew, tea, milk tea, tea pots, artisan phin and V60, other drinks and toppings. Prices in thousand VND, VAT included.",
    "open": "Open the full-size menu",
    "find": "Find a café near you"
+  },
+  "home": {
+   "metaTitle": "Gióng – High-quality Vietnamese coffee: cafés, beans & roastery",
+   "metaDescription": "Gióng roasts and brews high-quality Vietnamese coffee. Visit our cafés in Hanoi, Saigon, Hoi An and Nha Trang, or buy single-origin beans, farm to cup.",
+   "subtitle": "Gióng roasts and brews high-quality Vietnamese coffee, served in spaces that celebrate Vietnamese culture.",
+   "splashAria": "Welcome to Gióng",
+   "skip": "Skip"
+  },
+  "spin": {
+   "bag": "{name} coffee bag",
+   "prev": "Previous product",
+   "next": "Next product",
+   "pause": "Pause auto-play",
+   "play": "Resume auto-play",
+   "weight": "250 g per bag",
+   "altitude": "Altitude {v}",
+   "process": "Process: natural",
+   "notes": "Notes: {v}",
+   "view": "View {name}",
+   "desc": {
+    "giong-gia": "Robusta blend from the Central Highlands, medium-dark roast, natural process. Bold, smooth and full, with chocolate notes.",
+    "nang-can": "Arabica blend from the Central Highlands, medium-dark roast, natural process. Gentle notes of fruit and caramel."
+   }
   }
  },
  "ko": {
@@ -114,6 +160,29 @@
    "imageAlt": "Gióng 2026 음료 메뉴(베트남어·영어): 베트남 로부스타·아라비카 커피, 블렌디드, 콜드브루, 차, 밀크티, 티포트, 핀 드립·V60 핸드 브루, 기타 음료와 토핑. 가격 단위 1,000 VND, 부가세 포함.",
    "open": "메뉴 크게 보기",
    "find": "가까운 매장 찾기"
+  },
+  "home": {
+   "metaTitle": "Gióng(지옹) – 베트남 프리미엄 커피: 카페 · 원두 · 로스터리",
+   "metaDescription": "고품질 베트남 커피를 로스팅하고 내리는 Gióng. 하노이·호찌민·호이안·나트랑 카페와 싱글 오리진 원두, 농장에서 한 잔까지.",
+   "subtitle": "Gióng은 고품질 베트남 커피를 직접 로스팅하고 내려, 베트남 문화를 느낄 수 있는 공간에서 선보입니다.",
+   "splashAria": "Gióng 소개",
+   "skip": "건너뛰기"
+  },
+  "spin": {
+   "bag": "{name} 커피 패키지",
+   "prev": "이전 제품",
+   "next": "다음 제품",
+   "pause": "자동 넘김 멈추기",
+   "play": "자동 넘김 다시 시작",
+   "weight": "1봉 250g",
+   "altitude": "재배 고도 {v}",
+   "process": "가공: 내추럴",
+   "notes": "풍미: {v}",
+   "view": "{name} 보기",
+   "desc": {
+    "giong-gia": "중부 고원산 로부스타 블렌드, 미디엄 다크 로스팅, 내추럴 가공. 초콜릿 풍미의 진하고 부드러운 맛.",
+    "nang-can": "중부 고원산 아라비카 블렌드, 미디엄 다크 로스팅, 내추럴 가공. 과일과 카라멜의 은은한 풍미."
+   }
   }
  }
 }

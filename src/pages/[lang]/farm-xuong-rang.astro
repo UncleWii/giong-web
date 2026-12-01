@@ -1,0 +1,11 @@
+---
+import FarmPage from "../../components/pages/FarmPage.astro";
+
+export function getStaticPaths() {
+  return (["en", "ko"] as const).map((lang) => ({ params: { lang }, props: { lang } }));
+}
+
+const { lang } = Astro.props;
+---
+
+<FarmPage lang={lang} />

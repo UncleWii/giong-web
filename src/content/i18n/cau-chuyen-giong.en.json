@@ -44,5 +44,9 @@
  "cta": {
   "label": "Discover the Thiên Lý journey",
   "href": "/duong-thien-ly"
+ },
+ "farmLink": {
+  "label": "Our journey from farm to cup",
+  "href": "/farm-xuong-rang"
  }
 }

@@ -2,7 +2,15 @@
 import Ribbon from "./Ribbon.astro";
 import ProductSpin from "./ProductSpin.astro";
 import { images } from "../lib/images";
-import { bestSellerSlides } from "../lib/best-sellers";
+import { getBestSellerSlides } from "../lib/best-sellers";
+import type { Lang } from "../lib/lang";
+import ui from "../content/i18n/pages.json";
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = "vi" } = Astro.props;
 
 const badgeFrame = images["khung-best-seller"];
 ---
@@ -13,10 +21,10 @@ const badgeFrame = images["khung-best-seller"];
     <span class="best-sellers__badge-text">Best Seller</span>
   </div>
 
-  <ProductSpin slides={bestSellerSlides} />
+  <ProductSpin slides={getBestSellerSlides(lang)} text={ui[lang].spin} />
 
   <div class="best-sellers__ribbon">
-    <Ribbon text="Gióng - Farm to Cup" />
+    <Ribbon text={lang === "ko" ? "농장에서 한 잔까지" : "Gióng - Farm to Cup"} />
   </div>
 </section>
 

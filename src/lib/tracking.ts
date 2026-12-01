@@ -95,9 +95,17 @@ const REGIONS: [string, RegExp][] = [
   ["khanh_hoa", /\b(khanh hoa|nha trang|cam ranh)\b/],
   ["lam_dong", /\b(lam dong|da lat|dalat)\b/],
 ];
+// Khách trang tiếng Hàn gõ tên tỉnh thành bằng chữ Hàn.
+const REGIONS_KO: [string, RegExp][] = [
+  ["ho_chi_minh", /호치민|호찌민|사이공/],
+  ["ha_noi", /하노이/],
+  ["da_nang", /다낭|호이안/],
+  ["khanh_hoa", /나트랑|냐짱|깜라인/],
+  ["lam_dong", /달랏/],
+];
 const regionBucket = (raw: string) => {
   const s = slug(raw).replace(/_/g, " ");
-  return REGIONS.find(([, re]) => re.test(s))?.[0] ?? "khac";
+  return REGIONS.find(([, re]) => re.test(s))?.[0] ?? REGIONS_KO.find(([, re]) => re.test(raw))?.[0] ?? "khac";
 };
 
 function loadMetaPixel() {

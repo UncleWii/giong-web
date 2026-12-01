@@ -1,0 +1,160 @@
+{
+  "hero": {
+    "image": "giong-caphesi-vanphong",
+    "eyebrow": "원두 도매",
+    "title": "F&B · HORECA · 사무실을 위한 Ngựa Ô 도매 원두",
+    "subtitle": "자연 그대로의 로스팅: 코팅, 가향, 향료 없음. 3kg부터 도매가."
+  },
+  "intro": {
+    "ribbon": "Ngựa Ô 소개",
+    "title": "F&B · HORECA · 사무실을 위한 Ngựa Ô 도매 원두",
+    "image": "giong-caphesi",
+    "alt": "레스토랑, 호텔, 사무실을 위한 Ngựa Ô 도매 원두",
+    "paragraphs": [
+      "Eco Gióng 주식회사의 브랜드 Ngựa Ô는 카페, 레스토랑, 호텔, F&B, HORECA, 사무실에 원두를 도매 공급합니다.",
+      "바오럼(Bảo Lâm) 로부스타와 꺼우덧(Cầu Đất) 아라비카를 사용하며, 코팅이나 가향, 인공 향료 없이 원두 본연의 맛으로 로스팅합니다.",
+      "3kg부터 도매가가 적용되어 작은 카페부터 레스토랑, 호텔, 사무실, 커피를 꾸준히 사용하는 기업까지 다양한 규모에 맞습니다."
+    ],
+    "stats": [
+      {
+        "value": "자연 로스팅",
+        "label": "첨가물 없는 순수 로스팅"
+      },
+      {
+        "value": "코팅·가향 없음",
+        "label": "인공 향료 미사용"
+      },
+      {
+        "value": "3kg부터",
+        "label": "최소 주문량 — 가격 문의"
+      }
+    ],
+    "cta": "견적 문의",
+    "ctaHref": "#lien-he"
+  },
+  "gallery": [
+    {
+      "image": "giongfarm-217",
+      "alt": "Gióng 산지의 잘 익은 커피 체리",
+      "caption": "원료 산지"
+    },
+    {
+      "image": "dilinh-ngay1-38",
+      "alt": "커피 건조장",
+      "caption": "가공 · 건조"
+    },
+    {
+      "image": "home-xuong-rang",
+      "alt": "Gióng 로스터리의 Giesen 로스터",
+      "caption": "Giesen 로스팅"
+    }
+  ],
+  "catalog": {
+    "ribbon": "제품 안내",
+    "lines": [
+      {
+        "name": "Robusta Bảo Lâm",
+        "tag": "100% Robusta Bảo Lâm",
+        "notes": "다크 초콜릿",
+        "roast": "다크 로스팅 · 내추럴 · 800m",
+        "brew": "핀 드립 · 에스프레소",
+        "fit": "밀크 음료, 조식, 탕비실용. 풍미가 뚜렷해 표준화하기 쉽습니다.",
+        "image": "product-ngua-o-tui-si",
+        "alt": "Ngựa Ô 1kg 도매 원두: 바오럼 로부스타"
+      },
+      {
+        "name": "Arabica Cầu Đất",
+        "tag": "100% Arabica Cầu Đất",
+        "notes": "과일 · 카라멜",
+        "roast": "미디엄/다크 · 허니 · 워시드 · 1,400m",
+        "brew": "에스프레소",
+        "fit": "프리미엄 블랙 커피, 회의용, 부티크 호텔.",
+        "image": "product-ngua-o-tui-si",
+        "alt": "Ngựa Ô 1kg 도매 원두: 꺼우덧 아라비카"
+      }
+    ],
+    "cta": "샘플 신청",
+    "ctaHref": "#lien-he",
+    "imageCaption": "바오럼 로부스타와 꺼우덧 아라비카 모두 동일한 1kg 포장입니다."
+  },
+  "contact": {
+    "ribbon": "견적 문의",
+    "text": "전화, 이메일 또는 문의 양식으로 연락해 주세요. Ngựa Ô 팀이 레스토랑, 호텔, 사무실에 맞는 도매가(최소 주문 3kg)와 샘플을 안내해 드립니다.",
+    "hotline": "094 105 9999",
+    "hotlineTel": "+84941059999",
+    "email": "eco@ecogiong.com",
+    "formCta": "견적 요청하기"
+  },
+  "leadForm": {
+    "title": "원두 도매 견적 요청",
+    "description": "연락처를 남겨 주시면 Ngựa Ô 팀이 가격과 샘플에 대해 빠르게 연락드립니다.",
+    "endpoint": "https://formsubmit.co/ajax/quy.nn@ecogiong.com",
+    "subject": "Yêu cầu báo giá cà phê sỉ — Ngựa Ô",
+    "fields": {
+      "name": {
+        "label": "이름",
+        "placeholder": "홍길동"
+      },
+      "phone": {
+        "label": "전화번호",
+        "placeholder": "+82 10-0000-0000"
+      },
+      "email": {
+        "label": "이메일",
+        "placeholder": "you@company.com"
+      },
+      "company": {
+        "label": "업체명",
+        "placeholder": "카페, 레스토랑, 호텔, 회사 등"
+      },
+      "quantity": {
+        "label": "구매 수량",
+        "placeholder": "예: 월 5kg"
+      },
+      "region": {
+        "label": "지역",
+        "placeholder": "도시 / 지역"
+      }
+    },
+    "useLabel": "사용 용도",
+    "useOptions": [
+      "Kinh doanh (quán, nhà hàng, khách sạn...)",
+      "Văn phòng"
+    ],
+    "submitLabel": "요청 보내기",
+    "sendingLabel": "보내는 중…",
+    "successTitle": "문의해 주셔서 감사합니다!",
+    "successText": "요청이 정상적으로 접수되었습니다. Ngựa Ô 팀이 빠른 시일 내에 연락드리겠습니다.",
+    "errorText": "전송에 실패했습니다. 다시 시도하시거나 전화 또는 도매 Zalo(+84 94 105 9999)로 연락해 주세요.",
+    "needLabel": "문의 유형",
+    "needOptions": [
+      {
+        "value": "bao_gia",
+        "label": "도매 견적"
+      },
+      {
+        "value": "mau_thu",
+        "label": "샘플 신청"
+      }
+    ],
+    "useLabels": [
+      "사업용(카페, 레스토랑, 호텔 등)",
+      "사무실"
+    ]
+  },
+  "meta": {
+    "title": "베트남 원두 도매 – Ngựa Ô, 3kg부터",
+    "description": "카페·레스토랑·호텔·사무실을 위한 Ngựa Ô 도매 원두: 순수 로스팅한 바오럼 로부스타와 꺼우덧 아라비카, 1kg 포장, 최소 주문 3kg."
+  },
+  "ui": {
+    "statsAria": "공급 조건",
+    "spec": {
+      "notes": "향미",
+      "roast": "로스팅",
+      "brew": "추출 방식",
+      "fit": "추천 용도"
+    },
+    "galleryAria": "Ngựa Ô 원두의 여정",
+    "close": "닫기"
+  }
+}

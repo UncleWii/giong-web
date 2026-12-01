@@ -1,0 +1,160 @@
+{
+  "hero": {
+    "image": "giong-caphesi-vanphong",
+    "eyebrow": "Wholesale",
+    "title": "Ngựa Ô wholesale coffee for F&B, HORECA & offices",
+    "subtitle": "Naturally roasted: no coating, no marinating, no flavourings. Wholesale prices from 3 kg."
+  },
+  "intro": {
+    "ribbon": "About Ngựa Ô",
+    "title": "Ngựa Ô wholesale coffee for F&B, HORECA & offices",
+    "image": "giong-caphesi",
+    "alt": "Ngựa Ô wholesale coffee for restaurants, hotels and offices",
+    "paragraphs": [
+      "Ngựa Ô, a brand of Eco Gióng Joint Stock Company, supplies wholesale coffee to cafés, restaurants, hotels, F&B, HORECA and offices.",
+      "Our coffee is Bảo Lâm Robusta and Cầu Đất Arabica, naturally and purely roasted: no coating, no marinating and no artificial flavourings.",
+      "Wholesale prices apply from 3 kg, suiting operations of many sizes: small cafés, restaurants, hotels, offices and businesses that use coffee regularly."
+    ],
+    "stats": [
+      {
+        "value": "Naturally roasted",
+        "label": "Pure roast, nothing added"
+      },
+      {
+        "value": "No coating, no marinating",
+        "label": "No artificial flavourings"
+      },
+      {
+        "value": "From 3 kg",
+        "label": "MOQ, price on request"
+      }
+    ],
+    "cta": "Request a quote",
+    "ctaHref": "#lien-he"
+  },
+  "gallery": [
+    {
+      "image": "giongfarm-217",
+      "alt": "Ripe coffee cherries on the tree in Gióng’s growing region",
+      "caption": "Growing region"
+    },
+    {
+      "image": "dilinh-ngay1-38",
+      "alt": "Coffee drying yard",
+      "caption": "Processing & drying"
+    },
+    {
+      "image": "home-xuong-rang",
+      "alt": "Roasting coffee on a Giesen machine at Gióng’s roastery",
+      "caption": "Giesen roasting"
+    }
+  ],
+  "catalog": {
+    "ribbon": "Our products",
+    "lines": [
+      {
+        "name": "Robusta Bảo Lâm",
+        "tag": "100% Robusta Bảo Lâm",
+        "notes": "Dark chocolate",
+        "roast": "Dark roast · Natural · 800m",
+        "brew": "Phin & espresso",
+        "fit": "Milk drinks, breakfast, pantry: bold flavour, easy to standardise.",
+        "image": "product-ngua-o-tui-si",
+        "alt": "Ngựa Ô 1 kg wholesale coffee bag: Bảo Lâm Robusta"
+      },
+      {
+        "name": "Arabica Cầu Đất",
+        "tag": "100% Arabica Cầu Đất",
+        "notes": "Fruit & caramel",
+        "roast": "Medium/dark · Honey & washed · 1,400m",
+        "brew": "Espresso",
+        "fit": "Premium black coffee, meetings and boutique hospitality.",
+        "image": "product-ngua-o-tui-si",
+        "alt": "Ngựa Ô 1 kg wholesale coffee bag: Cầu Đất Arabica"
+      }
+    ],
+    "cta": "Order a sample",
+    "ctaHref": "#lien-he",
+    "imageCaption": "The same 1 kg bag is used for both lines: Bảo Lâm Robusta and Cầu Đất Arabica."
+  },
+  "contact": {
+    "ribbon": "Get a quote",
+    "text": "Call, email or send a request. The Ngựa Ô team will advise on wholesale pricing (minimum order 3 kg) and samples that suit your restaurant, hotel or office.",
+    "hotline": "094 105 9999",
+    "hotlineTel": "+84941059999",
+    "email": "eco@ecogiong.com",
+    "formCta": "Send a quote request"
+  },
+  "leadForm": {
+    "title": "Wholesale coffee quote request",
+    "description": "Leave your details and the Ngựa Ô team will contact you about pricing and samples as soon as possible.",
+    "endpoint": "https://formsubmit.co/ajax/quy.nn@ecogiong.com",
+    "subject": "Yêu cầu báo giá cà phê sỉ — Ngựa Ô",
+    "fields": {
+      "name": {
+        "label": "Full name",
+        "placeholder": "Your name"
+      },
+      "phone": {
+        "label": "Phone number",
+        "placeholder": "+84 …"
+      },
+      "email": {
+        "label": "Email",
+        "placeholder": "you@company.com"
+      },
+      "company": {
+        "label": "Company / business name",
+        "placeholder": "Café, restaurant, hotel, company…"
+      },
+      "quantity": {
+        "label": "Quantity",
+        "placeholder": "e.g. 5 kg per month"
+      },
+      "region": {
+        "label": "Location",
+        "placeholder": "City / province"
+      }
+    },
+    "useLabel": "How will you use it?",
+    "useOptions": [
+      "Kinh doanh (quán, nhà hàng, khách sạn...)",
+      "Văn phòng"
+    ],
+    "submitLabel": "Send request",
+    "sendingLabel": "Sending…",
+    "successTitle": "Thank you for your request!",
+    "successText": "Your request has been sent. The Ngựa Ô team will get back to you as soon as possible.",
+    "errorText": "Sending failed. Please try again, call the hotline or message wholesale Zalo +84 94 105 9999.",
+    "needLabel": "What do you need?",
+    "needOptions": [
+      {
+        "value": "bao_gia",
+        "label": "A wholesale quote"
+      },
+      {
+        "value": "mau_thu",
+        "label": "A sample"
+      }
+    ],
+    "useLabels": [
+      "Business (café, restaurant, hotel…)",
+      "Office"
+    ]
+  },
+  "meta": {
+    "title": "Wholesale Vietnamese coffee beans – Ngựa Ô, from 3 kg",
+    "description": "Ngựa Ô wholesale coffee for cafés, restaurants, hotels and offices: pure-roasted Bảo Lâm Robusta and Cầu Đất Arabica in 1 kg bags, minimum order 3 kg."
+  },
+  "ui": {
+    "statsAria": "Supply terms",
+    "spec": {
+      "notes": "Key notes",
+      "roast": "Roast",
+      "brew": "Brewing",
+      "fit": "Best for"
+    },
+    "galleryAria": "The journey of Ngựa Ô coffee beans",
+    "close": "Close"
+  }
+}

@@ -4,6 +4,9 @@
    "hours": "Giờ mở cửa",
    "hotline": "Hotline",
    "directions": "Chỉ đường tới quán",
+   "directionsMaps": "Chỉ đường trên Google Maps",
+   "ratingCount": "{count} đánh giá trên Google",
+   "ratingAria": "Điểm Google {score} trên 5, {count} đánh giá. Xem trên Google Maps",
    "call": "Gọi quán",
    "reviews": "Xem đánh giá trên Google",
    "address": "Địa chỉ",
@@ -17,6 +20,7 @@
    "statusClosed": "Đã đóng cửa · mở lại {t}",
    "featuredTitle": "Cà phê rang xay nguyên chất",
    "featuredLead": "Hạt tươi rang tại chỗ ở {city} — mua tại quầy hoặc đặt online để mang hương vị Gióng về nhà.",
+   "featuredLeadNoRoastery": "Hạt rang từ Xưởng rang của Gióng tại Nha Trang — mua tại quầy hoặc đặt online để mang hương vị Gióng về nhà.",
    "featuredDetail": "Xem chi tiết",
    "featuredVat": "Giá đã bao gồm VAT",
    "featuredShopee": "Mua trên Shopee",
@@ -55,6 +59,9 @@
    "hours": "Opening hours",
    "hotline": "Hotline",
    "directions": "Get directions",
+   "directionsMaps": "Get directions on Google Maps",
+   "ratingCount": "{count} Google reviews",
+   "ratingAria": "Rated {score} out of 5 on Google, {count} reviews. View on Google Maps",
    "call": "Call",
    "reviews": "Google reviews",
    "address": "Address",
@@ -68,6 +75,7 @@
    "statusClosed": "Closed · opens {t}",
    "featuredTitle": "Pure roasted & ground coffee",
    "featuredLead": "Beans freshly roasted on-site in {city} — buy at the counter or order online to take the Gióng flavor home.",
+   "featuredLeadNoRoastery": "Beans from Gióng’s roastery in Nha Trang — buy at the counter or order online to take the Gióng flavor home.",
    "featuredDetail": "View details",
    "featuredVat": "Price includes VAT",
    "featuredShopee": "Buy on Shopee",
@@ -106,6 +114,9 @@
    "hours": "영업시간",
    "hotline": "전화번호",
    "directions": "길찾기",
+   "directionsMaps": "Google 지도로 길찾기",
+   "ratingCount": "Google 리뷰 {count}개",
+   "ratingAria": "Google 평점 5점 만점에 {score}점, 리뷰 {count}개. Google 지도에서 보기",
    "call": "전화하기",
    "reviews": "Google 리뷰 보기",
    "address": "주소",
@@ -119,6 +130,7 @@
    "statusClosed": "영업 종료 · {t} 오픈",
    "featuredTitle": "순수 로스팅 분쇄 커피",
    "featuredLead": "{city} 매장에서 직접 로스팅한 신선한 원두 — 매장에서 구매하시거나 온라인으로 주문해 Gióng의 맛을 집으로 가져가세요.",
+   "featuredLeadNoRoastery": "나트랑 Gióng 로스터리에서 로스팅한 원두 — 매장에서 구매하시거나 온라인으로 주문해 Gióng의 맛을 집으로 가져가세요.",
    "featuredDetail": "자세히 보기",
    "featuredVat": "부가세(VAT) 포함 가격",
    "featuredShopee": "Shopee에서 구매",
@@ -216,6 +228,95 @@
     "metaTitle": "호이안 카페 Gióng(지옹) – 올드타운 고택의 핀 드립 · 베트남 커피",
     "metaDescription": "호이안 올드타운 고택 카페 Gióng(지옹). 베트남 커피, 핀 드립, 콜드브루. 영업시간 08:00 – 21:30, 09 Nguyễn Thái Học. 구글 지도 길찾기와 메뉴."
    }
+  },
+  "ha-noi-hang-thung": {
+   "pathSlug": "hang-thung",
+   "en": {
+    "name": "Gióng Hàng Thùng",
+    "h1": "Gióng Hàng Thùng – 20 Hàng Thùng, Hanoi",
+    "city": "Hanoi",
+    "locationHint": "Premium Vietnamese coffee in the heart of Hanoi’s Old Quarter, a few minutes’ walk from Hoan Kiem Lake.",
+    "description": "Memories of the 36 old streets framed by a window: a touch of quiet nostalgia in the heart of the thousand-year-old capital.",
+    "metaTitle": "Gióng Hanoi Old Quarter – Vietnamese coffee near Hoan Kiem Lake",
+    "metaDescription": "Gióng café at 20 Hàng Thùng in Hanoi’s Old Quarter, a few minutes from Hoan Kiem Lake: Vietnamese coffee, phin drip and cold brew. Open 07:00 – 22:00.",
+    "amenities": {
+     "outside": "Outdoor seating",
+     "pet": "Pet-friendly",
+     "ac": "Air-conditioned"
+    }
+   },
+   "ko": {
+    "name": "Gióng(지옹) 항퉁",
+    "h1": "Gióng(지옹) 항퉁 – 20 Hàng Thùng, 하노이",
+    "city": "하노이",
+    "locationHint": "하노이 올드쿼터 한복판, 호안끼엠 호수까지 걸어서 몇 분 거리의 프리미엄 베트남 커피.",
+    "description": "창 너머로 36거리의 기억이 담기는 곳. 천년 고도 하노이 한가운데에서 느끼는 은은한 옛 정취.",
+    "metaTitle": "하노이 카페 Gióng(지옹) – 올드쿼터 · 호안끼엠 호수 근처 베트남 커피",
+    "metaDescription": "하노이 올드쿼터 20 Hàng Thùng, 호안끼엠 호수 근처 Gióng(지옹) 카페. 베트남 커피, 핀 드립, 콜드브루. 영업시간 07:00 – 22:00.",
+    "amenities": {
+     "outside": "야외 좌석",
+     "pet": "반려동물 동반 가능",
+     "ac": "에어컨 완비"
+    }
+   }
+  },
+  "sai-gon-nguyen-du": {
+   "pathSlug": "57-nguyen-du",
+   "en": {
+    "name": "Gióng 57 Nguyễn Du",
+    "h1": "Gióng 57 Nguyễn Du – Saigon",
+    "city": "Saigon",
+    "locationHint": "Premium Vietnamese coffee in the 100-year-old Imprimerie de l’Union building, a 30-second walk from Notre-Dame Cathedral.",
+    "description": "Inside the former Imprimerie de l’Union: yellow walls with green trim, a tall red counter reaching the ceiling and nostalgic brown woodwork. 30 seconds’ walk from Notre-Dame Cathedral.",
+    "metaTitle": "Gióng Saigon – Vietnamese coffee by Notre-Dame Cathedral, 57 Nguyễn Du",
+    "metaDescription": "Gióng café at 57 Nguyễn Du, Ho Chi Minh City, in a 100-year-old building 30 seconds from Notre-Dame Cathedral: Vietnamese coffee and phin drip. Open 07:00 – 22:00.",
+    "amenities": {
+     "outside": "Outdoor seating",
+     "pet": "Pet-friendly",
+     "ac": "Air-conditioned"
+    }
+   },
+   "ko": {
+    "name": "Gióng(지옹) 57 응우옌주",
+    "h1": "Gióng(지옹) 57 Nguyễn Du – 사이공",
+    "city": "사이공(호찌민)",
+    "locationHint": "100년 된 Imprimerie de l'Union 건물에서 즐기는 프리미엄 베트남 커피. 노트르담 대성당까지 걸어서 30초.",
+    "description": "옛 Imprimerie de l'Union 사옥: 초록 테두리의 노란 벽, 천장까지 닿는 붉은 카운터, 향수 어린 갈색 원목 인테리어. 노트르담 대성당까지 걸어서 30초.",
+    "metaTitle": "호찌민 카페 Gióng(지옹) – 노트르담 대성당 옆 100년 건물, 핀 드립",
+    "metaDescription": "호찌민 57 Nguyễn Du, 노트르담 대성당에서 30초 거리의 100년 건물 속 Gióng(지옹) 카페. 베트남 커피, 핀 드립, 콜드브루. 영업시간 07:00 – 22:00.",
+    "amenities": {
+     "outside": "야외 좌석",
+     "pet": "반려동물 동반 가능",
+     "ac": "에어컨 완비"
+    }
+   }
+  },
+  "sai-gon-diamond-plaza": {
+   "pathSlug": "diamond-plaza",
+   "en": {
+    "name": "Gióng Diamond Plaza",
+    "h1": "Gióng Diamond Plaza – 34 Lê Duẩn, Saigon",
+    "city": "Saigon",
+    "locationHint": "Premium Vietnamese coffee on the 5th floor of Diamond Plaza, with panoramic city-centre views, right next to Notre-Dame Cathedral.",
+    "description": "A contemporary spot with panoramic views, where bold and stylish inspiration comes together. 30 seconds’ walk from Notre-Dame Cathedral.",
+    "metaTitle": "Gióng Diamond Plaza – coffee with a city view in central Saigon",
+    "metaDescription": "Gióng café on the 5th floor of Diamond Plaza, 34 Lê Duẩn, Ho Chi Minh City, next to Notre-Dame Cathedral: Vietnamese coffee with a panoramic view. Open 08:00 – 22:00.",
+    "amenities": {
+     "ac": "Air-conditioned"
+    }
+   },
+   "ko": {
+    "name": "Gióng(지옹) 다이아몬드 플라자",
+    "h1": "Gióng(지옹) Diamond Plaza – 34 Lê Duẩn, 사이공",
+    "city": "사이공(호찌민)",
+    "locationHint": "다이아몬드 플라자 5층, 도심 전경이 펼쳐지는 프리미엄 베트남 커피. 노트르담 대성당 바로 옆.",
+    "description": "파노라마 전망을 갖춘 현대적인 공간. 감각적이고 새로운 영감이 모이는 곳입니다. 노트르담 대성당까지 걸어서 30초.",
+    "metaTitle": "호찌민 카페 Gióng(지옹) 다이아몬드 플라자 – 5층 시티뷰 커피",
+    "metaDescription": "호찌민 34 Lê Duẩn 다이아몬드 플라자 5층, 노트르담 대성당 옆 Gióng(지옹) 카페. 시티뷰와 베트남 커피, 핀 드립. 영업시간 08:00 – 22:00.",
+    "amenities": {
+     "ac": "에어컨 완비"
+    }
+   }
   }
  },
  "dishes": {
@@ -228,7 +329,8 @@
    {
     "sub": "Artisan phin brew",
     "price": "100,000 VND",
-    "description": "Choose Gióng beans roasted on-site and brew them slowly, drop by drop, in a traditional phin filter."
+    "description": "Choose Gióng beans roasted on-site and brew them slowly, drop by drop, in a traditional phin filter.",
+    "descriptionNoRoastery": "Choose beans from Gióng’s roastery in Nha Trang, brewed slowly, drop by drop, in a traditional phin filter."
    },
    {
     "sub": "Artisan V60 pour-over",
@@ -250,7 +352,8 @@
    {
     "sub": "아티잔 핀 드립",
     "price": "100,000 VND",
-    "description": "매장에서 직접 로스팅한 Gióng 원두를 골라, 전통 핀 필터로 한 방울씩 천천히 내려 드립니다."
+    "description": "매장에서 직접 로스팅한 Gióng 원두를 골라, 전통 핀 필터로 한 방울씩 천천히 내려 드립니다.",
+    "descriptionNoRoastery": "나트랑 Gióng 로스터리에서 로스팅한 원두를 골라, 전통 핀 필터로 한 방울씩 천천히 내려 드립니다."
    },
    {
     "sub": "아티잔 V60 핸드드립",
@@ -263,5 +366,124 @@
     "description": "신선한 레몬과 판단 잎을 더한 콜드브루. 시원하고 향긋합니다."
    }
   ]
+ },
+ "list": {
+  "vi": {
+   "metaTitle": "Cửa hàng",
+   "metaDescription": "Hệ thống cửa hàng Gióng tại Hồ Chí Minh, Hà Nội, Hội An và Nha Trang: địa chỉ, hotline, giờ mở cửa và chỉ đường Google Maps.",
+   "title": "Những trạm dừng mang hồn cốt vùng miền",
+   "subtitle": "Mỗi không gian của Gióng không chỉ là nơi thưởng thức cà phê, mà là một điểm chạm văn hóa độc bản nơi kiến trúc hòa quyện trọn vẹn vào nhịp thở đặc trưng của từng vùng đất.",
+   "filterTitle": "Lọc cửa hàng",
+   "clear": "Xóa bộ lọc",
+   "cityGroup": "Theo thành phố",
+   "amenityGroup": "Tiện ích",
+   "amenityHint": "(chọn được nhiều)",
+   "all": "Tất cả",
+   "empty": "Chưa có cửa hàng phù hợp với bộ lọc này.",
+   "countAll": "{n} cửa hàng",
+   "countFiltered": "Hiển thị {n}/{total} cửa hàng",
+   "imgAlt": "Cửa hàng {name}",
+   "tagsAria": "Tiện ích",
+   "address": "Địa chỉ",
+   "hotline": "Hotline",
+   "hours": "Giờ mở cửa",
+   "directions": "Chỉ đường tới quán",
+   "mapAria": "Chỉ đường tới quán: {name}",
+   "call": "Gọi quán",
+   "callAria": "Gọi quán {name}",
+   "menu": "Xem menu",
+   "menuAria": "Xem menu của {name}",
+   "detail": "Xem trang quán",
+   "amenities": {
+    "outside": "Outside",
+    "pet": "Pet friendly",
+    "roastery": "Roastery & coffee",
+    "ac": "Máy lạnh"
+   },
+   "cityNames": {
+    "Hồ Chí Minh": "Hồ Chí Minh",
+    "Hà Nội": "Hà Nội",
+    "Hội An": "Hội An",
+    "Nha Trang": "Nha Trang"
+   }
+  },
+  "en": {
+   "metaTitle": "Gióng cafés in Vietnam – Hanoi, Saigon, Hoi An, Nha Trang",
+   "metaDescription": "All Gióng coffee shops in Hanoi, Ho Chi Minh City, Hoi An and Nha Trang: addresses, phone numbers, opening hours and Google Maps directions.",
+   "title": "Cafés that carry the spirit of each place",
+   "subtitle": "Every Gióng space is more than somewhere to drink coffee: it is a one-of-a-kind cultural stop, where architecture follows the rhythm of the land around it.",
+   "filterTitle": "Filter cafés",
+   "clear": "Clear filters",
+   "cityGroup": "By city",
+   "amenityGroup": "Amenities",
+   "amenityHint": "(choose any)",
+   "all": "All",
+   "empty": "No café matches these filters.",
+   "countAll": "{n} cafés",
+   "countFiltered": "Showing {n} of {total} cafés",
+   "imgAlt": "{name} café",
+   "tagsAria": "Amenities",
+   "address": "Address",
+   "hotline": "Phone",
+   "hours": "Opening hours",
+   "directions": "Get directions",
+   "mapAria": "Get directions to {name}",
+   "call": "Call",
+   "callAria": "Call {name}",
+   "menu": "Menu",
+   "menuAria": "Menu at {name}",
+   "detail": "View café",
+   "amenities": {
+    "outside": "Outdoor seating",
+    "pet": "Pet-friendly",
+    "roastery": "Roastery",
+    "ac": "Air-conditioned"
+   },
+   "cityNames": {
+    "Hồ Chí Minh": "Ho Chi Minh City",
+    "Hà Nội": "Hanoi",
+    "Hội An": "Hoi An",
+    "Nha Trang": "Nha Trang"
+   }
+  },
+  "ko": {
+   "metaTitle": "Gióng 카페 매장 안내 – 하노이 · 호찌민 · 호이안 · 나트랑",
+   "metaDescription": "하노이, 호찌민, 호이안, 나트랑의 Gióng(지옹) 카페: 주소, 전화번호, 영업시간, 구글 지도 길찾기.",
+   "title": "지역의 정취를 담은 쉼터",
+   "subtitle": "Gióng의 공간은 커피를 마시는 곳에 그치지 않습니다. 건축이 그 지역의 숨결과 어우러지는, 하나뿐인 문화 정거장입니다.",
+   "filterTitle": "매장 찾기",
+   "clear": "필터 해제",
+   "cityGroup": "도시별",
+   "amenityGroup": "편의시설",
+   "amenityHint": "(복수 선택)",
+   "all": "전체",
+   "empty": "조건에 맞는 매장이 없습니다.",
+   "countAll": "매장 {n}곳",
+   "countFiltered": "{total}곳 중 {n}곳",
+   "imgAlt": "{name} 매장",
+   "tagsAria": "편의시설",
+   "address": "주소",
+   "hotline": "전화번호",
+   "hours": "영업시간",
+   "directions": "길찾기",
+   "mapAria": "{name} 길찾기",
+   "call": "전화하기",
+   "callAria": "{name}에 전화하기",
+   "menu": "메뉴 보기",
+   "menuAria": "{name} 메뉴",
+   "detail": "매장 보기",
+   "amenities": {
+    "outside": "야외 좌석",
+    "pet": "반려동물 동반",
+    "roastery": "로스터리",
+    "ac": "에어컨"
+   },
+   "cityNames": {
+    "Hồ Chí Minh": "호찌민",
+    "Hà Nội": "하노이",
+    "Hội An": "호이안",
+    "Nha Trang": "나트랑"
+   }
+  }
  }
 }

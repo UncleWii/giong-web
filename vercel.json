@@ -69,6 +69,198 @@
       "statusCode": 301
     },
     {
+      "source": "/cua-hang/hoi-an-nguyen-thai-hoc",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "ko"
+        }
+      ],
+      "destination": "/ko/cua-hang/hoi-an/",
+      "permanent": false
+    },
+    {
+      "source": "/cua-hang/hoi-an-nguyen-thai-hoc/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "ko"
+        }
+      ],
+      "destination": "/ko/cua-hang/hoi-an/",
+      "permanent": false
+    },
+    {
+      "source": "/cua-hang/hoi-an-nguyen-thai-hoc",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/en/cua-hang/hoi-an/",
+      "permanent": false
+    },
+    {
+      "source": "/cua-hang/hoi-an-nguyen-thai-hoc/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/en/cua-hang/hoi-an/",
+      "permanent": false
+    },
+    {
+      "source": "/cua-hang/ha-noi-hang-thung",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "ko"
+        }
+      ],
+      "destination": "/ko/cua-hang/hang-thung/",
+      "permanent": false
+    },
+    {
+      "source": "/cua-hang/ha-noi-hang-thung/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "ko"
+        }
+      ],
+      "destination": "/ko/cua-hang/hang-thung/",
+      "permanent": false
+    },
+    {
+      "source": "/cua-hang/ha-noi-hang-thung",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/en/cua-hang/hang-thung/",
+      "permanent": false
+    },
+    {
+      "source": "/cua-hang/ha-noi-hang-thung/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/en/cua-hang/hang-thung/",
+      "permanent": false
+    },
+    {
+      "source": "/cua-hang/sai-gon-nguyen-du",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "ko"
+        }
+      ],
+      "destination": "/ko/cua-hang/57-nguyen-du/",
+      "permanent": false
+    },
+    {
+      "source": "/cua-hang/sai-gon-nguyen-du/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "ko"
+        }
+      ],
+      "destination": "/ko/cua-hang/57-nguyen-du/",
+      "permanent": false
+    },
+    {
+      "source": "/cua-hang/sai-gon-nguyen-du",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/en/cua-hang/57-nguyen-du/",
+      "permanent": false
+    },
+    {
+      "source": "/cua-hang/sai-gon-nguyen-du/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/en/cua-hang/57-nguyen-du/",
+      "permanent": false
+    },
+    {
+      "source": "/cua-hang/sai-gon-diamond-plaza",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "ko"
+        }
+      ],
+      "destination": "/ko/cua-hang/diamond-plaza/",
+      "permanent": false
+    },
+    {
+      "source": "/cua-hang/sai-gon-diamond-plaza/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "ko"
+        }
+      ],
+      "destination": "/ko/cua-hang/diamond-plaza/",
+      "permanent": false
+    },
+    {
+      "source": "/cua-hang/sai-gon-diamond-plaza",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/en/cua-hang/diamond-plaza/",
+      "permanent": false
+    },
+    {
+      "source": "/cua-hang/sai-gon-diamond-plaza/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/en/cua-hang/diamond-plaza/",
+      "permanent": false
+    },
+    {
       "source": "/ngu-thuong-robusta",
       "destination": "/san-pham",
       "statusCode": 301

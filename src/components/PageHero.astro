@@ -14,6 +14,8 @@ interface Props {
   titleStyle?: "wordmark" | "heading";
   /** Photo only: the title stays in the DOM for screen readers/SEO but is not shown. */
   hideText?: boolean;
+  /** Nhãn cho trình đọc màn hình của các chấm chuyển ảnh (trang tiếng Anh / Hàn). */
+  dotsText?: { group: string; item: string };
 }
 
 const {
@@ -25,6 +27,7 @@ const {
   compact = false,
   titleStyle = "heading",
   hideText = false,
+  dotsText = { group: "Ảnh nền", item: "Ảnh" },
 } = Astro.props;
 
 const slides = images && images.length > 0 ? images : image ? [image] : [];
@@ -66,14 +69,14 @@ const isCarousel = slides.length > 1;
     <slot />
     {
       isCarousel && (
-        <div class="hero__dots" role="tablist" aria-label="Ảnh nền">
+        <div class="hero__dots" role="tablist" aria-label={dotsText.group}>
           {slides.map((_, i) => (
             <button
               type="button"
               class="hero__dot"
               data-hero-dot
               data-index={i}
-              aria-label={`Ảnh ${i + 1}`}
+              aria-label={`${dotsText.item} ${i + 1}`}
               aria-selected={i === 0 ? "true" : "false"}
             />
           ))}

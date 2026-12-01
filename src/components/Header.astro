@@ -21,11 +21,11 @@ const ui = chrome[lang];
 const n = ui.nav;
 // Link trỏ sang bản cùng ngôn ngữ nếu trang đó đã được dịch; chưa dịch thì về trang tiếng Việt.
 const navItems: NavItem[] = [
-  { label: n.home, href: "/" },
-  { label: n.farm, href: "/farm-xuong-rang" },
+  { label: n.home, href: localize("/", lang) },
+  { label: n.farm, href: localize("/farm-xuong-rang", lang) },
   { label: n.products, href: localize("/san-pham", lang) },
-  { label: n.stores, href: "/cua-hang" },
-  { label: n.wholesale, href: "/ngua-o" },
+  { label: n.stores, href: localize("/cua-hang", lang) },
+  { label: n.wholesale, href: localize("/ngua-o", lang) },
   { label: n.menu, href: localize("/menu", lang) },
   {
     label: n.story,
@@ -44,7 +44,7 @@ const currentPath = trim(Astro.url.pathname);
 
 <header class="site-header">
   <div class="site-header__bar container">
-    <a href="/" class="site-header__logo" aria-label={ui.logoAria}>
+    <a href={localize("/", lang)} class="site-header__logo" aria-label={ui.logoAria}>
       <img src={images.logo.src} width="44" height="44" alt="" />
       <span class="font-wordmark site-header__wordmark">Gióng</span>
     </a>

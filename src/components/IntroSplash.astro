@@ -7,13 +7,18 @@ const DESKTOP = { x: 51.46, y: 16.2, ratio: 1916 / 821 };
 // Ảnh dọc cho điện thoại (Hinhdauweb.jpg, 1920 × 2796)
 const MOBILE = { x: 53.47, y: 31.34, ratio: 1920 / 2796 };
 
+interface Props {
+  ariaLabel?: string;
+  skipLabel?: string;
+}
+const { ariaLabel = "Giới thiệu Gióng", skipLabel = "Bỏ qua" } = Astro.props;
 ---
 
 <div
   class="splash"
   id="splash"
   role="dialog"
-  aria-label="Giới thiệu Gióng"
+  aria-label={ariaLabel}
 >
   <div
     class="splash__art splash__art--d"
@@ -51,7 +56,7 @@ const MOBILE = { x: 53.47, y: 31.34, ratio: 1920 / 2796 };
     <div class="splash__door splash__door--l" id="splash-door-l"></div>
     <div class="splash__door splash__door--r" id="splash-door-r"></div>
   </div>
-  <button type="button" class="splash__skip" id="splash-skip">Bỏ qua</button>
+  <button type="button" class="splash__skip" id="splash-skip">{skipLabel}</button>
 </div>
 <noscript><style>.splash{display:none!important}</style></noscript>
 

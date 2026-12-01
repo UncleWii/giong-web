@@ -44,5 +44,9 @@
   "cta": {
     "label": "Khám phá hành trình Đường Thiên Lý",
     "href": "/duong-thien-ly"
+  },
+  "farmLink": {
+    "label": "Hành trình từ nông trại đến ly cà phê",
+    "href": "/farm-xuong-rang"
   }
 }

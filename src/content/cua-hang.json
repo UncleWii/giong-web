@@ -5,6 +5,11 @@
     "subtitle": "Mỗi không gian của Gióng không chỉ là nơi thưởng thức cà phê, mà là một điểm chạm văn hóa độc bản nơi kiến trúc hòa quyện trọn vẹn vào nhịp thở đặc trưng của từng vùng đất."
   },
   "hotlineFallback": "028 7300 2883",
+  "googleRating": {
+    "_ghiChu": "Điểm sao Google ghi tay (miễn phí). Muốn cập nhật: mở Google Maps từng quán, sửa score (điểm) và count (số đánh giá) ở mỗi quán, rồi sửa ngày checked. Quán dưới mức min thì không hiện.",
+    "min": 4.5,
+    "checked": "2026-12-01"
+  },
   "dishes": [
     {
       "name": "Cà phê sữa",
@@ -14,7 +19,8 @@
     {
       "name": "Pha phin Artisan",
       "price": "100.000đ",
-      "description": "Chọn hạt Gióng rang tại chỗ, pha phin chậm từng giọt."
+      "description": "Chọn hạt Gióng rang tại chỗ, pha phin chậm từng giọt.",
+      "descriptionNoRoastery": "Chọn hạt rang từ Xưởng rang của Gióng tại Nha Trang, pha phin chậm từng giọt."
     },
     {
       "name": "V60 Artisan",
@@ -72,6 +78,7 @@
         "ac"
       ],
       "mapUrl": "https://maps.app.goo.gl/2G4gSupLnXEgsANG8",
+      "rating": { "score": 4.9, "count": 70 },
       "trackId": "HangThung",
       "h1": "Gióng Hàng Thùng – 20 Hàng Thùng, Hà Nội",
       "shortAddress": "20 Hàng Thùng",
@@ -102,6 +109,7 @@
         "ac"
       ],
       "mapUrl": "https://maps.app.goo.gl/bSVzZrS8diVsFBPb7",
+      "rating": { "score": 4.4, "count": 593 },
       "trackId": "57NguyenDu",
       "h1": "Gióng 57 Nguyễn Du – Sài Gòn",
       "shortAddress": "57 Nguyễn Du",
@@ -130,6 +138,7 @@
         "ac"
       ],
       "mapUrl": "https://maps.app.goo.gl/qPKzzVfBuAuVraUw8",
+      "rating": { "score": 4.6, "count": 99 },
       "trackId": "DiamondPlaza",
       "h1": "Gióng Diamond Plaza – 34 Lê Duẩn, Sài Gòn",
       "shortAddress": "34 Lê Duẩn",
@@ -159,6 +168,7 @@
         "pet"
       ],
       "mapUrl": "https://maps.app.goo.gl/mxYkJH9tB4MKiaAg9",
+      "rating": { "score": 4.8, "count": 1108 },
       "trackId": "HoiAn",
       "h1": "Gióng Hội An – 09 Nguyễn Thái Học",
       "shortAddress": "09 Nguyễn Thái Học",
@@ -190,6 +200,7 @@
         "ac"
       ],
       "mapUrl": "https://maps.app.goo.gl/DwMnTLqznRpifuAMA",
+      "rating": { "score": 4.7, "count": 1037 },
       "trackId": "NhaTrang",
       "h1": "Gióng Nha Trang – 15 Trần Hưng Đạo",
       "shortAddress": "15 Trần Hưng Đạo",

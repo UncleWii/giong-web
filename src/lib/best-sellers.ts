@@ -1,10 +1,7 @@
 import type { ImageSlug } from "./images";
-import { getProduct, productUrl } from "./products";
-
-const specsOf = (slug: string) => {
-  const p = getProduct(slug);
-  return ["250 gram / túi", `Độ cao ${p.altitude}`, "Sơ chế: Tự nhiên", `Vị: ${p.notes.join(", ")}`];
-};
+import { getProduct, localizeProduct, productUrl } from "./products";
+import { localize, type Lang } from "./lang";
+import ui from "../content/i18n/pages.json";
 
 export interface BestSellerSlide {
   id: string;
@@ -23,33 +20,24 @@ export interface BestSellerSlide {
   cta: string;
 }
 
-export const bestSellerSlides: BestSellerSlide[] = [
-  {
-    id: "giong-gia",
-    name: "GIÓNG GIẢ",
-    kind: "House Blend · Robusta",
-    desc: "Robusta blend từ vùng Tây Nguyên, rang vừa – đậm, sơ chế tự nhiên. Đậm đà, êm và đầy đặn với vị sô-cô-la.",
-    specs: specsOf("giong-gia"),
-    front: "bag-front-giong-gia",
-    side: "bag-side",
-    bg: "#f6ecc6",
-    blob: "#e3c44f",
-    ink: "#3a2b05",
-    href: productUrl("giong-gia"),
-    cta: "Xem Gióng Giả",
-  },
-  {
-    id: "nang-can",
-    name: "NĂNG CÁN",
-    kind: "House Blend · Arabica",
-    desc: "Arabica blend từ vùng Tây Nguyên, rang vừa – đậm, sơ chế tự nhiên. Nhẹ nhàng vị trái cây và caramel.",
-    specs: specsOf("nang-can"),
-    front: "bag-front-nang-can",
-    side: "bag-side",
-    bg: "#d9ece6",
-    blob: "#7fb6a8",
-    ink: "#12352e",
-    href: productUrl("nang-can"),
-    cta: "Xem Năng Cán",
-  },
-];
+const base = [
+  { id: "giong-gia", name: "GIÓNG GIẢ", kind: "House Blend · Robusta", front: "bag-front-giong-gia", bg: "#f6ecc6", blob: "#e3c44f", ink: "#3a2b05" },
+  { id: "nang-can", name: "NĂNG CÁN", kind: "House Blend · Arabica", front: "bag-front-nang-can", bg: "#d9ece6", blob: "#7fb6a8", ink: "#12352e" },
+] as const;
+
+const fill = (t: string, key: string, value: string) => t.replace(`{${key}}`, value);
+
+export function getBestSellerSlides(lang: Lang = "vi"): BestSellerSlide[] {
+  const t = ui[lang].spin;
+  return base.map((b) => {
+    const p = localizeProduct(getProduct(b.id), lang);
+    return {
+      ...b,
+      desc: t.desc[b.id],
+      specs: [t.weight, fill(t.altitude, "v", p.altitude), t.process, fill(t.notes, "v", p.notes.join(", "))],
+      side: "bag-side",
+      href: localize(productUrl(b.id), lang),
+      cta: fill(t.view, "name", getProduct(b.id).name),
+    };
+  });
+}

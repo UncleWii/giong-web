@@ -6,8 +6,8 @@
     "subtitle": "Để mang đến những trải nghiệm cà phê đỉnh cao, Gióng kiên định theo đuổi chuỗi cung ứng khép kín và minh bạch. Khác biệt hoàn toàn với mô hình thương mại mua đi bán lại thông thường trên thị trường, Gióng trực tiếp kiểm soát toàn bộ quy trình từ nông trại Arabica Cầu Đất danh tiếng đến xưởng rang, đảm bảo mỗi hạt cà phê đều đạt tiêu chuẩn chất lượng cao cấp."
   },
   "chain": {
-    "ribbon": "Chuỗi cung ứng khép kín",
-    "title": "Tuyệt đối không qua trung gian",
+    "ribbon": "Farm to Cup",
+    "title": "Từ nông trại đến ly cà phê, không qua trung gian",
     "image": "giongfarm-231",
     "steps": [
       {
@@ -21,6 +21,14 @@
       {
         "name": "Sơ chế",
         "text": "Hạt cà phê sau khi thu hái được đưa vào quy trình sơ chế khép kín, kiểm soát nghiêm ngặt từng công đoạn nhằm giữ lại trọn vẹn hương vị đặc trưng, chuẩn hóa định vị “High-quality Vietnamese Coffee” mà Gióng kiêu hãnh theo đuổi."
+      },
+      {
+        "name": "Rang",
+        "text": "Hạt xanh chuyển thẳng đến xưởng rang tại Nha Trang và Thủ Dầu Một, rang trên máy Giesen theo sơ đồ rang (Roast Profile) riêng cho từng loại hạt."
+      },
+      {
+        "name": "Ly cà phê",
+        "text": "Hạt rang đến quán Gióng, pha phin, V60 hoặc espresso theo lựa chọn của bạn; hoặc đóng gói để bạn pha tại nhà."
       }
     ]
   },
@@ -74,5 +82,18 @@
   "cta2": {
     "label": "Nhận báo giá sỉ cho quán",
     "href": "/ngua-o#lien-he"
+  },
+  "alts": {
+    "roastery": "Xưởng rang Gióng với hệ thống máy Giesen",
+    "chain": "Thu hái cà phê thủ công tại nông trại Gióng",
+    "places": "Địa điểm"
+  },
+  "storyLink": {
+    "label": "Đọc Câu chuyện Gióng",
+    "href": "/cau-chuyen-giong"
+  },
+  "meta": {
+    "title": "Farm to Cup – Nông trại & xưởng rang",
+    "description": "Hành trình từ nông trại đến ly cà phê của Gióng: nông trại Arabica Cầu Đất, Trạm Gióng Đà Lạt, thu hái, sơ chế, rang trên máy Giesen tại Nha Trang và Thủ Dầu Một, đạt ISO 22000:2018."
   }
 }

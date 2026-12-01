@@ -21,7 +21,7 @@ const data = { vi, en, ko }[lang];
 const t = ui[lang].story;
 const productsHref = localize("/san-pham", lang);
 
-const { hero, sections, cta } = data;
+const { hero, sections, cta, farmLink } = data;
 
 // Cụm "Rethink Robusta" trong bài dẫn sang dòng Robusta.
 const RETHINK_TEXT = '"Rethink Robusta"';
@@ -77,11 +77,14 @@ const RETHINK = /("Rethink Robusta")/;
 
   <PageActions
     actions={[
-      { label: t.visit, href: "/cua-hang", variant: "primary" },
+      { label: t.visit, href: localize("/cua-hang", lang), variant: "primary" },
       { label: t.tryRobusta, href: `${productsHref}#robusta`, variant: "secondary" },
     ]}
   />
-  <p class="cta"><TextLink href={localize(cta.href, lang)}>{cta.label}</TextLink></p>
+  <div class="cta">
+    <p><TextLink href={localize(farmLink.href, lang)}>{farmLink.label}</TextLink></p>
+    <p><TextLink href={localize(cta.href, lang)}>{cta.label}</TextLink></p>
+  </div>
 </BaseLayout>
 
 <style>
@@ -135,6 +138,9 @@ const RETHINK = /("Rethink Robusta")/;
   }
 
   .cta {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-sm);
     text-align: center;
     padding-block: var(--space-xl);
   }

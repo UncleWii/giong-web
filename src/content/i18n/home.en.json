@@ -1,0 +1,114 @@
+{
+ "page": "Home page",
+ "sections": [
+  {
+   "id": "khong-gian-chung",
+   "order": 1,
+   "label": "A shared space",
+   "headline": "Coffee, culture and a place to experience both",
+   "body": [
+    "Gióng is where coffee meets space and Vietnamese cultural experiences.",
+    "A place to enjoy coffee, meet people and discover Vietnamese stories in a closer, more personal way."
+   ],
+   "image": "giong-236"
+  },
+  {
+   "id": "cau-chuyen-san-pham",
+   "order": 2,
+   "label": "Our coffee",
+   "headline": "Vietnamese character in every bag",
+   "body": [
+    "Every Gióng product is more than a good drink: it carries part of the story of a land, its people and the dedication of those who craft it."
+   ],
+   "image": "home-giong-gia-robusta",
+   "cta": "Explore our coffee",
+   "ctaHref": "/san-pham"
+  },
+  {
+   "id": "cau-chuyen-giong",
+   "order": 3,
+   "label": "The Gióng story",
+   "headline": "Putting the soul of Vietnam into every coffee bean",
+   "body": [
+    "Gióng is more than a food and beverage brand. It brings together people who share a deep love for Vietnam’s farming heritage. Everything we do starts from one wish: to take high-quality Vietnamese coffee to the world."
+   ],
+   "image": "giong-197",
+   "teaser": "The people who make Gióng",
+   "cta": "Read the Gióng story",
+   "ctaHref": "/cau-chuyen-giong"
+  },
+  {
+   "id": "duong-thien-ly",
+   "order": 4,
+   "label": "Đường Thiên Lý",
+   "headline": "Where coffee begins at Gióng",
+   "body": [
+    "A journey across many lands, meeting people and discovering the stories that make Vietnam so diverse and full of character."
+   ],
+   "image": "dilinh-ngay1-89",
+   "images": [
+    "dilinh-ngay1-89",
+    "thienly-caphe"
+   ],
+   "rotateMs": 2000,
+   "ribbon": "The Thiên Lý journey",
+   "accent": "Forward,\nForward Together",
+   "cta": "The Thiên Lý journey (Vietnamese)",
+   "ctaHref": "/duong-thien-ly"
+  },
+  {
+   "id": "farm-xuong-rang",
+   "order": 5,
+   "label": "Farm & roastery",
+   "headline": "From our farm to your cup",
+   "body": [
+    "Gióng takes charge of how its coffee is made, from the growing regions to the roastery. Every stage is controlled to keep each batch consistent in quality."
+   ],
+   "image": "giongfarm-231",
+   "images": [
+    "giongfarm-231",
+    "home-xuong-rang",
+    "giong-farm"
+   ],
+   "teaser": "More than growing and roasting: this is where Gióng studies how coffee is farmed and roasted.",
+   "cta": "See our farm and roastery",
+   "ctaHref": "/farm-xuong-rang"
+  },
+  {
+   "id": "cau-chuyen-cua-hang",
+   "order": 6,
+   "label": "Our cafés",
+   "headline": "Gióng cafés across Vietnam",
+   "body": [
+    "Each Gióng café is a stop along the way with its own architectural language, embracing the culture of the place around it."
+   ],
+   "image": "giong-hoian",
+   "images": [
+    "giong-hoian",
+    "giong-nhatrang",
+    "giong-57"
+   ],
+   "teaser": "Every café has its own story, told through its space.",
+   "cta": "Find a Gióng near you",
+   "ctaHref": "/cua-hang"
+  },
+  {
+   "id": "cung-cap-si",
+   "order": 7,
+   "label": "Wholesale",
+   "headline": "Wholesale coffee for restaurants, hotels, offices and HORECA",
+   "image": "giong-caphesi-vanphong",
+   "images": [
+    "giong-caphesi-vanphong",
+    "giong-caphesi",
+    "giong-caphesi-2"
+   ],
+   "rotateMs": 1500,
+   "body": [
+    "Ngựa Ô supplies clean, high-quality, pure-roasted Vietnamese coffee to cafés, restaurants, hotels and trade partners. With a closed supply chain from farm to roastery, Ngựa Ô offers consistent quality and flexible terms, with orders from 3 kg."
+   ],
+   "cta": "About wholesale supply",
+   "ctaHref": "/ngua-o"
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "hero": {
+  "image": "dilinh-ngay1-4",
+  "eyebrow": "농장 · 로스터리",
+  "title": "커피 한 잔의 여정이 시작되는 곳",
+  "subtitle": "최고의 커피를 전하기 위해 Gióng은 투명한 자체 공급망을 고집합니다. 사서 되파는 방식이 아니라, 이름난 꺼우덧(Cầu Đất) 아라비카 농장에서 로스터리까지 전 과정을 직접 관리해 원두 하나하나의 프리미엄 품질을 지킵니다."
+ },
+ "chain": {
+  "ribbon": "Farm to Cup",
+  "title": "농장에서 한 잔까지, 중간 유통 없이",
+  "image": "giongfarm-231",
+  "steps": [
+   {
+    "name": "재배",
+    "text": "Gióng은 기후와 토양이 뛰어난 커피 명산지 꺼우덧(Cầu Đất)에서 아라비카 재배지를 직접 관리하고 가꿉니다. 자연의 순리에 맞춰 길러 땅 본연의 맛을 담습니다."
+   },
+   {
+    "name": "수확",
+    "text": "잘 익은 커피 체리만 골라 손으로 정성껏 수확합니다. 좋은 품질은 여기서부터 시작됩니다."
+   },
+   {
+    "name": "가공",
+    "text": "수확한 커피는 단계마다 엄격히 관리하는 자체 가공 과정을 거쳐 고유의 풍미를 지키고, ‘High-quality Vietnamese Coffee’ 기준에 맞춥니다."
+   },
+   {
+    "name": "로스팅",
+    "text": "생두는 나트랑과 투저우못(Thủ Dầu Một)의 로스터리로 바로 옮겨져, 원두별 로스팅 프로파일에 따라 Giesen 로스터로 볶습니다."
+   },
+   {
+    "name": "한 잔",
+    "text": "갓 볶은 원두는 Gióng 카페에서 핀 드립, V60, 에스프레소 등 원하는 방식으로 내려 드리고, 집에서 즐길 수 있도록 포장해 드립니다."
+   }
+  ]
+ },
+ "station": {
+  "ribbon": "Gióng 농장",
+  "images": [
+   {
+    "file": "Giong-cafe-nongtrai1.jpg",
+    "alt": "Gióng 커피 농장"
+   },
+   {
+    "file": "Giong-caphe-nongtrai2.jpg",
+    "alt": "Gióng 농장의 커피나무"
+   },
+   {
+    "file": "Giong-caphe-nongtrai3.jpg",
+    "alt": "Gióng 농장의 커피 체리"
+   }
+  ],
+  "text": "유기농 방식으로 재배하는 원료의 중심지입니다. 커피 품종, 재배 기술, 가공 방식을 연구하고 개발하는 Gióng의 연구 거점이기도 합니다.",
+  "locations": [
+   "럼동성 달랏 짬하인(Trạm Hành)"
+  ]
+ },
+ "roastery": {
+  "ribbon": "Gióng 로스터리",
+  "image": "home-xuong-rang",
+  "text": "원두 고유의 풍미를 끌어내기 위해 생두는 나트랑과 투저우못 로스터리로 바로 옮겨집니다. 로스터들이 프리미엄 Giesen 로스터에서 로스팅 프로파일을 직접 관리하며, ISO 22000:2018과 FDA 인증으로 품질을 뒷받침합니다.",
+  "text2": "로스팅뿐 아니라 베트남 커피에 숨어 있는 향미를 끌어내기 위한 로스팅 프로파일을 연구·개발하는 곳이기도 합니다.",
+  "locations": [
+   "15 Trần Hưng Đạo, 나트랑, 카인호아",
+   "170 Lê Hồng Phong, Phú Lợi, 호찌민시"
+  ],
+  "certs": [
+   {
+    "image": "badge-iso",
+    "alt": "Eco Gióng ISO 22000:2018 인증서",
+    "caption": "ISO 22000:2018"
+   },
+   {
+    "image": "badge-fda",
+    "alt": "Eco Gióng FDA 등록",
+    "caption": "FDA 등록"
+   }
+  ]
+ },
+ "cta": {
+  "label": "Gióng 원두 둘러보기",
+  "href": "/san-pham"
+ },
+ "cta2": {
+  "label": "카페 도매 견적",
+  "href": "/ngua-o#lien-he"
+ },
+ "alts": {
+  "roastery": "Giesen 로스터를 갖춘 Gióng 로스터리",
+  "chain": "Gióng 농장에서 커피를 손으로 수확하는 모습",
+  "places": "위치"
+ },
+ "storyLink": {
+  "label": "Gióng 이야기 읽기",
+  "href": "/cau-chuyen-giong"
+ },
+ "meta": {
+  "title": "농장에서 한 잔까지 – 베트남 커피 농장 · 로스터리",
+  "description": "농장에서 한 잔까지, Gióng 커피의 여정: 꺼우덧·달랏 아라비카 농장, 손 수확과 가공, 나트랑·투저우못의 Giesen 로스팅, 그리고 Gióng 카페의 한 잔."
+ }
+}
