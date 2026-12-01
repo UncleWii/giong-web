@@ -1,16 +1,20 @@
-// Ngôn ngữ của web: vi (mặc định) / en / ko. Mỗi ngôn ngữ một đường dẫn riêng: /…, /en/…, /ko/….
+// Ngôn ngữ của web: vi (mặc định) / en / ko / ru. Mỗi ngôn ngữ một đường dẫn riêng: /…, /en/…, /ko/…, /ru/….
+// Tiếng Nga mới có ở một số trang (xem RU_PATHS và storeLangPaths); trang chưa có thì link dẫn sang bản tiếng Anh.
 // Trang nào đã có bản dịch thì khai ở đây; header, chân trang, nút chọn ngôn ngữ và hreflang đều đọc từ file này.
-export type Lang = "vi" | "en" | "ko";
+export type Lang = "vi" | "en" | "ko" | "ru";
+/** Ngôn ngữ có đủ mọi trang chính (trang chủ, farm, cửa hàng, mua sỉ). */
+export type CoreLang = Exclude<Lang, "ru">;
 export type Alternates = Partial<Record<Lang, string>>;
 
-export const LANGS: Lang[] = ["vi", "en", "ko"];
+export const LANGS: Lang[] = ["vi", "en", "ko", "ru"];
 
 /** Đường dẫn các bản ngôn ngữ của từng quán (khoá = slug trang tiếng Việt). Quán chưa có thì không có mục. */
-export const storeLangPaths: Record<string, Record<Lang, string>> = {
+export const storeLangPaths: Record<string, Record<CoreLang, string> & { ru?: string }> = {
   "nha-trang-tran-hung-dao": {
     vi: "/cua-hang/nha-trang-tran-hung-dao/",
     en: "/en/cua-hang/nha-trang/",
     ko: "/ko/cua-hang/nha-trang/",
+    ru: "/ru/cua-hang/nha-trang/",
   },
   "hoi-an-nguyen-thai-hoc": {
     vi: "/cua-hang/hoi-an-nguyen-thai-hoc/",
@@ -34,24 +38,29 @@ export const storeLangPaths: Record<string, Record<Lang, string>> = {
   },
 };
 
-/** Trang có đường dẫn giống nhau ở cả 3 ngôn ngữ (chỉ thêm /en, /ko phía trước). */
+/** Trang có đường dẫn giống nhau ở mọi ngôn ngữ (chỉ thêm /en, /ko, /ru phía trước). */
 const SAME_PATH = [/^\/$/, /^\/farm-xuong-rang\/$/, /^\/cua-hang\/$/, /^\/ngua-o\/$/, /^\/menu\/$/, /^\/cau-chuyen-giong\/$/, /^\/san-pham\/$/, /^\/san-pham\/[^/]+\/$/];
+
+/** Trang trong số đó đã có bản tiếng Nga. */
+const RU_PATHS = [/^\/menu\/$/, /^\/cau-chuyen-giong\/$/, /^\/san-pham\/$/, /^\/san-pham\/[^/]+\/$/];
 
 const withSlash = (p: string) => (p.endsWith("/") ? p : `${p}/`);
 
 /** Các bản ngôn ngữ của một trang, tính từ đường dẫn tiếng Việt. Trang chưa có bản dịch → undefined. */
-export function alternatesFor(viPath: string): Record<Lang, string> | undefined {
+export function alternatesFor(viPath: string): (Record<CoreLang, string> & { ru?: string }) | undefined {
   const path = withSlash(viPath);
   const store = Object.values(storeLangPaths).find((s) => s.vi === path);
   if (store) return store;
   if (!SAME_PATH.some((re) => re.test(path))) return undefined;
-  return { vi: path, en: `/en${path}`, ko: `/ko${path}` };
+  const ru = RU_PATHS.some((re) => re.test(path)) ? { ru: `/ru${path}` } : {};
+  return { vi: path, en: `/en${path}`, ko: `/ko${path}`, ...ru };
 }
 
-/** Đổi link tiếng Việt sang link cùng trang ở ngôn ngữ đang xem (giữ #…, ?…). Chưa có bản dịch thì giữ link tiếng Việt. */
+/** Đổi link tiếng Việt sang link cùng trang ở ngôn ngữ đang xem (giữ #…, ?…). Trang chưa có bản tiếng Nga thì sang
+ * bản tiếng Anh; chưa có bản dịch nào thì giữ link tiếng Việt. */
 export function localize(href: string, lang: Lang): string {
   if (lang === "vi" || !href.startsWith("/")) return href;
   const [, path, suffix] = href.match(/^([^?#]*)(.*)$/)!;
   const alt = alternatesFor(path);
-  return alt ? alt[lang] + suffix : href;
+  return alt ? (alt[lang] ?? alt.en) + suffix : href;
 }

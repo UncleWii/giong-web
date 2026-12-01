@@ -24,21 +24,25 @@ interface Props {
 const { store: s, lang = "vi" } = Astro.props;
 const t = i18n.ui[lang];
 const fill = (tpl: string, vars: Record<string, string | number>) => tpl.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ""));
-// Bản dịch riêng của quán (en / ko). Tiếng Việt dùng thẳng dữ liệu gốc trong cua-hang.json.
-type StoreTr = { name: string; h1: string; city: string; locationHint: string; description: string; amenities: Record<string, string>; metaTitle?: string; metaDescription?: string };
-const trs = (i18n.stores as Record<string, { en: StoreTr; ko: StoreTr }>)[s.slug];
+// Bản dịch riêng của quán (en / ko / ru). Tiếng Việt dùng thẳng dữ liệu gốc trong cua-hang.json.
+type StoreTr = { name: string; h1: string; city: string; locationHint: string; description: string; amenities: Record<string, string>; metaTitle?: string; metaDescription?: string; address?: string };
+const trs = (i18n.stores as Record<string, { en: StoreTr; ko: StoreTr; ru?: StoreTr }>)[s.slug];
 const tr = lang === "vi" ? undefined : trs?.[lang];
 const hasTranslations = Boolean(trs);
 const alternates = storeLangPaths[s.slug];
 const pagePath = alternates?.[lang] ?? storePath(s);
 const name = tr?.name ?? s.name;
+const address = tr?.address ?? s.address;
+const hoursText = lang === "ru" ? s.hours.replace(/\b0(\d:)/g, "$1").replace(/\s*[–-]\s*/, "–") : s.hours;
 const cityName = t.cities[s.cityShort as keyof typeof t.cities] ?? s.cityShort;
 // Quán không có xưởng rang: ghi hạt rang từ Xưởng rang của Gióng tại Nha Trang (không ghi "rang tại chỗ").
 const hasRoastery = s.tags.includes("roastery");
 const featuredLead = hasRoastery ? t.featuredLead : t.featuredLeadNoRoastery;
 const maps = mapsUrl(s);
+// Bản đồ nhúng: trang tiếng Nga hiện chữ trên bản đồ bằng tiếng Nga.
+const mapEmbed = lang === "ru" ? embedUrl(s).replace("hl=vi", "hl=ru") : embedUrl(s);
 // Điểm sao Google (ghi tay trong cua-hang.json) — chỉ hiện ở quán đạt từ mức "min" trở lên.
-const locale = { vi: "vi-VN", en: "en-US", ko: "ko-KR" }[lang];
+const locale = { vi: "vi-VN", en: "en-US", ko: "ko-KR", ru: "ru-RU" }[lang];
 const rating =
   s.rating && s.rating.score >= data.googleRating.min
     ? {
@@ -74,7 +78,7 @@ const spaceSlots = haveSpace.length > 0 ? haveSpace : allSpace;
 const spaceReady = haveSpace.length > 0;
 const highlight = (id: string) => tr?.amenities?.[id] ?? data.amenities.find((a) => a.id === id)?.highlight ?? amenityLabel(id);
 
-const meta = { name, shortAddress: s.shortAddress, city: cityName, hours: s.hours, hotline };
+const meta = { name, shortAddress: s.shortAddress, city: cityName, hours: hoursText, hotline };
 const title = tr?.metaTitle ?? fill(t.metaTitle, meta);
 const description = tr?.metaDescription ?? fill(t.metaDescription, meta);
 const menuHref = localize("/menu/", lang);
@@ -166,14 +170,14 @@ const amenityIcon: Record<string, string> = {
                 <path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
                 <circle cx="12" cy="10" r="2.6" stroke="currentColor" stroke-width="1.8" />
               </svg>
-              <span><span class="visually-hidden">{t.address}: </span>{s.address}</span>
+              <span><span class="visually-hidden">{t.address}: </span>{address}</span>
             </li>
             <li>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" />
                 <path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
               </svg>
-              <span>{t.hours}: <strong>{s.hours}</strong></span>
+              <span>{t.hours}: <strong>{hoursText}</strong></span>
             </li>
           </ul>
           <DebugOnly hide={isPlaceholder(tr?.locationHint ?? s.locationHint)}><p class="lp-hint">{tr?.locationHint ?? s.locationHint}</p></DebugOnly>
@@ -329,11 +333,11 @@ const amenityIcon: Record<string, string> = {
           <dl class="lp-facts">
             <div>
               <dt>{t.address}</dt>
-              <dd>{s.address}</dd>
+              <dd>{address}</dd>
             </div>
             <div>
               <dt>{t.hours}</dt>
-              <dd>{s.hours}</dd>
+              <dd>{hoursText}</dd>
             </div>
             <div>
               <dt>{t.hotline}</dt>
@@ -364,9 +368,9 @@ const amenityIcon: Record<string, string> = {
           </div>
         </div>
         <div class="lp-map">
-          <iframe data-src={embedUrl(s)} title={fill(t.mapTitle, { name })} referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <iframe data-src={mapEmbed} title={fill(t.mapTitle, { name })} referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
           <noscript>
-            <iframe src={embedUrl(s)} title={fill(t.mapTitle, { name })} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            <iframe src={mapEmbed} title={fill(t.mapTitle, { name })} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
           </noscript>
         </div>
       </div>
@@ -418,7 +422,7 @@ const amenityIcon: Record<string, string> = {
         {
           others.map((o) => (
             <li>
-              <a href={(lang !== "vi" && storeLangPaths[o.slug]?.[lang]) || storePath(o)} data-track="click_quan_khac" data-chi-nhanh={s.trackId} data-den-chi-nhanh={o.trackId}>
+              <a href={lang === "vi" ? storePath(o) : localize(`${storePath(o)}/`, lang)} data-track="click_quan_khac" data-chi-nhanh={s.trackId} data-den-chi-nhanh={o.trackId}>
                 <Image class="lp-others__img" src={storeImage(o.image)} alt="" width={160} height={160} widths={[160, 320]} sizes="80px" loading="lazy" />
                 <span class="lp-others__text">
                   <span class="lp-others__city">{t.cities[o.cityShort as keyof typeof t.cities] ?? o.cityShort}</span>

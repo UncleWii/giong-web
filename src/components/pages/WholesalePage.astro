@@ -8,10 +8,10 @@ import { images, type ImageSlug } from "../../lib/images";
 import vi from "../../content/ngua-o.json";
 import en from "../../content/i18n/ngua-o.en.json";
 import ko from "../../content/i18n/ngua-o.ko.json";
-import { alternatesFor, type Lang } from "../../lib/lang";
+import { alternatesFor, type CoreLang } from "../../lib/lang";
 
 interface Props {
-  lang?: Lang;
+  lang?: CoreLang;
 }
 
 const { lang = "vi" } = Astro.props;

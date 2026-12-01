@@ -14,6 +14,7 @@ const names: Record<Lang, { code: string; name: string }> = {
   vi: { code: "VI", name: "Tiếng Việt" },
   en: { code: "EN", name: "English" },
   ko: { code: "KO", name: "한국어" },
+  ru: { code: "RU", name: "Русский" },
 };
 const available = LANGS.filter((l) => alternates[l]);
 const shortLabel = (l: Lang) => (l === "ko" ? "한국어" : names[l].code);
@@ -21,8 +22,8 @@ const shortLabel = (l: Lang) => (l === "ko" ? "한국어" : names[l].code);
 
 {
   available.length > 1 && (
-    <div class="langswitch" data-lang-switch data-vi-tri="header">
-      <ul class="langswitch__group" aria-label="Language · Ngôn ngữ · 언어">
+    <div class:list={["langswitch", { "langswitch--many": available.length > 3 }]} data-lang-switch data-vi-tri="header">
+      <ul class="langswitch__group" aria-label="Language · Ngôn ngữ · 언어 · Язык">
         {available.map((l) => (
           <li>
             {l === lang ? (
@@ -233,6 +234,26 @@ const shortLabel = (l: Lang) => (l === "ko" ? "한국어" : names[l].code);
 
     .langswitch__menu {
       display: none;
+    }
+  }
+
+  /* Trang có 4 ngôn ngữ: viên thuốc gọn hơn và chỉ hiện từ màn hình đủ rộng, hẹp hơn dùng nút gọn + danh sách. */
+  .langswitch--many .langswitch__group {
+    gap: 4px;
+  }
+
+  .langswitch--many .pill {
+    gap: 5px;
+    padding-inline: 7px;
+  }
+
+  @media (min-width: 1240px) and (max-width: 1279px) {
+    .langswitch--many .langswitch__group {
+      display: none;
+    }
+
+    .langswitch--many .langswitch__menu {
+      display: block;
     }
   }
 </style>

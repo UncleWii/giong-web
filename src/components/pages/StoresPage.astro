@@ -6,10 +6,10 @@ import { images, type ImageSlug } from "../../lib/images";
 import data from "../../content/cua-hang.json";
 import { storeImage, mapsUrl, storePath } from "../../lib/stores";
 import i18n from "../../content/cua-hang-i18n.json";
-import { alternatesFor, localize, type Lang } from "../../lib/lang";
+import { alternatesFor, localize, type CoreLang } from "../../lib/lang";
 
 interface Props {
-  lang?: Lang;
+  lang?: CoreLang;
 }
 
 const { lang = "vi" } = Astro.props;

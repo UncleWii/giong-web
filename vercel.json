@@ -6,6 +6,30 @@
         {
           "type": "query",
           "key": "lang",
+          "value": "ru"
+        }
+      ],
+      "destination": "/ru/cua-hang/nha-trang/",
+      "permanent": false
+    },
+    {
+      "source": "/cua-hang/nha-trang-tran-hung-dao/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "ru"
+        }
+      ],
+      "destination": "/ru/cua-hang/nha-trang/",
+      "permanent": false
+    },
+    {
+      "source": "/cua-hang/nha-trang-tran-hung-dao",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
           "value": "ko"
         }
       ],

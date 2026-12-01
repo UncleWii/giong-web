@@ -1,16 +1,20 @@
 ---
-// Trang quán bản English và 한국어: /en/cua-hang/<quán> và /ko/cua-hang/<quán>.
-// Quán nào có bản dịch trong src/content/cua-hang-i18n.json (khoá "stores") thì tự có hai trang này.
+// Trang quán bản English, 한국어, Русский: /en/…, /ko/…, /ru/cua-hang/<quán>.
+// Quán có bản dịch ngôn ngữ nào trong src/content/cua-hang-i18n.json (khoá "stores") thì tự có trang ngôn ngữ đó.
 import StorePage from "../../../components/StorePage.astro";
 import i18n from "../../../content/cua-hang-i18n.json";
 import { stores } from "../../../lib/stores";
 
 export function getStaticPaths() {
-  const langs = ["en", "ko"] as const;
-  const translated = i18n.stores as Record<string, { pathSlug: string }>;
+  const langs = ["en", "ko", "ru"] as const;
+  const translated = i18n.stores as Record<string, { pathSlug: string; en?: object; ko?: object; ru?: object }>;
   return stores
     .filter((store) => translated[store.slug])
-    .flatMap((store) => langs.map((lang) => ({ params: { lang, slug: translated[store.slug].pathSlug }, props: { store, lang } })));
+    .flatMap((store) =>
+      langs
+        .filter((lang) => translated[store.slug][lang])
+        .map((lang) => ({ params: { lang, slug: translated[store.slug].pathSlug }, props: { store, lang } }))
+    );
 }
 
 const { store, lang } = Astro.props;

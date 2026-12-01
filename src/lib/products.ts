@@ -218,9 +218,13 @@ export const productUrl = (p: Product | string) => `/san-pham/${typeof p === "st
 /** Giá trị tham số đo lường dong_san_pham: classic / robusta / arabica / blend / hoa_tan. */
 export const dongSanPham = (p: Product) => p.series.replace("-", "_");
 
-/** 195000 → "195.000đ" (vi) · "195,000 VND" (en / ko) */
-export const formatPrice = (vnd: number, lang: Lang = "vi") =>
-  lang === "vi" ? `${new Intl.NumberFormat("vi-VN").format(vnd)}đ` : `${new Intl.NumberFormat("en-US").format(vnd)} VND`;
+/** 195000 → "195.000đ" (vi) · "195,000 VND" (en / ko) · "195 000 VND" (ru) */
+export const formatPrice = (vnd: number, lang: Lang = "vi") => {
+  if (lang === "vi") return `${new Intl.NumberFormat("vi-VN").format(vnd)}đ`;
+  // Tiếng Nga: phân cách hàng nghìn bằng khoảng trắng không ngắt dòng.
+  if (lang === "ru") return `${new Intl.NumberFormat("ru-RU").format(vnd)}\u00a0VND`;
+  return `${new Intl.NumberFormat("en-US").format(vnd)} VND`;
+};
 
 /**
  * Chữ hiển thị của sản phẩm theo ngôn ngữ (bản dịch ở src/content/i18n/products.json). Tên sản phẩm giữ nguyên.
