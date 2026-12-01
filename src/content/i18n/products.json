@@ -1,0 +1,209 @@
+{
+ "series": {
+  "en": {
+   "hoa-tan": "Instant coffee"
+  },
+  "ko": {
+   "hoa-tan": "인스턴트 커피",
+   "robusta": "Robusta Series · 파인 로부스타"
+  }
+ },
+ "en": {
+  "giong-gia": {
+   "story": "Resilient and steadfast: a bold structure with a deep, full finish.",
+   "bean": "Robusta blend from the Central Highlands",
+   "origin": "Central Highlands",
+   "notes": [
+    "Chocolate"
+   ]
+  },
+  "nang-can": {
+   "story": "A symbol of hard work: honest, rich energy to start your day.",
+   "bean": "Arabica blend from the Central Highlands",
+   "origin": "Central Highlands",
+   "notes": [
+    "Fruit",
+    "caramel"
+   ]
+  },
+  "thien-ly": {
+   "story": "Enduring and supple: harmonious and graceful, bridging every distance.",
+   "bean": "Arabica blend from the Central Highlands",
+   "origin": "Central Highlands",
+   "notes": [
+    "Lemon",
+    "passion fruit",
+    "mint"
+   ]
+  },
+  "thien": {
+   "story": "Full of highland sun and wind: bold, with a gently sweet aftertaste and natural balance.",
+   "bean": "Robusta – Kon Tum",
+   "origin": "Kon Tum",
+   "notes": [
+    "Cacao",
+    "coconut milk"
+   ]
+  },
+  "dia": {
+   "story": "Grown in harmony with nature on red basalt soil: full-bodied yet clean, with a long finish.",
+   "bean": "Robusta – Đắk Nông",
+   "origin": "Đắk Nông",
+   "notes": [
+    "Orange",
+    "kumquat"
+   ]
+  },
+  "nhan": {
+   "story": "Devoted hands and carefully selected green beans: silky and well rounded.",
+   "bean": "Robusta – Di Linh",
+   "origin": "Di Linh",
+   "notes": [
+    "Sugarcane molasses",
+    "peach"
+   ]
+  },
+  "ho": {
+   "story": "A bright opening song: gentle acidity, a pure aroma and a refreshing cup.",
+   "bean": "Arabica – Măng Đen",
+   "origin": "Măng Đen",
+   "notes": [
+    "Cinnamon",
+    "licorice"
+   ]
+  },
+  "cheo": {
+   "story": "Understated with a lingering finish: elegant acidity and a hint of wild apricot.",
+   "bean": "Arabica – Điện Biên",
+   "origin": "Điện Biên",
+   "notes": [
+    "Cashew",
+    "wild apricot"
+   ]
+  },
+  "tuong": {
+   "story": "A dramatic climax: a distinctive jackfruit aroma and ripe grapes.",
+   "bean": "Arabica – Cầu Đất",
+   "origin": "Cầu Đất",
+   "notes": [
+    "Grape",
+    "jackfruit"
+   ]
+  },
+  "quyet-tien": {
+   "story": "Celebrating 50 years of reunification: a symbol of one united Vietnam.",
+   "bean": "Blend of Di Linh Robusta & Cầu Đất Arabica",
+   "origin": "Di Linh & Cầu Đất",
+   "notes": [
+    "Jackfruit",
+    "orange"
+   ]
+  },
+  "hoa-tan-3in1": {
+   "story": "Quick but never rushed, convenient but never a compromise. The full, rich taste in 1 minute 30 seconds.",
+   "bean": "",
+   "origin": "",
+   "notes": [],
+   "name": "3-in-1 instant coffee"
+  }
+ },
+ "ko": {
+  "giong-gia": {
+   "story": "강인하고 굳건한 기개: 탄탄한 구조감과 깊고 묵직한 여운.",
+   "bean": "중부 고원(떠이응우옌) 로부스타 블렌드",
+   "origin": "중부 고원(떠이응우옌)",
+   "notes": [
+    "초콜릿"
+   ]
+  },
+  "nang-can": {
+   "story": "성실함의 상징: 소박하지만 진한, 하루를 여는 에너지.",
+   "bean": "중부 고원(떠이응우옌) 아라비카 블렌드",
+   "origin": "중부 고원(떠이응우옌)",
+   "notes": [
+    "과일",
+    "카라멜"
+   ]
+  },
+  "thien-ly": {
+   "story": "꾸준하고 유연한 힘: 조화롭고 우아하며 모든 거리를 이어 주는 맛.",
+   "bean": "중부 고원(떠이응우옌) 아라비카 블렌드",
+   "origin": "중부 고원(떠이응우옌)",
+   "notes": [
+    "레몬",
+    "패션프루트",
+    "민트"
+   ]
+  },
+  "thien": {
+   "story": "고원의 햇살과 바람을 그대로: 진한 풍미와 은은한 단맛의 여운, 자연스러운 균형.",
+   "bean": "로부스타 – 꼰뚬(Kon Tum)",
+   "origin": "꼰뚬(Kon Tum)",
+   "notes": [
+    "카카오",
+    "코코넛 밀크"
+   ]
+  },
+  "dia": {
+   "story": "붉은 현무암 토양에서 자연의 순리대로: 묵직한 바디와 깔끔한 맛, 긴 여운.",
+   "bean": "로부스타 – 닥농(Đắk Nông)",
+   "origin": "닥농(Đắk Nông)",
+   "notes": [
+    "오렌지",
+    "금귤"
+   ]
+  },
+  "nhan": {
+   "story": "정성 어린 손길과 엄선한 생두: 부드럽고 균형 잡힌 맛.",
+   "bean": "로부스타 – 지린(Di Linh)",
+   "origin": "지린(Di Linh)",
+   "notes": [
+    "사탕수수 당밀",
+    "복숭아"
+   ]
+  },
+  "ho": {
+   "story": "맑게 여는 첫 소절: 은은한 산미와 깨끗한 향, 상쾌한 한 잔.",
+   "bean": "아라비카 – 망덴(Măng Đen)",
+   "origin": "망덴(Măng Đen)",
+   "notes": [
+    "시나몬",
+    "감초"
+   ]
+  },
+  "cheo": {
+   "story": "담백하게 오래 남는 여운: 우아한 산미와 은은한 야생 살구 향.",
+   "bean": "아라비카 – 디엔비엔(Điện Biên)",
+   "origin": "디엔비엔(Điện Biên)",
+   "notes": [
+    "캐슈넛",
+    "야생 살구"
+   ]
+  },
+  "tuong": {
+   "story": "극적으로 터지는 절정: 개성 있는 잭프루트 향과 잘 익은 포도.",
+   "bean": "아라비카 – 꺼우덧(Cầu Đất)",
+   "origin": "꺼우덧(Cầu Đất)",
+   "notes": [
+    "포도",
+    "잭프루트"
+   ]
+  },
+  "quyet-tien": {
+   "story": "베트남 통일 50주년 기념: 하나 된 베트남의 상징.",
+   "bean": "지린 로부스타 & 꺼우덧 아라비카 블렌드",
+   "origin": "지린 & 꺼우덧",
+   "notes": [
+    "잭프루트",
+    "오렌지"
+   ]
+  },
+  "hoa-tan-3in1": {
+   "story": "빠르지만 서두르지 않고, 간편하지만 타협하지 않습니다. 1분 30초면 완성되는 진한 풍미.",
+   "bean": "",
+   "origin": "",
+   "notes": [],
+   "name": "3in1 인스턴트 커피"
+  }
+ }
+}

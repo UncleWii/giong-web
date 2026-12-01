@@ -183,7 +183,8 @@ function viTriOf(el: HTMLElement): string {
   const own = el.closest<HTMLElement>("[data-vi-tri]")?.dataset.viTri;
   if (own) return own;
   if (el.closest("footer")) return "footer";
-  const path = location.pathname.replace(/\/+$/, "") || "/";
+  // Bỏ tiền tố ngôn ngữ (/en, /ko) để vi_tri giống nhau ở cả 3 ngôn ngữ.
+  const path = location.pathname.replace(/^\/(en|ko)(?=\/|$)/, "").replace(/\/+$/, "") || "/";
   if (path === "/") return "trang_chu";
   if (path === "/san-pham") return "san_pham_danh_sach";
   if (path.startsWith("/san-pham/")) return "san_pham_chi_tiet";

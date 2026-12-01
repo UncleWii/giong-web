@@ -38,7 +38,7 @@
     },
     {
       "title": "Robusta Series",
-      "intro": "Khắc họa trọn vẹn triết lý tự nhiên, thổ nhưỡng và con người qua ba dòng Robusta bản địa độc bản, mang đến trải nghiệm đậm đà, thân dày và êm mượt đặc trưng của đại ngàn.",
+      "intro": "Fine Robusta bản địa Việt Nam: khắc họa trọn vẹn triết lý tự nhiên, thổ nhưỡng và con người qua ba dòng Robusta bản địa độc bản, mang đến trải nghiệm đậm đà, thân dày và êm mượt đặc trưng của đại ngàn.",
       "items": [
         "thien",
         "dia",
@@ -102,5 +102,17 @@
       "label": "Organic"
     }
   ],
-  "detailLabel": "Xem chi tiết"
+  "detailLabel": "Xem chi tiết",
+  "ui": {
+    "metaTitle": "Cà phê",
+    "metaDescription": "Cà phê hạt Single Origin rang mộc của Gióng: Fine Robusta (Robusta Series), Arabica Series, Classic Series; cà phê hòa tan, cà phê sỉ HORECA.",
+    "tabsAria": "Nhóm sản phẩm",
+    "filterTitle": "Lọc theo dòng cà phê",
+    "filterAria": "Lọc cà phê hạt/bột theo dòng",
+    "clear": "Xóa lọc",
+    "statusAll": "Đang xem tất cả {n} sản phẩm",
+    "statusFiltered": "Đang lọc “{label}”: {n}/{total} sản phẩm",
+    "bagAlt": "Gói cà phê {name}",
+    "shopeeAria": "Mua {name} trên Shopee"
+  }
 }

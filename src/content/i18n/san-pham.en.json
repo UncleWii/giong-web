@@ -1,0 +1,118 @@
+{
+ "hero": {
+  "title": "Coffee",
+  "image": "giongfarm-127"
+ },
+ "singleOrigin": {
+  "title": "Single origin",
+  "text": "Meet Gióng’s single-origin coffee beans: high quality, pure roasted, with nothing added. Every bag is a piece of Vietnamese culture and a harmony of flavours gathered from the country’s renowned growing regions, ready to keep you company every day."
+ },
+ "buyLabel": "Buy on Shopee",
+ "tabs": [
+  {
+   "id": "hat-bot",
+   "label": "Whole bean & ground"
+  },
+  {
+   "id": "hoa-tan",
+   "label": "Instant & drip bags"
+  },
+  {
+   "id": "horeca",
+   "label": "Wholesale / HORECA"
+  },
+  {
+   "id": "merch",
+   "label": "Merchandise"
+  }
+ ],
+ "series": [
+  {
+   "title": "Classic Series",
+   "intro": "Inspired by the resilience of the Vietnamese people and grown in the rich soil of the Central Highlands, with a refined range of roasts for every familiar taste.",
+   "items": [
+    "giong-gia",
+    "nang-can",
+    "thien-ly"
+   ]
+  },
+  {
+   "title": "Robusta Series",
+   "intro": "Fine Robusta from Vietnam: three distinctive native Robustas that pay tribute to nature, soil and people. Bold, full-bodied and silky, as only the highland forests can offer.",
+   "items": [
+    "thien",
+    "dia",
+    "nhan"
+   ]
+  },
+  {
+   "title": "Arabica Series",
+   "intro": "Highland Arabica meets traditional performing arts in three one-of-a-kind acts: refined, powerful and hard to forget.",
+   "items": [
+    "ho",
+    "cheo",
+    "tuong"
+   ]
+  },
+  {
+   "title": "Blend Series",
+   "intro": "Created for the 50th anniversary of Vietnam’s reunification. More than a blend of two coffees, Quyết Tiến stands for unity: North and South, every language, accent and skin tone, now one Vietnam.",
+   "items": [
+    "quyet-tien"
+   ]
+  }
+ ],
+ "instant": {
+  "title": "Instant coffee",
+  "items": [
+   "hoa-tan-3in1"
+  ]
+ },
+ "horeca": {
+  "title": "Wholesale coffee for restaurants, hotels, offices and HORECA",
+  "text": "Ngựa Ô supplies clean, high-quality, pure-roasted Vietnamese coffee to cafés, restaurants, hotels and trade partners. With a closed supply chain from farm to roastery, Ngựa Ô offers consistent quality and flexible terms, with orders from 3 kg.",
+  "cta": "About wholesale supply (Vietnamese)",
+  "href": "/ngua-o"
+ },
+ "comingSoon": "Coming soon",
+ "labels": {
+  "bean": "Beans",
+  "notes": "Tasting notes",
+  "price": "Price"
+ },
+ "filters": [
+  {
+   "id": "all",
+   "label": "All"
+  },
+  {
+   "id": "robusta",
+   "label": "Robusta"
+  },
+  {
+   "id": "arabica",
+   "label": "Arabica"
+  },
+  {
+   "id": "blend",
+   "label": "Blend"
+  },
+  {
+   "id": "organic",
+   "label": "Organic"
+  }
+ ],
+ "detailLabel": "View details",
+ "ui": {
+  "metaTitle": "Vietnamese coffee beans – Fine Robusta & Arabica, single origin",
+  "metaDescription": "Gióng pure-roasted Vietnamese coffee beans: single-origin Fine Robusta and Arabica, Classic and Blend series, plus instant coffee. Prices include VAT; buy on Shopee.",
+  "tabsAria": "Product groups",
+  "filterTitle": "Filter by coffee type",
+  "filterAria": "Filter whole bean and ground coffee",
+  "clear": "Clear filter",
+  "statusAll": "Showing all {n} products",
+  "statusFiltered": "Filtered by “{label}”: {n}/{total} products",
+  "bagAlt": "{name} coffee bag",
+  "shopeeAria": "Buy {name} on Shopee"
+ }
+}

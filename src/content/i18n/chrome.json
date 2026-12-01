@@ -1,0 +1,158 @@
+{
+ "vi": {
+  "skip": "Bỏ qua đến nội dung chính",
+  "logoAria": "Gióng — trang chủ",
+  "navAria": "Điều hướng chính",
+  "menuOpen": "Mở menu",
+  "nav": {
+   "home": "Trang chủ",
+   "farm": "Farm / Xưởng Rang",
+   "products": "Sản Phẩm",
+   "stores": "Cửa Hàng",
+   "wholesale": "Mua Sỉ",
+   "menu": "Menu",
+   "story": "Câu chuyện",
+   "storyGiong": "Câu chuyện Gióng",
+   "thienLy": "Hành trình Thiên Lý",
+   "knowledge": "Kiến thức cà phê"
+  },
+  "footer": {
+   "stores": "Hệ thống cửa hàng",
+   "regions": {
+    "Hà Nội": "Hà Nội",
+    "Hồ Chí Minh": "Hồ Chí Minh",
+    "Đà Nẵng": "Đà Nẵng",
+    "Khánh Hòa": "Khánh Hòa"
+   },
+   "directions": "Chỉ đường",
+   "directionsAria": "Chỉ đường tới {name}",
+   "contact": "Liên hệ",
+   "company": "Công ty cổ phần Eco Gióng.",
+   "tax": "MST",
+   "hotline": "Hotline",
+   "email": "E-mail",
+   "offices": "Văn phòng:",
+   "copyright": "Bản quyền",
+   "policiesAria": "Chính sách",
+   "policies": [
+    "Chính sách quyền riêng tư",
+    "Điều lệ và điều khoản thành viên",
+    "Đổi trả và hoàn tiền",
+    "Thanh toán",
+    "Vận chuyển và kiểm tra hàng",
+    "Hồ sơ tự công bố sản phẩm"
+   ]
+  },
+  "zalo": {
+   "aria": "Liên hệ qua Zalo",
+   "si": "Mua sỉ",
+   "siAria": "Liên hệ mua sỉ qua Zalo 094 105 9999",
+   "le": "Mua lẻ",
+   "leAria": "Liên hệ mua lẻ cà phê hạt, bột qua Zalo 090 149 9914"
+  }
+ },
+ "en": {
+  "skip": "Skip to main content",
+  "logoAria": "Gióng — home",
+  "navAria": "Main navigation",
+  "menuOpen": "Open menu",
+  "nav": {
+   "home": "Home",
+   "farm": "Farm & Roastery",
+   "products": "Coffee",
+   "stores": "Stores",
+   "wholesale": "Wholesale",
+   "menu": "Menu",
+   "story": "Our story",
+   "storyGiong": "The Gióng story",
+   "thienLy": "The Thiên Lý journey",
+   "knowledge": "Coffee guides"
+  },
+  "footer": {
+   "stores": "Our stores",
+   "regions": {
+    "Hà Nội": "Hanoi",
+    "Hồ Chí Minh": "Ho Chi Minh City",
+    "Đà Nẵng": "Da Nang",
+    "Khánh Hòa": "Khanh Hoa"
+   },
+   "directions": "Directions",
+   "directionsAria": "Directions to {name}",
+   "contact": "Contact",
+   "company": "Eco Gióng Joint Stock Company",
+   "tax": "Tax code",
+   "hotline": "Hotline",
+   "email": "E-mail",
+   "offices": "Offices:",
+   "copyright": "Copyright",
+   "policiesAria": "Policies",
+   "policies": [
+    "Privacy policy (VI)",
+    "Membership terms (VI)",
+    "Returns & refunds (VI)",
+    "Payment (VI)",
+    "Shipping & inspection (VI)",
+    "Product declarations (VI)"
+   ]
+  },
+  "zalo": {
+   "aria": "Contact us on Zalo",
+   "si": "Wholesale",
+   "siAria": "Wholesale enquiries on Zalo, +84 94 105 9999",
+   "le": "Retail",
+   "leAria": "Buy coffee beans on Zalo, +84 90 149 9914"
+  }
+ },
+ "ko": {
+  "skip": "본문 바로가기",
+  "logoAria": "Gióng — 홈",
+  "navAria": "주 메뉴",
+  "menuOpen": "메뉴 열기",
+  "nav": {
+   "home": "홈",
+   "farm": "농장 · 로스터리",
+   "products": "원두",
+   "stores": "매장",
+   "wholesale": "도매",
+   "menu": "메뉴",
+   "story": "스토리",
+   "storyGiong": "Gióng 이야기",
+   "thienLy": "Thiên Lý 여정",
+   "knowledge": "커피 상식"
+  },
+  "footer": {
+   "stores": "매장 안내",
+   "regions": {
+    "Hà Nội": "하노이",
+    "Hồ Chí Minh": "호찌민",
+    "Đà Nẵng": "다낭",
+    "Khánh Hòa": "카인호아"
+   },
+   "directions": "길찾기",
+   "directionsAria": "{name} 길찾기",
+   "contact": "문의",
+   "company": "Eco Gióng 주식회사",
+   "tax": "사업자등록번호",
+   "hotline": "대표전화",
+   "email": "이메일",
+   "offices": "사무소:",
+   "copyright": "저작권",
+   "policiesAria": "정책",
+   "policies": [
+    "개인정보 처리방침 (베트남어)",
+    "멤버십 약관 (베트남어)",
+    "교환·환불 (베트남어)",
+    "결제 (베트남어)",
+    "배송·검수 (베트남어)",
+    "제품 자체 신고서 (베트남어)"
+   ]
+  },
+  "zalo": {
+   "aria": "Zalo로 문의",
+   "si": "도매",
+   "siAria": "Zalo 도매 문의 +84 94 105 9999",
+   "le": "소매",
+   "leAria": "Zalo 원두 구매 문의 +84 90 149 9914"
+  }
+ }
+}

@@ -1,0 +1,11 @@
+---
+import MenuPage from "../../components/pages/MenuPage.astro";
+
+export function getStaticPaths() {
+  return (["en", "ko"] as const).map((lang) => ({ params: { lang }, props: { lang } }));
+}
+
+const { lang } = Astro.props;
+---
+
+<MenuPage lang={lang} />

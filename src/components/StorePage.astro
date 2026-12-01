@@ -11,10 +11,10 @@ import PhotoSlot from "./PhotoSlot.astro";
 import FeaturedProducts from "./FeaturedProducts.astro";
 import DebugOnly from "./DebugOnly.astro";
 import data from "../content/cua-hang.json";
-import { getProduct } from "../lib/products";
+import { getProduct, localizeProduct, productUrl } from "../lib/products";
 import i18n from "../content/cua-hang-i18n.json";
 import { stores, storeImage, mapsUrl, embedUrl, storePath, hotlineOf, telHref, amenityLabel, storePhoto, type Store } from "../lib/stores";
-import { storeLangPaths, type Lang } from "../lib/lang";
+import { storeLangPaths, localize, type Lang } from "../lib/lang";
 
 interface Props {
   store: Store;
@@ -25,7 +25,7 @@ const { store: s, lang = "vi" } = Astro.props;
 const t = i18n.ui[lang];
 const fill = (tpl: string, vars: Record<string, string | number>) => tpl.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ""));
 // Bản dịch riêng của quán (en / ko). Tiếng Việt dùng thẳng dữ liệu gốc trong cua-hang.json.
-type StoreTr = { name: string; h1: string; city: string; locationHint: string; description: string; amenities: Record<string, string>; products: Record<string, { bean?: string; notes?: string[] }> };
+type StoreTr = { name: string; h1: string; city: string; locationHint: string; description: string; amenities: Record<string, string>; metaTitle?: string; metaDescription?: string };
 const trs = (i18n.stores as Record<string, { en: StoreTr; ko: StoreTr }>)[s.slug];
 const tr = lang === "vi" ? undefined : trs?.[lang];
 const hasTranslations = Boolean(trs);
@@ -50,6 +50,8 @@ const dishesView = dishes.map((d, i) => ({
   description: dishTr?.[i]?.description ?? d.description,
 }));
 const featured = (s.featuredProducts ?? []).map(getProduct);
+// Chữ hạt / hương vị của gói cà phê theo ngôn ngữ (src/content/i18n/products.json).
+const productText = Object.fromEntries(featured.map((p) => [p.slug, localizeProduct(p, lang)]));
 // Quán đã có ảnh không gian thì chỉ hiện các ô có ảnh; chưa có ảnh nào thì ẩn cả khối (bản kiểm tra hiện đủ 6 khung giữ chỗ).
 const allSpace = [1, 2, 3, 4, 5, 6];
 const haveSpace = allSpace.filter((n) => storePhoto(s.slug, `khong-gian-${n}`));
@@ -58,8 +60,9 @@ const spaceReady = haveSpace.length > 0;
 const highlight = (id: string) => tr?.amenities?.[id] ?? data.amenities.find((a) => a.id === id)?.highlight ?? amenityLabel(id);
 
 const meta = { name, shortAddress: s.shortAddress, city: cityName, hours: s.hours, hotline };
-const title = fill(t.metaTitle, meta);
-const description = fill(t.metaDescription, meta);
+const title = tr?.metaTitle ?? fill(t.metaTitle, meta);
+const description = tr?.metaDescription ?? fill(t.metaDescription, meta);
+const menuHref = localize("/menu/", lang);
 
 const og = await getImage({ src: heroShot, width: 1200, height: 630, fit: "cover", format: "jpg", quality: 80 });
 
@@ -102,14 +105,29 @@ const amenityIcon: Record<string, string> = {
   <article class="lp" data-view-store data-chi-nhanh={s.trackId}>
     <!-- A. HERO: tên quán · trạng thái mở cửa · vị trí · nút Chỉ đường -->
     <section class="lp-hero" data-vi-tri="trang_quan_hero">
-      <div class="container lp-hero__inner">
+      <div class:list={["container lp-hero__inner", { "lp-hero__inner--pill": !hasTranslations }]}>
         {!hasTranslations && (
           <div class="lp-langs">
             <a class="lp-lang" href="#english" lang="en" aria-label="English information">English ↓</a>
           </div>
         )}
-        <div class="lp-hero__art">
-          <FloatingArtwork alt={t.artworkAlt} />
+        <div class="lp-hero__visual">
+          <div class="lp-hero__photo">
+            <PhotoSlot
+              slug={s.slug}
+              file="hero"
+              label="hero quán"
+              width={1600}
+              height={1000}
+              alt={fill(t.photoAlt, { name })}
+              sizes="(min-width: 900px) 52vw, 100vw"
+              loading="eager"
+              quality={70}
+            />
+          </div>
+          <div class="lp-hero__art">
+            <FloatingArtwork alt={t.artworkAlt} sizes="(min-width: 900px) 240px, 120px" />
+          </div>
         </div>
         <div class="lp-hero__copy">
           <p class="eyebrow">{tr?.city ?? s.city}</p>
@@ -123,8 +141,24 @@ const amenityIcon: Record<string, string> = {
             data-tpl-closed={t.statusClosed}
           >
             <span class="lp-status__dot" aria-hidden="true"></span>
-            <span data-status-text>{t.hours}: {s.hours}</span>
+            <span data-status-text></span>
           </p>
+          <ul class="lp-hero__facts">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                <circle cx="12" cy="10" r="2.6" stroke="currentColor" stroke-width="1.8" />
+              </svg>
+              <span><span class="visually-hidden">{t.address}: </span>{s.address}</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" />
+                <path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+              <span>{t.hours}: <strong>{s.hours}</strong></span>
+            </li>
+          </ul>
           <DebugOnly hide={isPlaceholder(tr?.locationHint ?? s.locationHint)}><p class="lp-hint">{tr?.locationHint ?? s.locationHint}</p></DebugOnly>
           <div class="lp-hero__cta">
             <a
@@ -149,18 +183,8 @@ const amenityIcon: Record<string, string> = {
       </div>
     </section>
 
-    <!-- B. ẢNH QUÁN LỚN + ĐIỂM NỔI BẬT -->
-    <section class="container lp-sec lp-photo" aria-label={t.photoAria}>
-      <PhotoSlot
-        slug={s.slug}
-        file="hero"
-        label="hero quán"
-        width={1600}
-        height={1000}
-        alt={fill(t.photoAlt, { name })}
-        sizes="(min-width: 1320px) 1280px, 100vw"
-        loading="eager"
-      />
+    <!-- B. ĐIỂM NỔI BẬT (ảnh quán lớn nằm ở hero) -->
+    <section class="container lp-sec lp-photo" aria-label={t.amenities}>
       {
         s.tags.length > 0 && (
           <ul class="lp-amenities" aria-label={t.amenities}>
@@ -201,7 +225,7 @@ const amenityIcon: Record<string, string> = {
             ))}
           </ul>
           <p class="lp-center">
-            <a class="big-btn big-btn--outline" href="/menu" data-track="xem_menu" data-chi-nhanh={s.trackId}>
+            <a class="big-btn big-btn--outline" href={menuHref} data-track="xem_menu" data-chi-nhanh={s.trackId}>
               <span>{t.menuFull}</span>
             </a>
           </p>
@@ -223,6 +247,7 @@ const amenityIcon: Record<string, string> = {
           zaloLabel={t.featuredZalo}
           zaloNote={t.featuredZaloNote}
           zaloHref={`https://zalo.me/${data.zaloRetail}`}
+          detailHref={(slug: string) => localize(`${productUrl(slug)}/`, lang)}
           text={
             lang === "vi"
               ? undefined
@@ -233,7 +258,7 @@ const amenityIcon: Record<string, string> = {
                   notes: t.featuredNotes,
                   currency: t.currency,
                   thousands: t.thousands,
-                  overrides: tr?.products,
+                  overrides: productText,
                 }
           }
         />
@@ -257,6 +282,7 @@ const amenityIcon: Record<string, string> = {
                 alt={fill(t.spaceAlt, { name, n })}
                 sizes="(min-width: 900px) 400px, 78vw"
                 zoom
+                zoomLabel={t.lightboxOpen}
               />
             </li>
           ))
@@ -388,7 +414,7 @@ const amenityIcon: Record<string, string> = {
       data-chi-nhanh={s.trackId}
     >{t.stickyDirections}</a>
     <a class="stickybar__btn" href={tel} data-track="click_goi_chi_nhanh" data-chi-nhanh={s.trackId}>{t.stickyCall}</a>
-    <a class="stickybar__btn" href="/menu" data-track="xem_menu" data-chi-nhanh={s.trackId}>{t.stickyMenu}</a>
+    <a class="stickybar__btn" href={menuHref} data-track="xem_menu" data-chi-nhanh={s.trackId}>{t.stickyMenu}</a>
   </nav>
 
   <dialog class="lightbox" data-lightbox-dialog aria-label={t.lightbox}>
@@ -562,9 +588,13 @@ const amenityIcon: Record<string, string> = {
   .lp-hero__inner {
     position: relative;
     display: grid;
-    gap: var(--space-xs);
-    /* Chừa chỗ phía trên cho hai nút ngôn ngữ (English ↓ / 한국어 ↓) để không đè lên artwork. */
-    padding-block: calc(var(--space-xs) + 44px) var(--space-md);
+    gap: var(--space-2xs);
+    padding-block: 0 var(--space-md);
+  }
+
+  /* Quán chưa có trang EN / KO: chừa chỗ cho nút "English ↓" phía trên ảnh. */
+  .lp-hero__inner--pill {
+    padding-top: calc(var(--space-xs) + 44px);
   }
 
   .lp-langs {
@@ -597,10 +627,45 @@ const amenityIcon: Record<string, string> = {
     background: var(--color-primary);
   }
 
-  /* Điện thoại: artwork nhỏ ở trên, nút Chỉ đường nằm trong màn hình đầu. */
+  /* Điện thoại: ảnh quán tràn viền ở trên cùng, artwork nhỏ dập dềnh ở góc; nút Chỉ đường nằm ngay dưới. */
+  .lp-hero__visual {
+    position: relative;
+    margin-inline: calc(var(--gutter) * -1);
+  }
+
+  .lp-hero__inner--pill .lp-hero__visual {
+    margin-inline: 0;
+  }
+
+  .lp-hero__photo :global(.slot) {
+    aspect-ratio: 16 / 9 !important;
+  }
+
   .lp-hero__art {
-    width: min(58vw, 260px);
-    margin-inline: auto;
+    position: absolute;
+    right: 6px;
+    bottom: -26px;
+    width: 112px;
+  }
+
+  /* Điện thoại màn hình thấp: ảnh dẹt hơn để nút Chỉ đường vẫn nằm trong màn hình đầu. */
+  @media (max-width: 899px) and (max-height: 740px) {
+    .lp-hero__photo :global(.slot) {
+      aspect-ratio: 12 / 5 !important;
+    }
+
+    .lp-hero__art {
+      width: 88px;
+      bottom: -20px;
+    }
+
+    .lp-hero__title {
+      font-size: 1.5rem;
+    }
+
+    .lp-hint {
+      margin-bottom: var(--space-2xs);
+    }
   }
 
   .lp-hero__title {
@@ -624,6 +689,30 @@ const amenityIcon: Record<string, string> = {
     height: 0.7em;
     border-radius: 50%;
     background: #9a9a92;
+  }
+
+  /* Giữ chỗ cho dòng trạng thái đến khi script tính xong (không làm trang bị nhảy). */
+  .lp-status:not([data-state]) {
+    visibility: hidden;
+  }
+
+  .lp-hero__facts {
+    display: grid;
+    gap: 0.25rem;
+    margin-bottom: var(--space-2xs);
+    font-size: var(--text-small);
+  }
+
+  .lp-hero__facts li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5em;
+  }
+
+  .lp-hero__facts svg {
+    flex: none;
+    margin-top: 0.2em;
+    color: var(--color-primary);
   }
 
   .lp-status[data-state="open"] .lp-status__dot {
@@ -1002,16 +1091,25 @@ const amenityIcon: Record<string, string> = {
       padding-block: var(--space-lg);
     }
 
-    .lp-hero__art {
+    .lp-hero__visual,
+    .lp-hero__inner--pill .lp-hero__visual {
       order: 2;
-      width: 100%;
-      max-width: 600px;
       margin-inline: 0;
+    }
+
+    .lp-hero__photo :global(.slot) {
+      aspect-ratio: 16 / 11 !important;
+    }
+
+    .lp-hero__art {
+      left: -48px;
+      right: auto;
+      bottom: -48px;
+      width: 220px;
     }
 
     .lp-hero__copy {
       order: 1;
-      padding-top: var(--space-md);
     }
 
     .lp-info {

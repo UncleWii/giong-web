@@ -1,0 +1,146 @@
+---
+// Trang menu dùng chung cho vi / en / ko: hiện ảnh menu của quán. Chữ trên trang ở src/content/i18n/pages.json (khóa "menu").
+import { Image, getImage } from "astro:assets";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../PageHero.astro";
+import { images } from "../../lib/images";
+import { alternatesFor, localize, type Lang } from "../../lib/lang";
+import pageText from "../../content/i18n/pages.json";
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = "vi" } = Astro.props;
+const t = pageText[lang].menu;
+import menuImage from "../../assets/images/Giong-caphe-menu2026-web.png";
+
+const full = await getImage({ src: menuImage, format: "webp", width: 3200, quality: 85 });
+---
+
+<BaseLayout
+  title={t.metaTitle}
+  description={t.metaDescription}
+  lang={lang}
+  alternates={alternatesFor("/menu/")}
+>
+  <PageHero
+    image={images["giong-236"]}
+    eyebrow={t.eyebrow}
+    title={t.title}
+    compact
+  />
+
+  <section class="menu container" aria-labelledby="menu-title">
+    <h2 id="menu-title" class="visually-hidden">{t.heading}</h2>
+
+    <p class="menu__hint" aria-hidden="true">{t.hint}</p>
+
+    <div class="menu__scroller" tabindex="0" role="region" aria-label={t.scrollerAria}>
+      <Image
+        class="menu__img"
+        src={menuImage}
+        alt={t.imageAlt}
+        widths={[800, 1200, 1600, 2400, 3200]}
+        sizes="(min-width: 1320px) 1320px, (min-width: 900px) 100vw, 1100px"
+        format="webp"
+        loading="eager"
+      />
+    </div>
+
+    <p class="menu__actions">
+      <a class="menu__open" href={full.src} target="_blank" rel="noopener noreferrer" data-track="xem_menu">
+        {t.open}
+      </a>
+      <a class="menu__find" href={localize("/cua-hang", lang)}>{t.find}</a>
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .menu {
+    padding-block: var(--space-lg) var(--space-xl);
+  }
+
+  .menu__hint {
+    font-size: var(--text-small);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-2xs);
+  }
+
+  /* Mobile: keep the menu legible (≈1100px wide) and let people swipe sideways. */
+  .menu__scroller {
+    overflow-x: auto;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .menu__img {
+    display: block;
+    width: 1100px;
+    max-width: none;
+    height: auto;
+  }
+
+  .menu__actions {
+    margin-top: var(--space-sm);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2xs);
+  }
+
+  .menu__open {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.5em 1.4em;
+    font-weight: 700;
+    font-size: var(--text-small);
+    text-decoration: none;
+    color: var(--color-accent);
+    background: var(--color-primary);
+    transition: background var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
+  }
+
+  .menu__find {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.5em 1.4em;
+    font-weight: 700;
+    font-size: var(--text-small);
+    text-decoration: none;
+    color: var(--color-primary);
+    border: var(--border-width) solid var(--color-primary);
+    transition: background var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
+  }
+
+  .menu__find:hover,
+  .menu__find:focus-visible {
+    background: var(--color-primary);
+    color: var(--color-accent);
+  }
+
+  .menu__open:hover {
+    background: var(--color-accent);
+    color: var(--color-ink);
+  }
+
+  @media (min-width: 900px) {
+    .menu__hint {
+      display: none;
+    }
+
+    .menu__scroller {
+      overflow: visible;
+      margin-inline: 0;
+      padding-inline: 0;
+    }
+
+    .menu__img {
+      width: 100%;
+    }
+  }
+</style>

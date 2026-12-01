@@ -169,28 +169,8 @@
      "roastery": "Roasted on-site",
      "ac": "Air-conditioned"
     },
-    "products": {
-     "giong-gia": {
-      "bean": "Robusta blend from the Central Highlands",
-      "notes": [
-       "Chocolate"
-      ]
-     },
-     "nang-can": {
-      "bean": "Arabica blend from the Central Highlands",
-      "notes": [
-       "Fruity",
-       "caramel"
-      ]
-     },
-     "cheo": {
-      "bean": "Arabica – Điện Biên",
-      "notes": [
-       "Cashew",
-       "wild apricot"
-      ]
-     }
-    }
+    "metaTitle": "Gióng Nha Trang – Vietnamese coffee & roastery, 250 m from the beach",
+    "metaDescription": "Gióng café and roastery in Nha Trang, 250 m from the central beach: Vietnamese coffee, phin drip and cold brew. Open 07:00 – 22:00 at 15 Trần Hưng Đạo. Directions and menu."
    },
    "ko": {
     "name": "Gióng(지옹) 나트랑",
@@ -204,28 +184,37 @@
      "roastery": "매장 직접 로스팅",
      "ac": "에어컨 완비"
     },
-    "products": {
-     "giong-gia": {
-      "bean": "중부 고원(떠이응우옌)산 로부스타 블렌드",
-      "notes": [
-       "초콜릿"
-      ]
-     },
-     "nang-can": {
-      "bean": "중부 고원(떠이응우옌)산 아라비카 블렌드",
-      "notes": [
-       "과일",
-       "카라멜"
-      ]
-     },
-     "cheo": {
-      "bean": "아라비카 – Điện Biên",
-      "notes": [
-       "캐슈넛",
-       "야생 살구"
-      ]
-     }
-    }
+    "metaTitle": "나트랑 카페 Gióng(지옹) – 핀 드립 · 콜드브루 · 로스팅 커피, 해변 250m",
+    "metaDescription": "나트랑 시내 해변에서 250m, 매장에서 직접 로스팅하는 Gióng(지옹) 카페. 베트남 커피, 핀 드립, 콜드브루. 영업시간 07:00 – 22:00, 15 Trần Hưng Đạo. 구글 지도 길찾기와 메뉴."
+   }
+  },
+  "hoi-an-nguyen-thai-hoc": {
+   "pathSlug": "hoi-an",
+   "en": {
+    "name": "Gióng Hội An",
+    "h1": "Gióng Hội An – 09 Nguyễn Thái Học",
+    "city": "Hoi An",
+    "locationHint": "Premium Vietnamese coffee in an old house with a mossy tiled roof, right in Hoi An Ancient Town.",
+    "description": "A moss-covered house under a dark tiled roof, where the unhurried soul of Hoi An meets modern specialty coffee.",
+    "amenities": {
+     "outside": "Outdoor seating",
+     "pet": "Pet-friendly"
+    },
+    "metaTitle": "Gióng Hoi An – Vietnamese coffee in an Ancient Town heritage house",
+    "metaDescription": "Gióng café in an old house in Hoi An Ancient Town: Vietnamese coffee, phin drip and cold brew. Open 08:00 – 21:30 at 09 Nguyễn Thái Học. Directions and menu."
+   },
+   "ko": {
+    "name": "Gióng(지옹) 호이안",
+    "h1": "Gióng(지옹) 호이안 – 09 Nguyễn Thái Học",
+    "city": "호이안",
+    "locationHint": "호이안 올드타운 한복판, 이끼 낀 기와지붕의 고택에서 즐기는 프리미엄 베트남 커피.",
+    "description": "짙은 갈색 기와지붕 아래 이끼 낀 고택에서, 호이안의 소박한 정취와 현대적인 스페셜티 커피가 만납니다.",
+    "amenities": {
+     "outside": "야외 좌석",
+     "pet": "반려동물 동반 가능"
+    },
+    "metaTitle": "호이안 카페 Gióng(지옹) – 올드타운 고택의 핀 드립 · 베트남 커피",
+    "metaDescription": "호이안 올드타운 고택 카페 Gióng(지옹). 베트남 커피, 핀 드립, 콜드브루. 영업시간 08:00 – 21:30, 09 Nguyễn Thái Học. 구글 지도 길찾기와 메뉴."
    }
   }
  },

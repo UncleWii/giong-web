@@ -1,0 +1,119 @@
+{
+ "vi": {
+  "story": {
+   "metaTitle": "Câu chuyện Gióng",
+   "metaDescription": "Gióng Café ra đời từ tinh thần “Gióng trống mở cờ”: hành trình định vị cà phê thuần Việt, câu chuyện thương hiệu và triết lý High-quality Vietnamese Coffee & Rethink Robusta.",
+   "visit": "Ghé Gióng gần bạn",
+   "tryRobusta": "Thử Robusta Gióng"
+  },
+  "product": {
+   "crumb": "Cà phê",
+   "bean": "Hạt",
+   "origin": "Vùng trồng",
+   "altitude": "Độ cao",
+   "notes": "Hương vị",
+   "certs": "Chứng nhận",
+   "iso": "Chứng nhận ISO 22000",
+   "fda": "FDA Approved — Food and Drug Administration",
+   "organic": "Sản phẩm hữu cơ — Vietnam Certified Organic (VCO)",
+   "vat": "Giá đã bao gồm VAT",
+   "more": "Có thể bạn cũng thích",
+   "all": "Xem tất cả sản phẩm",
+   "buy": "Mua trên Shopee",
+   "descSeries": "{name} — {series} của Gióng.",
+   "descNotes": "Hương vị: {notes}.",
+   "descPrice": "Giá {price} (đã gồm VAT).",
+   "descBuy": "Mua trên Shopee."
+  },
+  "menu": {
+   "metaTitle": "Menu",
+   "metaDescription": "Menu thức uống tại cửa hàng Gióng 2026: cà phê, trà, trà sữa, đá xay, cold brew, artisan menu và topping.",
+   "eyebrow": "Tại cửa hàng",
+   "title": "Menu 2026",
+   "heading": "Menu thức uống tại cửa hàng",
+   "hint": "Vuốt ngang để xem toàn bộ menu",
+   "scrollerAria": "Menu thức uống, cuộn ngang để xem",
+   "imageAlt": "Menu thức uống Gióng 2026: Cà phê (Cà phê Ta 100% Robusta, Cà phê Bạn 100% Arabica, đá xay, cà phê ủ lạnh), Trà, Trà sữa, Bình trà, Artisan Menu chọn hạt và dụng cụ pha, đồ uống khác và topping. Giá tính theo đơn vị nghìn đồng, đã gồm VAT.",
+   "open": "Xem menu kích thước đầy đủ",
+   "find": "Tìm quán gần bạn"
+  }
+ },
+ "en": {
+  "story": {
+   "metaTitle": "The Gióng story – Vietnamese coffee brand",
+   "metaDescription": "How Gióng Café began: two friends, the spirit of beating the drums and raising the flags, native single-origin Vietnamese coffee and our Rethink Robusta philosophy.",
+   "visit": "Visit a Gióng near you",
+   "tryRobusta": "Try Gióng Robusta"
+  },
+  "product": {
+   "crumb": "Coffee",
+   "bean": "Beans",
+   "origin": "Origin",
+   "altitude": "Altitude",
+   "notes": "Tasting notes",
+   "certs": "Certifications",
+   "iso": "ISO 22000 certified",
+   "fda": "FDA Approved — Food and Drug Administration",
+   "organic": "Organic — Vietnam Certified Organic (VCO)",
+   "vat": "Price includes VAT",
+   "more": "You may also like",
+   "all": "See all coffee",
+   "buy": "Buy on Shopee",
+   "descSeries": "{name} — Gióng {series}.",
+   "descNotes": "Tasting notes: {notes}.",
+   "descPrice": "{price}, VAT included.",
+   "descBuy": "Buy on Shopee."
+  },
+  "menu": {
+   "metaTitle": "Menu – Vietnamese coffee, phin drip, cold brew & tea",
+   "metaDescription": "Gióng café menu with prices: Vietnamese coffee, phin drip, V60, cold brew, coconut coffee, tea and milk tea. Prices in thousand VND, VAT included.",
+   "eyebrow": "In our cafés",
+   "title": "Menu 2026",
+   "heading": "Drinks menu",
+   "hint": "Swipe sideways to see the whole menu",
+   "scrollerAria": "Drinks menu, scroll sideways",
+   "imageAlt": "Gióng 2026 drinks menu in Vietnamese and English: Vietnamese Robusta and Arabica coffee, ice blended, cold brew, tea, milk tea, tea pots, artisan phin and V60, other drinks and toppings. Prices in thousand VND, VAT included.",
+   "open": "Open the full-size menu",
+   "find": "Find a café near you"
+  }
+ },
+ "ko": {
+  "story": {
+   "metaTitle": "Gióng 이야기 – 베트남 커피 브랜드",
+   "metaDescription": "Gióng 카페의 시작: 두 친구의 인연, 베트남 토종 싱글 오리진 커피, 그리고 Rethink Robusta 철학.",
+   "visit": "가까운 Gióng 방문하기",
+   "tryRobusta": "Gióng 로부스타 맛보기"
+  },
+  "product": {
+   "crumb": "원두",
+   "bean": "원두",
+   "origin": "산지",
+   "altitude": "재배 고도",
+   "notes": "풍미",
+   "certs": "인증",
+   "iso": "ISO 22000 인증",
+   "fda": "FDA Approved — 미국 식품의약국",
+   "organic": "유기농 — Vietnam Certified Organic (VCO)",
+   "vat": "부가세(VAT) 포함 가격",
+   "more": "함께 둘러보기",
+   "all": "전체 원두 보기",
+   "buy": "Shopee에서 구매",
+   "descSeries": "{name} — Gióng {series}.",
+   "descNotes": "풍미: {notes}.",
+   "descPrice": "가격 {price} (부가세 포함).",
+   "descBuy": "Shopee에서 구매하세요."
+  },
+  "menu": {
+   "metaTitle": "메뉴 – 베트남 커피, 핀 드립, 콜드브루",
+   "metaDescription": "Gióng 카페 메뉴와 가격: 베트남 연유커피, 핀 드립, V60 핸드드립, 콜드브루, 코코넛 커피, 차와 밀크티. 가격 단위 1,000 VND, 부가세 포함.",
+   "eyebrow": "매장 메뉴",
+   "title": "메뉴 2026",
+   "heading": "음료 메뉴",
+   "hint": "좌우로 밀어서 전체 메뉴를 확인하세요",
+   "scrollerAria": "음료 메뉴, 좌우로 스크롤",
+   "imageAlt": "Gióng 2026 음료 메뉴(베트남어·영어): 베트남 로부스타·아라비카 커피, 블렌디드, 콜드브루, 차, 밀크티, 티포트, 핀 드립·V60 핸드 브루, 기타 음료와 토핑. 가격 단위 1,000 VND, 부가세 포함.",
+   "open": "메뉴 크게 보기",
+   "find": "가까운 매장 찾기"
+  }
+ }
+}

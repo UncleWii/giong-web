@@ -1,0 +1,118 @@
+{
+ "hero": {
+  "title": "커피",
+  "image": "giongfarm-127"
+ },
+ "singleOrigin": {
+  "title": "싱글 오리진",
+  "text": "Gióng의 고품질 싱글 오리진 원두를 소개합니다. 아무것도 섞지 않고 순수하게 로스팅했습니다. 한 봉지 한 봉지에는 베트남의 문화와 이름난 산지에서 정성껏 모은 풍미가 담겨 있어, 매일의 커피 시간을 함께합니다."
+ },
+ "buyLabel": "Shopee에서 구매",
+ "tabs": [
+  {
+   "id": "hat-bot",
+   "label": "원두 · 분쇄 커피"
+  },
+  {
+   "id": "hoa-tan",
+   "label": "인스턴트 · 드립백"
+  },
+  {
+   "id": "horeca",
+   "label": "도매 · HORECA"
+  },
+  {
+   "id": "merch",
+   "label": "굿즈"
+  }
+ ],
+ "series": [
+  {
+   "title": "Classic Series",
+   "intro": "베트남 사람들의 끈기에서 영감을 받아 비옥한 중부 고원에서 길렀습니다. 익숙한 취향을 모두 만족시키는 섬세한 로스팅 단계를 갖췄습니다.",
+   "items": [
+    "giong-gia",
+    "nang-can",
+    "thien-ly"
+   ]
+  },
+  {
+   "title": "Robusta Series",
+   "intro": "베트남 파인 로부스타(Fine Robusta): 자연과 토양, 그리고 사람의 가치를 세 가지 개성 있는 토종 로부스타에 담았습니다. 고원의 숲을 닮은 진한 풍미와 묵직한 바디, 부드러운 질감.",
+   "items": [
+    "thien",
+    "dia",
+    "nhan"
+   ]
+  },
+  {
+   "title": "Arabica Series",
+   "intro": "고원 아라비카와 베트남 전통 공연 예술의 만남. 섬세하고 강렬하며 오래 기억에 남는 세 편의 무대입니다.",
+   "items": [
+    "ho",
+    "cheo",
+    "tuong"
+   ]
+  },
+  {
+   "title": "Blend Series",
+   "intro": "베트남 통일 50주년을 기념해 만들었습니다. 두 가지 커피의 블렌드를 넘어, 꾸옛띠엔(Quyết Tiến)은 통일의 상징입니다. 남과 북, 말씨와 억양, 피부색이 달라도 이제는 하나의 베트남입니다.",
+   "items": [
+    "quyet-tien"
+   ]
+  }
+ ],
+ "instant": {
+  "title": "인스턴트 커피",
+  "items": [
+   "hoa-tan-3in1"
+  ]
+ },
+ "horeca": {
+  "title": "레스토랑 · 호텔 · 사무실 · HORECA 도매 원두",
+  "text": "Ngựa Ô는 카페, 레스토랑, 호텔, 유통 파트너에게 깨끗하게 순수 로스팅한 고품질 베트남 커피를 공급합니다. 농장에서 로스터리까지 이어지는 자체 공급망으로 안정적인 품질과 유연한 공급 조건을 제공하며, 3kg부터 주문할 수 있습니다.",
+  "cta": "도매 공급 안내 (베트남어)",
+  "href": "/ngua-o"
+ },
+ "comingSoon": "출시 예정",
+ "labels": {
+  "bean": "원두",
+  "notes": "풍미",
+  "price": "가격"
+ },
+ "filters": [
+  {
+   "id": "all",
+   "label": "전체"
+  },
+  {
+   "id": "robusta",
+   "label": "로부스타"
+  },
+  {
+   "id": "arabica",
+   "label": "아라비카"
+  },
+  {
+   "id": "blend",
+   "label": "블렌드"
+  },
+  {
+   "id": "organic",
+   "label": "유기농"
+  }
+ ],
+ "detailLabel": "자세히 보기",
+ "ui": {
+  "metaTitle": "베트남 커피 원두 – 파인 로부스타 · 아라비카 싱글 오리진",
+  "metaDescription": "Gióng의 베트남 로스팅 원두: 싱글 오리진 파인 로부스타(Fine Robusta)와 아라비카, 클래식·블렌드 시리즈, 인스턴트 커피. 부가세 포함 가격, Shopee에서 구매하세요.",
+  "tabsAria": "제품 분류",
+  "filterTitle": "커피 종류로 보기",
+  "filterAria": "원두·분쇄 커피 필터",
+  "clear": "필터 해제",
+  "statusAll": "전체 {n}개 상품",
+  "statusFiltered": "“{label}” 필터: {total}개 중 {n}개",
+  "bagAlt": "{name} 커피 패키지",
+  "shopeeAria": "Shopee에서 {name} 구매"
+ }
+}

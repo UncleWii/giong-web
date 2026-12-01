@@ -1,23 +1,22 @@
 ---
 // Hai nút Zalo nổi, cố định góc dưới bên phải, hiện trên mọi trang.
 // Số Zalo sửa ở đây. Đo lượt bấm qua data-track / data-loai (xem tracking ở Phần B).
+import chrome from "../content/i18n/chrome.json";
+import type { Lang } from "../lib/lang";
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = "vi" } = Astro.props;
+const z = chrome[lang].zalo;
 const buttons = [
-  {
-    loai: "si",
-    label: "Mua sỉ",
-    href: "https://zalo.me/0941059999",
-    aria: "Liên hệ mua sỉ qua Zalo 094 105 9999",
-  },
-  {
-    loai: "le",
-    label: "Mua lẻ",
-    href: "https://zalo.me/0901499914",
-    aria: "Liên hệ mua lẻ cà phê hạt, bột qua Zalo 090 149 9914",
-  },
+  { loai: "si", label: z.si, href: "https://zalo.me/0941059999", aria: z.siAria },
+  { loai: "le", label: z.le, href: "https://zalo.me/0901499914", aria: z.leAria },
 ];
 ---
 
-<aside class="zalo-float" aria-label="Liên hệ qua Zalo" data-vi-tri="nut_noi">
+<aside class="zalo-float" aria-label={z.aria} data-vi-tri="nut_noi">
   {
     buttons.map((b) => (
       <a

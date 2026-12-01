@@ -1,7 +1,8 @@
 ---
 import { images } from "../lib/images";
 import LangSwitch from "./LangSwitch.astro";
-import type { Alternates, Lang } from "../lib/lang";
+import { localize, type Alternates, type Lang } from "../lib/lang";
+import chrome from "../content/i18n/chrome.json";
 
 interface Props {
   lang?: Lang;
@@ -16,34 +17,39 @@ type NavItem = {
   children?: { label: string; href: string }[];
 };
 
+const ui = chrome[lang];
+const n = ui.nav;
+// Link trỏ sang bản cùng ngôn ngữ nếu trang đó đã được dịch; chưa dịch thì về trang tiếng Việt.
 const navItems: NavItem[] = [
-  { label: "Trang chủ", href: "/" },
-  { label: "Farm / Xưởng Rang", href: "/farm-xuong-rang" },
-  { label: "Sản Phẩm", href: "/san-pham" },
-  { label: "Cửa Hàng", href: "/cua-hang" },
-  { label: "Mua Sỉ", href: "/ngua-o" },
-  { label: "Menu", href: "/menu" },
+  { label: n.home, href: "/" },
+  { label: n.farm, href: "/farm-xuong-rang" },
+  { label: n.products, href: localize("/san-pham", lang) },
+  { label: n.stores, href: "/cua-hang" },
+  { label: n.wholesale, href: "/ngua-o" },
+  { label: n.menu, href: localize("/menu", lang) },
   {
-    label: "Câu chuyện",
+    label: n.story,
     children: [
-      { label: "Câu chuyện Gióng", href: "/cau-chuyen-giong" },
-      { label: "Hành trình Thiên Lý", href: "/duong-thien-ly" },
-      { label: "Kiến thức cà phê", href: "/kien-thuc-ca-phe" },
+      { label: n.storyGiong, href: localize("/cau-chuyen-giong", lang) },
+      { label: n.thienLy, href: "/duong-thien-ly" },
+      { label: n.knowledge, href: "/kien-thuc-ca-phe" },
     ],
   },
 ];
 
-const currentPath = Astro.url.pathname;
+// So đường dẫn không tính dấu "/" cuối để đánh dấu đúng mục đang xem.
+const trim = (p?: string) => p?.replace(/\/+$/, "") || "/";
+const currentPath = trim(Astro.url.pathname);
 ---
 
 <header class="site-header">
   <div class="site-header__bar container">
-    <a href="/" class="site-header__logo" aria-label="Gióng — trang chủ">
+    <a href="/" class="site-header__logo" aria-label={ui.logoAria}>
       <img src={images.logo.src} width="44" height="44" alt="" />
       <span class="font-wordmark site-header__wordmark">Gióng</span>
     </a>
 
-    <nav class="site-header__nav" aria-label="Điều hướng chính">
+    <nav class="site-header__nav" aria-label={ui.navAria}>
       <ul>
         {
           navItems.map((item) =>
@@ -65,7 +71,7 @@ const currentPath = Astro.url.pathname;
                     <li>
                       <a
                         href={child.href}
-                        aria-current={currentPath === child.href ? "page" : undefined}
+                        aria-current={currentPath === trim(child.href) ? "page" : undefined}
                       >
                         {child.label}
                       </a>
@@ -77,7 +83,7 @@ const currentPath = Astro.url.pathname;
               <li>
                 <a
                   href={item.href}
-                  aria-current={currentPath === item.href ? "page" : undefined}
+                  aria-current={currentPath === trim(item.href) ? "page" : undefined}
                 >
                   {item.label}
                 </a>
@@ -96,7 +102,7 @@ const currentPath = Astro.url.pathname;
         aria-expanded="false"
         aria-controls="mobile-nav"
       >
-        <span class="visually-hidden">Mở menu</span>
+        <span class="visually-hidden">{ui.menuOpen}</span>
         <span class="site-header__toggle-bars">
           <span class="site-header__toggle-bar"></span>
           <span class="site-header__toggle-bar"></span>

@@ -1,0 +1,48 @@
+{
+ "hero": {
+  "image": "giong-197",
+  "eyebrow": "The Gióng story",
+  "title": "Putting the soul of Vietnam into every coffee bean"
+ },
+ "sections": [
+  {
+   "id": "about-gióng",
+   "ribbon": "About Gióng",
+   "title": "Defining truly Vietnamese coffee",
+   "body": [
+    "Gióng Café was born from the spirit of “Gióng trống mở cờ” — Vietnamese for beating the drums and raising the flags. It stands for a bold start, the courage to think and act, and the ambition to carry Vietnamese character far over a 60-year journey. As a “High-quality Vietnamese Coffee” brand, Gióng does more than serve excellent drinks: we create a cultural space where heritage meets modern life. Our visual identity borrows the rustic lines of Đông Hồ folk woodcut prints and pairs them with the warm tones of basalt soil and refined metallic accents — premium, yet unmistakably Vietnamese.",
+    "Gióng refuses to settle for cookie-cutter standards. To make that dream real, our team has travelled deep into Vietnam’s growing regions in search of the finest beans. By refining our processing methods and mastering the roast, we proudly serve coffee that is Vietnamese through and through — full of flavour and rich in identity."
+   ],
+   "image": "giong-186",
+   "alt": "The Gióng team"
+  },
+  {
+   "id": "brand-story",
+   "ribbon": "Our brand story",
+   "title": "From a chance encounter to beating the drums and raising the flags",
+   "body": [
+    "Our story begins with something simple that Vietnamese people call duyên — a meaningful twist of fate. Two friends from primary school, each struggling to find their own way, happened to meet again at a wedding.",
+    "Catching up that day awakened a shared passion and led to a daring decision: to “beat the drums and raise the flags” together. That fiery, determined spirit and hunger to break through is why we committed ourselves to coffee. And so the name “Gióng” was born.",
+    "But Gióng is not only the story of its two founders. We have always believed that “Gióng is a puzzle made of every person who is part of this team.”",
+    "After raising our flag, we were lucky to meet like-minded friends who joined us. Strangers at first, they stood side by side and became the core team of Gióng, on a journey to share the most genuine Vietnamese spirit with everyone."
+   ],
+   "image": "dilinh-ngay2-10",
+   "alt": "The Gióng team on their journey"
+  },
+  {
+   "id": "high-quality-vietnamese-coffee",
+   "ribbon": "High-quality Vietnamese Coffee",
+   "title": "High-quality Vietnamese Coffee & Rethink Robusta",
+   "body": [
+    "Guided by our \"Rethink Robusta\" philosophy and a firm commitment to native single-origin coffee, we have travelled the length of S-shaped Vietnam looking for outstanding growing areas. To meet an uncompromising premium standard, Gióng controls its own supply with an organic farm in Trạm Hành, Đà Lạt. It is fertile land where coffee grows in step with nature, drawing out the true character of the soil and honouring the work of Vietnamese farmers.",
+    "The journey of our beans continues as the best green coffee goes straight to Gióng’s roasteries in Nha Trang and Thủ Dầu Một, both equipped with modern Giesen roasters. There we control every batch ourselves and keep developing dedicated roast profiles. Every step from farm to roastery has a single purpose: to awaken every hidden note and turn native Vietnamese coffee into a refined, premium experience."
+   ],
+   "image": "giong-150",
+   "alt": "Gióng coffee"
+  }
+ ],
+ "cta": {
+  "label": "Discover the Thiên Lý journey",
+  "href": "/duong-thien-ly"
+ }
+}

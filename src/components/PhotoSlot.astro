@@ -18,10 +18,14 @@ interface Props {
   loading?: "eager" | "lazy";
   /** Cho phép bấm để xem lớn (dùng với lightbox ở trang quán). */
   zoom?: boolean;
+  /** Nhãn nút xem ảnh lớn, "{alt}" được thay bằng mô tả ảnh (trang en / ko truyền bản dịch). */
+  zoomLabel?: string;
+  /** Chất lượng ảnh nén (mặc định của Astro). Giảm cho ảnh lớn đầu trang để tải nhanh trên điện thoại. */
+  quality?: number;
   class?: string;
 }
 
-const { slug, file, label, width, height, alt, sizes, loading = "lazy", zoom = false, class: className = "" } = Astro.props;
+const { slug, file, label, width, height, alt, sizes, loading = "lazy", zoom = false, zoomLabel = "Xem lớn: {alt}", quality, class: className = "" } = Astro.props;
 const photo = storePhoto(slug, file);
 const full = photo && zoom ? await getImage({ src: photo, width: 1800, format: "webp", quality: 80 }) : undefined;
 const widths = [Math.round(width / 2), width, width * 2].filter((w) => !photo || w <= photo.width);
@@ -30,12 +34,12 @@ const widths = [Math.round(width / 2), width, width * 2].filter((w) => !photo ||
 {
   photo ? (
     zoom ? (
-      <button type="button" class:list={["slot", "slot--photo", className]} data-lightbox data-track="xem_anh_khong_gian" data-full={full!.src} data-alt={alt} aria-label={`Xem lớn: ${alt}`} style={`aspect-ratio:${width}/${height}`}>
+      <button type="button" class:list={["slot", "slot--photo", className]} data-lightbox data-track="xem_anh_khong_gian" data-full={full!.src} data-alt={alt} aria-label={zoomLabel.replace("{alt}", alt)} style={`aspect-ratio:${width}/${height}`}>
         <Image src={photo} alt={alt} widths={widths} sizes={sizes} loading={loading} decoding="async" />
       </button>
     ) : (
       <div class:list={["slot", "slot--photo", className]} style={`aspect-ratio:${width}/${height}`}>
-        <Image src={photo} alt={alt} widths={widths} sizes={sizes} loading={loading} fetchpriority={loading === "eager" ? "high" : "auto"} decoding="async" />
+        <Image src={photo} alt={alt} widths={widths} sizes={sizes} quality={quality} loading={loading} fetchpriority={loading === "eager" ? "high" : "auto"} decoding="async" />
       </div>
     )
   ) : (

@@ -5,6 +5,7 @@ import Footer from "../components/Footer.astro";
 import ZaloFloat from "../components/ZaloFloat.astro";
 import LangSuggest from "../components/LangSuggest.astro";
 import type { Alternates, Lang } from "../lib/lang";
+import chrome from "../content/i18n/chrome.json";
 
 interface Props {
   title: string;
@@ -64,14 +65,14 @@ const ogImageURL = new URL(image, Astro.site);
     <slot name="head" />
   </head>
   <body data-page-category={pageCategory}>
-    <a href="#main" class="skip-link">Bỏ qua đến nội dung chính</a>
+    <a href="#main" class="skip-link">{chrome[lang].skip}</a>
     <Header lang={lang} alternates={alternates} />
     <LangSuggest lang={lang} alternates={alternates} />
     <main id="main">
       <slot />
     </main>
-    <Footer />
-    <ZaloFloat />
+    <Footer lang={lang} />
+    <ZaloFloat lang={lang} />
     <script>
       import "../lib/tracking";
       import "../lib/debug-placeholders";

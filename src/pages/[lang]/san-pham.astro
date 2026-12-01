@@ -1,0 +1,11 @@
+---
+import ProductsPage from "../../components/pages/ProductsPage.astro";
+
+export function getStaticPaths() {
+  return (["en", "ko"] as const).map((lang) => ({ params: { lang }, props: { lang } }));
+}
+
+const { lang } = Astro.props;
+---
+
+<ProductsPage lang={lang} />

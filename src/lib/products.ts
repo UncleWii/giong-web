@@ -4,6 +4,8 @@
 // Sửa giá / link Shopee / hương vị ở đây là đủ.
 
 import type { ImageMetadata } from "astro";
+import type { Lang } from "./lang";
+import translations from "../content/i18n/products.json";
 
 const productFiles = import.meta.glob<{ default: ImageMetadata }>("../assets/products/*.png", {
   eager: true,
@@ -43,7 +45,7 @@ export interface Product {
 
 const seriesTitle: Record<ProductSeries, string> = {
   classic: "Classic Series",
-  robusta: "Robusta Series",
+  robusta: "Robusta Series · Fine Robusta",
   arabica: "Arabica Series",
   blend: "Blend Series",
   "hoa-tan": "Cà phê hòa tan",
@@ -216,8 +218,20 @@ export const productUrl = (p: Product | string) => `/san-pham/${typeof p === "st
 /** Giá trị tham số đo lường dong_san_pham: classic / robusta / arabica / blend / hoa_tan. */
 export const dongSanPham = (p: Product) => p.series.replace("-", "_");
 
-/** 195000 → "195.000đ" */
-export const formatPrice = (vnd: number) => `${new Intl.NumberFormat("vi-VN").format(vnd)}đ`;
+/** 195000 → "195.000đ" (vi) · "195,000 VND" (en / ko) */
+export const formatPrice = (vnd: number, lang: Lang = "vi") =>
+  lang === "vi" ? `${new Intl.NumberFormat("vi-VN").format(vnd)}đ` : `${new Intl.NumberFormat("en-US").format(vnd)} VND`;
+
+/**
+ * Chữ hiển thị của sản phẩm theo ngôn ngữ (bản dịch ở src/content/i18n/products.json). Tên sản phẩm giữ nguyên.
+ * Số liệu đo lường (data-*) luôn lấy từ sản phẩm gốc để báo cáo không bị tách theo ngôn ngữ.
+ */
+export const localizeProduct = (p: Product, lang: Lang = "vi"): Product => {
+  if (lang === "vi") return p;
+  const tr = (translations[lang] as Record<string, Partial<Pick<Product, "name" | "story" | "bean" | "origin" | "notes">>>)[p.slug];
+  const series = (translations.series[lang] as Partial<Record<ProductSeries, string>>)[p.series];
+  return { ...p, ...tr, origin: p.origin && (tr?.origin || p.origin), seriesTitle: series ?? p.seriesTitle };
+};
 
 /** Biểu tượng cho từng nốt hương vị (emoji, dễ nhận ra trên mọi thiết bị). */
 const NOTE_ICONS: [RegExp, string][] = [

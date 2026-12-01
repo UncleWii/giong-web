@@ -21,6 +21,8 @@ interface Props {
   zaloLabel: string;
   zaloNote: string;
   zaloHref: string;
+  /** Link "Xem chi tiết" (trang sản phẩm cùng ngôn ngữ). Không truyền = trang tiếng Việt. */
+  detailHref?: (slug: string) => string;
   /** Bản dịch (en / ko): chữ trên nút, nhãn, định dạng giá và chữ riêng từng sản phẩm. Không truyền = tiếng Việt. */
   text?: {
     shopee: string;
@@ -33,7 +35,7 @@ interface Props {
   };
 }
 
-const { products, title, lead, chiNhanh, viTri = "trang_quan_san_pham", detailLabel, vatNote, zaloLabel, zaloNote, zaloHref, text } = Astro.props;
+const { products, title, lead, chiNhanh, viTri = "trang_quan_san_pham", detailLabel, vatNote, zaloLabel, zaloNote, zaloHref, text, detailHref = productUrl } = Astro.props;
 
 const price = (vnd: number) =>
   text ? `${new Intl.NumberFormat("en-US").format(vnd).replace(/,/g, text.thousands)}${text.currency}` : formatPrice(vnd);
@@ -79,7 +81,7 @@ const whiteBg = (slug: string) =>
               <ShopeeButton product={p} chiNhanh={chiNhanh} label={text?.shopee} ariaLabel={text ? text.shopeeAria.replace("{name}", p.name) : undefined} />
               <a
                 class="fp-card__detail"
-                href={productUrl(p)}
+                href={detailHref(p.slug)}
                 data-track="xem_chi_tiet_sp"
                 data-product-id={p.slug}
                 data-chi-nhanh={chiNhanh}

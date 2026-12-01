@@ -2,6 +2,15 @@
 import { images } from "../lib/images";
 import site from "../content/site.json";
 import storeData from "../content/cua-hang.json";
+import chrome from "../content/i18n/chrome.json";
+import { localize, type Lang } from "../lib/lang";
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = "vi" } = Astro.props;
+const f = chrome[lang].footer;
 
 // Mỗi quán: id khớp với src/content/cua-hang.json (lấy link chỉ đường + mã đo lường).
 const stores = [
@@ -24,13 +33,13 @@ const directionsUrl = (id: string) => {
 
 // Các trang chính sách / điều khoản (nội dung ở src/content/chinh-sach.json).
 const policyLinks = [
-  { href: "/chinh-sach-quyen-rieng-tu", label: "Chính sách quyền riêng tư" },
-  { href: "/dieu-khoan", label: "Điều lệ và điều khoản thành viên" },
-  { href: "/chinh-sach/doi-tra", label: "Đổi trả và hoàn tiền" },
-  { href: "/chinh-sach/thanh-toan", label: "Thanh toán" },
-  { href: "/chinh-sach/van-chuyen", label: "Vận chuyển và kiểm tra hàng" },
-  { href: "/ho-so-tu-cong-bo", label: "Hồ sơ tự công bố sản phẩm" },
-];
+  "/chinh-sach-quyen-rieng-tu",
+  "/dieu-khoan",
+  "/chinh-sach/doi-tra",
+  "/chinh-sach/thanh-toan",
+  "/chinh-sach/van-chuyen",
+  "/ho-so-tu-cong-bo",
+].map((href, i) => ({ href: localize(href, lang), label: f.policies[i] }));
 
 const offices = [
   { city: "Hà Nội", address: "Heritage Westlake 677 Lạc Long Quân, Tây Hồ, Hà Nội" },
@@ -79,11 +88,11 @@ const deliveryLinks = site.delivery.links.filter((l) => !(l as { hidden?: boolea
         </ul>
       </div>
       )}
-      <p class="site-footer__heading">Hệ thống cửa hàng</p>
+      <p class="site-footer__heading">{f.stores}</p>
       {
         stores.map((s) => (
           <div class="site-footer__region">
-            <p class="site-footer__region-name">{s.region}</p>
+            <p class="site-footer__region-name">{f.regions[s.region as keyof typeof f.regions]}</p>
             <ul>
               {s.branches.map((b) => (
                 <li class="site-footer__branch">
@@ -93,11 +102,11 @@ const deliveryLinks = site.delivery.links.filter((l) => !(l as { hidden?: boolea
                     href={directionsUrl(b.id)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`Chỉ đường tới ${storeById(b.id).name}`}
+                    aria-label={f.directionsAria.replace("{name}", storeById(b.id).name)}
                     data-track="click_chi_duong"
                     data-chi-nhanh={storeById(b.id).trackId}
                   >
-                    Chỉ đường
+                    {f.directions}
                   </a>
                 </li>
               ))}
@@ -108,24 +117,24 @@ const deliveryLinks = site.delivery.links.filter((l) => !(l as { hidden?: boolea
     </div>
 
     <div class="site-footer__contact">
-      <p class="site-footer__heading">Liên hệ</p>
-      <p class="site-footer__region-name">Công ty cổ phần Eco Gióng.</p>
+      <p class="site-footer__heading">{f.contact}</p>
+      <p class="site-footer__region-name">{f.company}</p>
       <p>170 Lê Hồng Phong, P. Phú Lợi, TP. HCM</p>
-      <p>MST: 3702867127</p>
-      <p>Hotline: <a href="tel:+842873002883" data-track="click_goi_van_phong">028 7300 2883</a></p>
-      <p>E-mail: <a href="mailto:eco@ecogiong.com">eco@ecogiong.com</a></p>
-      <p class="site-footer__region-name site-footer__office-title">Văn phòng:</p>
+      <p>{f.tax}: 3702867127</p>
+      <p>{f.hotline}: <a href="tel:+842873002883" data-track="click_goi_van_phong">028 7300 2883</a></p>
+      <p>{f.email}: <a href="mailto:eco@ecogiong.com">eco@ecogiong.com</a></p>
+      <p class="site-footer__region-name site-footer__office-title">{f.offices}</p>
       {
         offices.map((o) => (
-          <p>{o.city}: {o.address}</p>
+          <p>{f.regions[o.city as keyof typeof f.regions]}: {o.address}</p>
         ))
       }
     </div>
   </div>
 
   <div class="site-footer__bottom container">
-    <p>Bản quyền {new Date().getFullYear()}, ECO Gióng</p>
-    <nav class="site-footer__policies" aria-label="Chính sách">
+    <p>{f.copyright} {new Date().getFullYear()}, ECO Gióng</p>
+    <nav class="site-footer__policies" aria-label={f.policiesAria}>
       {policyLinks.map((l) => <a class="site-footer__privacy" href={l.href}>{l.label}</a>)}
     </nav>
   </div>
