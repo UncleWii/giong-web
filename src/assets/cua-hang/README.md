@@ -7,11 +7,10 @@ Chưa có file nào thì trang hiện khung trống (nền xám, viền nét đ�
 |---|---|---|
 | `hero.webp` | 1600×1000 | Ảnh quán lớn (khối B) |
 | `mon-1.webp` … `mon-4.webp` | 800×800 | 4 thẻ món đặc trưng — **dùng chung mọi quán**, nằm ở thư mục `_chung/` (quán nào có file riêng trong thư mục của mình thì dùng file riêng) |
-| `mon-cot-dua.webp` | 800×800 | Món nổi bật "Cà phê cốt dừa đá xay" (thẻ lớn đầu mục Món đặc trưng của MỌI quán, nằm ở `_chung/`). Tên, giá, mô tả, alt từng ngôn ngữ: `src/content/cua-hang.json` > `starDish` (vi) và `src/content/cua-hang-i18n.json` > `starDish` |
-| `khong-gian-1.webp` … `khong-gian-12.webp` | 1200×900 | Thư viện "Không gian quán" (vuốt ngang trên điện thoại, lưới trên máy tính). Hội An dùng 11 ảnh |
-| `quay-bar-1.webp` … `quay-bar-4.webp` | 1200×900 | Dải "Quầy bar" nằm ngay dưới thư viện (chỉ hiện khi có ảnh). Chỉ giới thiệu như một phần không gian: không ghi tên rượu, độ cồn, giá |
+| `mon-cot-dua.webp` | 800×800 | Món nổi bật "Cà phê cốt dừa đá xay" (thẻ lớn nổi bật ở Hội An; quán khác là thẻ món thường xếp sau ly Coldbrew (chọn quán trong `featuredStores`). Nằm ở `_chung/`). Tên, giá, mô tả, alt từng ngôn ngữ: `src/content/cua-hang.json` > `starDish` (vi) và `src/content/cua-hang-i18n.json` > `starDish` |
+| `khong-gian-1.webp` … `khong-gian-16.webp` | 1200×900 | Thư viện "Không gian quán" (vuốt ngang trên điện thoại, lưới trên máy tính). Hội An dùng 13 ảnh, gồm cả ảnh quầy bar (chỉ giới thiệu như một phần không gian: không ghi tên rượu, độ cồn, giá) |
 
-Alt từng ảnh (có tên quán + địa danh, đúng ngôn ngữ trang): `photoAlts` của quán trong `cua-hang.json` (vi) và `cua-hang-i18n.json` > `stores` > quán > ngôn ngữ. Khoá: `hero`, `khong-gian-N`, `quay-bar-N`; ảnh nào chưa có alt riêng thì dùng câu mẫu "{tên quán} – ảnh N".
+Alt từng ảnh (có tên quán + địa danh, đúng ngôn ngữ trang): `photoAlts` của quán trong `cua-hang.json` (vi) và `cua-hang-i18n.json` > `stores` > quán > ngôn ngữ. Khoá: `hero`, `khong-gian-N`; ảnh nào chưa có alt riêng thì dùng câu mẫu "{tên quán} – ảnh N".
 
 Thư mục: `ha-noi-hang-thung`, `sai-gon-nguyen-du`, `sai-gon-diamond-plaza`, `hoi-an-nguyen-thai-hoc`, `nha-trang-tran-hung-dao`.
 

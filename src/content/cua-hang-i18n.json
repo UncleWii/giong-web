@@ -53,8 +53,7 @@
     "Hội An": "Hội An",
     "Nha Trang": "Nha Trang"
    },
-   "productAlt": "Gói cà phê {name} – {series}",
-   "barTitle": "Quầy bar"
+   "productAlt": "Gói cà phê {name} – {series}"
   },
   "en": {
    "hours": "Opening hours",
@@ -109,8 +108,7 @@
     "Hội An": "Hoi An",
     "Nha Trang": "Nha Trang"
    },
-   "productAlt": "{name} coffee bag – {series}",
-   "barTitle": "Bar counter"
+   "productAlt": "{name} coffee bag – {series}"
   },
   "ko": {
    "hours": "영업시간",
@@ -165,8 +163,7 @@
     "Hội An": "호이안",
     "Nha Trang": "나트랑"
    },
-   "productAlt": "{name} 커피 원두 패키지 – {series}",
-   "barTitle": "바 카운터"
+   "productAlt": "{name} 커피 원두 패키지 – {series}"
   },
   "ru": {
    "hours": "Часы работы",
@@ -221,8 +218,7 @@
     "Hội An": "Хойан",
     "Nha Trang": "Нячанг"
    },
-   "productAlt": "Пачка кофе {name} – {series}",
-   "barTitle": "Барная стойка"
+   "productAlt": "Пачка кофе {name} – {series}"
   },
   "ja": {
    "hours": "営業時間",
@@ -238,7 +234,6 @@
    "dishesTitle": "おすすめドリンク",
    "menuFull": "メニューをすべて見る",
    "spaceTitle": "店内の様子",
-   "barTitle": "バーカウンター",
    "infoTitle": "アクセス・地図",
    "othersTitle": "Gióngの他の店舗",
    "statusOpen": "営業中 · {t}まで",
@@ -346,20 +341,20 @@
     "metaTitle": "Gióng Hoi An – Vietnamese coffee in an Ancient Town heritage house",
     "metaDescription": "Gióng café in an old house in Hoi An Ancient Town: Vietnamese coffee, phin drip and cold brew. Open 08:00 – 21:30 at 09 Nguyễn Thái Học. Directions and menu.",
     "photoAlts": {
-     "hero": "Gióng Hoi An – inner courtyard of the old house with wooden galleries, tiled roofs and bamboo in the Ancient Town",
-     "khong-gian-1": "Gióng Hoi An – the mossy tiled-roof façade seen from the street, with a cyclo passing by",
+     "hero": "Gióng Hoi An – the mossy tiled-roof façade seen from the street, with a cyclo passing by",
+     "khong-gian-1": "Gióng Hoi An – inner courtyard of the old house with wooden galleries, tiled roofs and bamboo in the Ancient Town",
      "khong-gian-2": "Gióng Hoi An – lanterns and carved timber inside the old house, a guest resting on a bench",
      "khong-gian-3": "Gióng Hoi An – guests enjoying iced drinks at an outdoor table",
      "khong-gian-4": "Gióng Hoi An – wooden doors opening onto the Ancient Town street, seen from inside",
      "khong-gian-5": "Gióng Hoi An – red lanterns hanging over the courtyard and wooden gallery",
      "khong-gian-6": "Gióng Hoi An – turned-wood balcony railing and traditional roof tiles",
      "khong-gian-7": "Gióng Hoi An – the long café hall with a counter, high stools and terracotta floor",
-     "khong-gian-8": "Gióng Hoi An – antique turned-wood window lattice in the old house",
-     "khong-gian-9": "Gióng Hoi An – wooden doors framing a view of bougainvillea",
-     "khong-gian-10": "Gióng Hoi An – guests looking at Gióng's coffee sourcing map inside the café",
-     "khong-gian-11": "Gióng Hoi An – lanterns and a wooden window in the dim light of the old house",
-     "quay-bar-1": "Gióng Hoi An – the green-tiled bar counter seen from the courtyard",
-     "quay-bar-2": "Gióng Hoi An – the green-tiled bar counter inside the café"
+     "khong-gian-8": "Gióng Hoi An – the green-tiled bar counter seen from the courtyard",
+     "khong-gian-9": "Gióng Hoi An – the green-tiled bar counter inside the café",
+     "khong-gian-10": "Gióng Hoi An – antique turned-wood window lattice in the old house",
+     "khong-gian-11": "Gióng Hoi An – wooden doors framing a view of bougainvillea",
+     "khong-gian-12": "Gióng Hoi An – guests looking at Gióng's coffee sourcing map inside the café",
+     "khong-gian-13": "Gióng Hoi An – lanterns and a wooden window in the dim light of the old house"
     }
    },
    "ko": {
@@ -375,20 +370,20 @@
     "metaTitle": "호이안 카페 Gióng(지옹) – 올드타운 고택의 핀 드립 · 베트남 커피",
     "metaDescription": "호이안 올드타운 고택 카페 Gióng(지옹). 베트남 커피, 핀 드립, 콜드브루. 영업시간 08:00 – 21:30, 09 Nguyễn Thái Học. 구글 지도 길찾기와 메뉴.",
     "photoAlts": {
-     "hero": "Gióng(지옹) 호이안 – 올드타운 고택의 중정, 목조 회랑과 기와지붕, 대나무",
-     "khong-gian-1": "Gióng(지옹) 호이안 – 거리에서 본 이끼 낀 기와지붕의 고택 외관, 지나가는 시클로",
+     "hero": "Gióng(지옹) 호이안 – 거리에서 본 이끼 낀 기와지붕의 고택 외관, 지나가는 시클로",
+     "khong-gian-1": "Gióng(지옹) 호이안 – 올드타운 고택의 중정, 목조 회랑과 기와지붕, 대나무",
      "khong-gian-2": "Gióng(지옹) 호이안 – 고택 안의 등불과 목조 구조, 벤치에서 쉬는 손님",
      "khong-gian-3": "Gióng(지옹) 호이안 – 야외 테이블에서 음료를 즐기는 손님들",
      "khong-gian-4": "Gióng(지옹) 호이안 – 가게 안에서 바라본 호이안 올드타운 거리로 열린 나무 문",
      "khong-gian-5": "Gióng(지옹) 호이안 – 중정과 목조 회랑에 걸린 붉은 등불",
      "khong-gian-6": "Gióng(지옹) 호이안 – 선반 가공 난간의 목조 발코니와 전통 기와",
      "khong-gian-7": "Gióng(지옹) 호이안 – 카운터와 하이 스툴, 테라코타 바닥이 있는 긴 카페 홀",
-     "khong-gian-8": "Gióng(지옹) 호이안 – 고택의 오래된 목조 격자 창",
-     "khong-gian-9": "Gióng(지옹) 호이안 – 부겐빌레아가 보이는 나무 문",
-     "khong-gian-10": "Gióng(지옹) 호이안 – 카페 안에서 Gióng의 커피 산지 지도를 보는 손님들",
-     "khong-gian-11": "Gióng(지옹) 호이안 – 어스름한 고택 안의 등불과 나무 창",
-     "quay-bar-1": "Gióng(지옹) 호이안 – 중정에서 바라본 초록 타일 바 카운터",
-     "quay-bar-2": "Gióng(지옹) 호이안 – 카페 안의 초록 타일 바 카운터"
+     "khong-gian-8": "Gióng(지옹) 호이안 – 중정에서 바라본 초록 타일 바 카운터",
+     "khong-gian-9": "Gióng(지옹) 호이안 – 카페 안의 초록 타일 바 카운터",
+     "khong-gian-10": "Gióng(지옹) 호이안 – 고택의 오래된 목조 격자 창",
+     "khong-gian-11": "Gióng(지옹) 호이안 – 부겐빌레아가 보이는 나무 문",
+     "khong-gian-12": "Gióng(지옹) 호이안 – 카페 안에서 Gióng의 커피 산지 지도를 보는 손님들",
+     "khong-gian-13": "Gióng(지옹) 호이안 – 어스름한 고택 안의 등불과 나무 창"
     }
    },
    "ru": {
@@ -405,20 +400,20 @@
     "metaTitle": "Кофейня в старом городе Хойан – кафе Gióng, вьетнамский кофе",
     "metaDescription": "Кафе Gióng в старинном доме в старом городе Хойан: вьетнамский кофе, фин, колд брю и кокосовый кофе. 09 Nguyen Thai Hoc, 8:00–21:30. Маршрут и меню.",
     "photoAlts": {
-     "hero": "Gióng Хойан – внутренний дворик старинного дома: деревянные галереи, черепичные крыши и бамбук",
-     "khong-gian-1": "Gióng Хойан – фасад дома с поросшей мхом черепичной крышей, мимо проезжает велорикша",
+     "hero": "Gióng Хойан – фасад дома с поросшей мхом черепичной крышей, мимо проезжает велорикша",
+     "khong-gian-1": "Gióng Хойан – внутренний дворик старинного дома: деревянные галереи, черепичные крыши и бамбук",
      "khong-gian-2": "Gióng Хойан – фонари и деревянные балки внутри старого дома, гость отдыхает на скамье",
      "khong-gian-3": "Gióng Хойан – гости пьют холодные напитки за столиком на улице",
      "khong-gian-4": "Gióng Хойан – деревянные двери, открытые на улицу старого города, вид изнутри",
      "khong-gian-5": "Gióng Хойан – красные фонари над двориком и деревянной галереей",
      "khong-gian-6": "Gióng Хойан – деревянный балкон с точёными балясинами и традиционная черепица",
      "khong-gian-7": "Gióng Хойан – длинный зал кафе со стойкой, высокими стульями и терракотовым полом",
-     "khong-gian-8": "Gióng Хойан – старинное деревянное окно с точёной решёткой",
-     "khong-gian-9": "Gióng Хойан – деревянные двери с видом на цветущую бугенвиллею",
-     "khong-gian-10": "Gióng Хойан – гости рассматривают карту кофейных регионов Gióng",
-     "khong-gian-11": "Gióng Хойан – фонари и деревянное окно в полумраке старого дома",
-     "quay-bar-1": "Gióng Хойан – барная стойка с зелёной плиткой, вид со двора",
-     "quay-bar-2": "Gióng Хойан – барная стойка с зелёной плиткой внутри кафе"
+     "khong-gian-8": "Gióng Хойан – барная стойка с зелёной плиткой, вид со двора",
+     "khong-gian-9": "Gióng Хойан – барная стойка с зелёной плиткой внутри кафе",
+     "khong-gian-10": "Gióng Хойан – старинное деревянное окно с точёной решёткой",
+     "khong-gian-11": "Gióng Хойан – деревянные двери с видом на цветущую бугенвиллею",
+     "khong-gian-12": "Gióng Хойан – гости рассматривают карту кофейных регионов Gióng",
+     "khong-gian-13": "Gióng Хойан – фонари и деревянное окно в полумраке старого дома"
     }
    },
    "ja": {
@@ -436,20 +431,20 @@
     "metaTitle": "Gióng Cafe｜ホイアン旧市街のカフェ – ココナッツコーヒー",
     "metaDescription": "ホイアン旧市街の古民家カフェ。ココナッツコーヒーやフィンで淹れるベトナムコーヒーをどうぞ。営業時間8:00〜21:30、9 Nguyễn Thái Học。Googleマップで道順を確認できます。",
     "photoAlts": {
-     "hero": "Gióng ホイアン – 旧市街の古民家の中庭。木造の回廊、瓦屋根、竹",
-     "khong-gian-1": "Gióng ホイアン – 通りから見た、苔むした瓦屋根の古民家の外観。シクロが通り過ぎる",
+     "hero": "Gióng ホイアン – 通りから見た、苔むした瓦屋根の古民家の外観。シクロが通り過ぎる",
+     "khong-gian-1": "Gióng ホイアン – 旧市街の古民家の中庭。木造の回廊、瓦屋根、竹",
      "khong-gian-2": "Gióng ホイアン – 古民家の梁に下がるランタンと木の空間。ベンチで休むお客様",
      "khong-gian-3": "Gióng ホイアン – 屋外席でドリンクを楽しむお客様",
      "khong-gian-4": "Gióng ホイアン – 店内から見た、旧市街の通りに開かれた木の扉",
      "khong-gian-5": "Gióng ホイアン – 中庭と木造回廊に吊るされた赤いランタン",
      "khong-gian-6": "Gióng ホイアン – 旋盤細工の手すりが美しい木造バルコニーと伝統的な瓦",
      "khong-gian-7": "Gióng ホイアン – カウンターとハイスツール、テラコッタの床が続く細長い店内",
-     "khong-gian-8": "Gióng ホイアン – 古民家の古い木製の旋盤格子窓",
-     "khong-gian-9": "Gióng ホイアン – ブーゲンビリアが見える木の扉",
-     "khong-gian-10": "Gióng ホイアン – 店内でGióngのコーヒー産地マップを眺めるお客様",
-     "khong-gian-11": "Gióng ホイアン – 薄暗い古民家の中のランタンと木の窓",
-     "quay-bar-1": "Gióng ホイアン – 中庭から見た緑のタイルのバーカウンター",
-     "quay-bar-2": "Gióng ホイアン – 店内の緑のタイルのバーカウンター"
+     "khong-gian-8": "Gióng ホイアン – 中庭から見た緑のタイルのバーカウンター",
+     "khong-gian-9": "Gióng ホイアン – 店内の緑のタイルのバーカウンター",
+     "khong-gian-10": "Gióng ホイアン – 古民家の古い木製の旋盤格子窓",
+     "khong-gian-11": "Gióng ホイアン – ブーゲンビリアが見える木の扉",
+     "khong-gian-12": "Gióng ホイアン – 店内でGióngのコーヒー産地マップを眺めるお客様",
+     "khong-gian-13": "Gióng ホイアン – 薄暗い古民家の中のランタンと木の窓"
     }
    }
   },

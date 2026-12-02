@@ -3,7 +3,7 @@
 // mục tiêu chính: khách bấm "Chỉ đường tới quán". Các trang mỏng gọi component này: src/pages/cua-hang/[slug].astro (vi)
 // và src/pages/[lang]/cua-hang/[slug].astro (en, ko, ru, ja). Bản dịch ở src/content/cua-hang-i18n.json.
 // Nội dung lấy từ src/content/cua-hang.json (chữ trong [ngoặc vuông] là chỗ chưa có, điền tại file đó).
-// Ảnh riêng từng quán: src/assets/cua-hang/<slug>/ (hero.webp, mon-1..4.webp, khong-gian-1..12.webp, quay-bar-1..4.webp) — xem README ở đó.
+// Ảnh riêng từng quán: src/assets/cua-hang/<slug>/ (hero.webp, mon-1..4.webp, khong-gian-1..16.webp) — xem README ở đó.
 import { Image, getImage } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import FloatingArtwork from "./FloatingArtwork.astro";
@@ -64,6 +64,8 @@ const photoAlt = (file: string, fallback: string) => photoAlts[file] ?? fallback
 type StarText = { name: string; sub?: string; price: string; description: string; alt: string };
 const starBase = data.starDish as StarText & { file: string };
 const star: StarText | undefined = lang === "vi" ? starBase : (i18n.starDish as Record<string, StarText>)[lang];
+// Quán nào nằm trong "featuredStores" thì món này là thẻ lớn nổi bật đầu mục; quán khác hiện thành thẻ món thường, xếp sau ly Coldbrew.
+const starIsFeatured = ((data.starDish as { featuredStores?: string[] }).featuredStores ?? []).includes(s.slug);
 const dishes = (s.dishes ?? data.dishes).slice(0, 4);
 // Chữ còn [ngoặc vuông] hoặc để trống = chưa điền: ẩn trên web thật, chỉ hiện khi kiểm tra (?debug_tracking=1).
 const isPlaceholder = (v?: string | null) => !v || /\[[^\]]*\]/.test(v);
@@ -81,11 +83,9 @@ const featured = (s.featuredProducts ?? []).map(getProduct);
 // Chữ hạt / hương vị của gói cà phê theo ngôn ngữ (src/content/i18n/products.json).
 const productText = Object.fromEntries(featured.map((p) => [p.slug, localizeProduct(p, lang)]));
 // Quán đã có ảnh không gian thì chỉ hiện các ô có ảnh; chưa có ảnh nào thì ẩn cả khối (bản kiểm tra hiện đủ 6 khung giữ chỗ).
-const allSpace = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+const allSpace = Array.from({ length: 16 }, (_, i) => i + 1);
 const haveSpace = allSpace.filter((n) => storePhoto(s.slug, `khong-gian-${n}`));
 const spaceSlots = haveSpace.length > 0 ? haveSpace : allSpace.slice(0, 6);
-// Quầy bar (nếu quán có ảnh quay-bar-N): một dải ảnh riêng ngay dưới thư viện, chỉ giới thiệu như một phần của không gian.
-const barSlots = [1, 2, 3, 4].filter((n) => storePhoto(s.slug, `quay-bar-${n}`));
 const spaceReady = haveSpace.length > 0;
 const highlight = (id: string) => tr?.amenities?.[id] ?? data.amenities.find((a) => a.id === id)?.highlight ?? amenityLabel(id);
 
@@ -250,8 +250,8 @@ const amenityIcon: Record<string, string> = {
         <DebugOnly hide={!dishesReady}>
         <section class="container lp-sec" aria-labelledby="dishes-title" data-vi-tri="trang_quan_mon">
           <h2 id="dishes-title" class="font-heading lp-h2">{t.dishesTitle}</h2>
-          <ul class="lp-dishes">
-            {star && (
+          <ul class:list={["lp-dishes", { "lp-dishes--five": star && !starIsFeatured && dishesView.length === 4 }]}>
+            {star && starIsFeatured && (
               <li class="dish dish--star" data-mon="coconut-coffee-frappe">
                 <PhotoSlot slug={s.slug} file={starBase.file} label="món nổi bật" width={800} height={800} alt={star.alt} sizes="(min-width: 640px) 300px, 40vw" />
                 <div class="dish__body">
@@ -283,6 +283,19 @@ const amenityIcon: Record<string, string> = {
                 <p class="dish__desc">{d.description}</p>
               </li>
             ))}
+            {star && !starIsFeatured && (
+              <li class="dish" data-mon="coconut-coffee-frappe">
+                <PhotoSlot slug={s.slug} file={starBase.file} label="món" width={800} height={800} alt={star.alt} sizes="(min-width: 1000px) 230px, (min-width: 640px) 30vw, 45vw" />
+                <h3 class="dish__name">{star.name}</h3>
+                {star.sub && <p class="dish__sub">{star.sub}</p>}
+                <p class="dish__price dish__price--sizes">
+                  {star.price.split(" · ").map((part) => (
+                    <span>{part}</span>
+                  ))}
+                </p>
+                <p class="dish__desc">{star.description}</p>
+              </li>
+            )}
           </ul>
           <p class="lp-center">
             <a class="big-btn big-btn--outline" href={menuHref} data-track="xem_menu" data-chi-nhanh={s.trackId}>
@@ -348,30 +361,6 @@ const amenityIcon: Record<string, string> = {
           ))
         }
       </ul>
-      {
-        barSlots.length > 0 && (
-          <>
-            <h3 class="font-heading lp-h3">{t.barTitle}</h3>
-            <ul class:list={["lp-space", "lp-space--bar"]}>
-              {barSlots.map((n) => (
-                <li>
-                  <PhotoSlot
-                    slug={s.slug}
-                    file={`quay-bar-${n}`}
-                    label="quầy bar"
-                    width={1200}
-                    height={900}
-                    alt={photoAlt(`quay-bar-${n}`, fill(t.spaceAlt, { name, n }))}
-                    sizes="(min-width: 900px) 400px, 78vw"
-                    zoom
-                    zoomLabel={t.lightboxOpen}
-                  />
-                </li>
-              ))}
-            </ul>
-          </>
-        )
-      }
     </section>
     </DebugOnly>
 
@@ -947,13 +936,6 @@ const amenityIcon: Record<string, string> = {
   }
 
   /* ---------- E. không gian ---------- */
-  .lp-h3 {
-    margin-top: var(--space-md);
-    margin-bottom: var(--space-2xs);
-    font-size: var(--text-body-lg);
-    color: var(--color-primary);
-  }
-
   .lp-space {
     display: flex;
     gap: var(--space-2xs);
@@ -1220,6 +1202,11 @@ const amenityIcon: Record<string, string> = {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
+    /* 5 món (4 món + cốt dừa đá xay): 3 cột ở máy tính bảng, 5 cột ở màn hình rộng. */
+    .lp-dishes--five {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
     .lp-amenities {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
@@ -1248,6 +1235,12 @@ const amenityIcon: Record<string, string> = {
 
     .lp-hero__cta {
       grid-template-columns: 1.6fr 1fr;
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .lp-dishes--five {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
     }
   }
 
