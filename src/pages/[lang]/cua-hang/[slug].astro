@@ -1,13 +1,13 @@
 ---
-// Trang quán bản English, 한국어, Русский: /en/…, /ko/…, /ru/cua-hang/<quán>.
+// Trang quán bản English, 한국어, Русский, 日本語: /en/…, /ko/…, /ru/…, /ja/cua-hang/<quán>.
 // Quán có bản dịch ngôn ngữ nào trong src/content/cua-hang-i18n.json (khoá "stores") thì tự có trang ngôn ngữ đó.
 import StorePage from "../../../components/StorePage.astro";
 import i18n from "../../../content/cua-hang-i18n.json";
 import { stores } from "../../../lib/stores";
 
 export function getStaticPaths() {
-  const langs = ["en", "ko", "ru"] as const;
-  const translated = i18n.stores as Record<string, { pathSlug: string; en?: object; ko?: object; ru?: object }>;
+  const langs = ["en", "ko", "ru", "ja"] as const;
+  const translated = i18n.stores as Record<string, { pathSlug: string; en?: object; ko?: object; ru?: object; ja?: object }>;
   return stores
     .filter((store) => translated[store.slug])
     .flatMap((store) =>

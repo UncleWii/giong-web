@@ -24,7 +24,7 @@ interface Props {
 }
 
 const { title, description, image = "/og-default.jpg", ogType = "website", pageCategory, brandedTitle = false, lang = "vi", alternates = {} } = Astro.props;
-const ogLocale = { vi: "vi_VN", en: "en_US", ko: "ko_KR", ru: "ru_RU" } as const;
+const ogLocale = { vi: "vi_VN", en: "en_US", ko: "ko_KR", ru: "ru_RU", ja: "ja_JP" } as const;
 const altEntries = Object.entries(alternates) as [Lang, string][];
 const hasAlternates = altEntries.length > 1;
 const siteName = "Gióng";

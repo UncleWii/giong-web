@@ -1,7 +1,7 @@
 ---
 // Cờ vẽ bằng SVG (không dùng emoji vì Windows không hiện cờ emoji, chỉ hiện chữ "VN", "KR").
 interface Props {
-  code: "vi" | "en" | "ko" | "ru";
+  code: "vi" | "en" | "ko" | "ru" | "ja";
   /** id duy nhất cho clipPath khi cùng một cờ xuất hiện nhiều lần trên trang. */
   uid?: string;
 }
@@ -54,6 +54,14 @@ const { code, uid = "f" } = Astro.props;
       <rect width="30" height="20" fill="#fff" />
       <rect y="6.667" width="30" height="6.667" fill="#0039a6" />
       <rect y="13.333" width="30" height="6.667" fill="#d52b1e" />
+    </svg>
+  )
+}
+{
+  code === "ja" && (
+    <svg class="flag" viewBox="0 0 30 20" width="24" height="16" aria-hidden="true" focusable="false">
+      <rect width="30" height="20" fill="#fff" />
+      <circle cx="15" cy="10" r="6" fill="#bc002d" />
     </svg>
   )
 }

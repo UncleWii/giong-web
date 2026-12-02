@@ -12,12 +12,13 @@ import { images } from "../../lib/images";
 import vi from "../../content/home.json";
 import en from "../../content/i18n/home.en.json";
 import ko from "../../content/i18n/home.ko.json";
+import ja from "../../content/i18n/home.ja.json";
 import ui from "../../content/i18n/pages.json";
-import { alternatesFor, localize, type CoreLang } from "../../lib/lang";
+import { alternatesFor, localize, type Lang } from "../../lib/lang";
 import type { PageContent } from "../../lib/content-types";
 
 interface Props {
-  lang?: CoreLang;
+  lang?: Lang;
 }
 
 const { lang = "vi" } = Astro.props;
@@ -28,7 +29,7 @@ const t = ui[lang].home;
 //   true  = back to the previous layout (3 cards, no button under the intro).
 const SHOW_GIONG_STORY_CARD = false;
 
-const homeData = { vi, en, ko }[lang] as PageContent;
+const homeData = { vi, en, ko, ja }[lang as "vi" | "en" | "ko" | "ja"] as PageContent;
 // Nút trong các khối dẫn sang trang cùng ngôn ngữ (trang chưa dịch thì giữ link tiếng Việt).
 const sections = homeData.sections.map((s) => (s.ctaHref ? { ...s, ctaHref: localize(s.ctaHref, lang) } : s));
 const [intro, firstStory, ...restAll] = sections;
@@ -69,7 +70,7 @@ const rest = restOrder
     title="Gióng"
     titleStyle="wordmark"
     subtitle={t.subtitle}
-    dotsText={{ vi: undefined, en: { group: "Background photos", item: "Photo" }, ko: { group: "배경 사진", item: "사진" } }[lang]}
+    dotsText={{ vi: undefined, en: { group: "Background photos", item: "Photo" }, ko: { group: "배경 사진", item: "사진" }, ru: undefined, ja: { group: "背景写真", item: "写真" } }[lang]}
   />
 
   <section class="intro section">

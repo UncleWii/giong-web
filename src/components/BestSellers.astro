@@ -24,7 +24,7 @@ const badgeFrame = images["khung-best-seller"];
   <ProductSpin slides={getBestSellerSlides(lang)} text={ui[lang].spin} />
 
   <div class="best-sellers__ribbon">
-    <Ribbon text={lang === "ko" ? "농장에서 한 잔까지" : "Gióng - Farm to Cup"} />
+    <Ribbon text={lang === "ko" ? "농장에서 한 잔까지" : lang === "ja" ? "農園から一杯まで" : "Gióng - Farm to Cup"} />
   </div>
 </section>
 

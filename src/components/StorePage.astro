@@ -1,9 +1,9 @@
 ---
-// Landing page của từng quán (dùng chung cho tiếng Việt / English / 한국어) — trang đích quảng cáo Google / Facebook,
+// Landing page của từng quán (dùng chung cho tiếng Việt / English / 한국어 / Русский / 日本語) — trang đích quảng cáo Google / Facebook,
 // mục tiêu chính: khách bấm "Chỉ đường tới quán". Các trang mỏng gọi component này: src/pages/cua-hang/[slug].astro (vi)
-// và src/pages/[lang]/cua-hang/[slug].astro (en, ko). Bản dịch ở src/content/cua-hang-i18n.json.
+// và src/pages/[lang]/cua-hang/[slug].astro (en, ko, ru, ja). Bản dịch ở src/content/cua-hang-i18n.json.
 // Nội dung lấy từ src/content/cua-hang.json (chữ trong [ngoặc vuông] là chỗ chưa có, điền tại file đó).
-// Ảnh riêng từng quán: src/assets/cua-hang/<slug>/ (hero.webp, mon-1..4.webp, khong-gian-1..6.webp) — xem README ở đó.
+// Ảnh riêng từng quán: src/assets/cua-hang/<slug>/ (hero.webp, mon-1..4.webp, khong-gian-1..12.webp, quay-bar-1..4.webp) — xem README ở đó.
 import { Image, getImage } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import FloatingArtwork from "./FloatingArtwork.astro";
@@ -24,25 +24,27 @@ interface Props {
 const { store: s, lang = "vi" } = Astro.props;
 const t = i18n.ui[lang];
 const fill = (tpl: string, vars: Record<string, string | number>) => tpl.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ""));
-// Bản dịch riêng của quán (en / ko / ru). Tiếng Việt dùng thẳng dữ liệu gốc trong cua-hang.json.
-type StoreTr = { name: string; h1: string; city: string; locationHint: string; description: string; amenities: Record<string, string>; metaTitle?: string; metaDescription?: string; address?: string };
-const trs = (i18n.stores as Record<string, { en: StoreTr; ko: StoreTr; ru?: StoreTr }>)[s.slug];
+// Bản dịch riêng của quán (en / ko / ru / ja). Tiếng Việt dùng thẳng dữ liệu gốc trong cua-hang.json.
+type StoreTr = { name: string; h1: string; city: string; locationHint: string; description: string; amenities: Record<string, string>; metaTitle?: string; metaDescription?: string; address?: string; photoAlts?: Record<string, string> };
+const trs = (i18n.stores as Record<string, { en: StoreTr; ko: StoreTr; ru?: StoreTr; ja?: StoreTr }>)[s.slug];
 const tr = lang === "vi" ? undefined : trs?.[lang];
 const hasTranslations = Boolean(trs);
 const alternates = storeLangPaths[s.slug];
 const pagePath = alternates?.[lang] ?? storePath(s);
 const name = tr?.name ?? s.name;
 const address = tr?.address ?? s.address;
-const hoursText = lang === "ru" ? s.hours.replace(/\b0(\d:)/g, "$1").replace(/\s*[–-]\s*/, "–") : s.hours;
+// Tiếng Nga / Nhật viết giờ gọn: 8:00–21:30 (tiếng Nhật thêm 毎日 = hằng ngày).
+const hoursCompact = s.hours.replace(/\b0(\d:)/g, "$1").replace(/\s*[–-]\s*/, "–");
+const hoursText = lang === "ru" ? hoursCompact : lang === "ja" ? `${hoursCompact}（毎日）` : s.hours;
 const cityName = t.cities[s.cityShort as keyof typeof t.cities] ?? s.cityShort;
 // Quán không có xưởng rang: ghi hạt rang từ Xưởng rang của Gióng tại Nha Trang (không ghi "rang tại chỗ").
 const hasRoastery = s.tags.includes("roastery");
 const featuredLead = hasRoastery ? t.featuredLead : t.featuredLeadNoRoastery;
 const maps = mapsUrl(s);
-// Bản đồ nhúng: trang tiếng Nga hiện chữ trên bản đồ bằng tiếng Nga.
-const mapEmbed = lang === "ru" ? embedUrl(s).replace("hl=vi", "hl=ru") : embedUrl(s);
+// Bản đồ nhúng: trang tiếng Nga / Nhật hiện chữ trên bản đồ bằng tiếng của trang.
+const mapEmbed = lang === "ru" || lang === "ja" ? embedUrl(s).replace("hl=vi", `hl=${lang}`) : embedUrl(s);
 // Điểm sao Google (ghi tay trong cua-hang.json) — chỉ hiện ở quán đạt từ mức "min" trở lên.
-const locale = { vi: "vi-VN", en: "en-US", ko: "ko-KR", ru: "ru-RU" }[lang];
+const locale = { vi: "vi-VN", en: "en-US", ko: "ko-KR", ru: "ru-RU", ja: "ja-JP" }[lang];
 const rating =
   s.rating && s.rating.score >= data.googleRating.min
     ? {
@@ -55,6 +57,13 @@ const tel = telHref(s);
 const hotline = hotlineOf(s);
 const others = stores.filter((o) => o.slug !== s.slug);
 const heroShot = storePhoto(s.slug, "hero") ?? storeImage(s.image);
+// Alt từng ảnh theo ngôn ngữ của trang (cua-hang.json > photoAlts cho tiếng Việt, cua-hang-i18n.json > stores > <quán> > <ngôn ngữ> > photoAlts cho ngôn ngữ khác).
+const photoAlts = (lang === "vi" ? (s as { photoAlts?: Record<string, string> }).photoAlts : tr?.photoAlts) ?? {};
+const photoAlt = (file: string, fallback: string) => photoAlts[file] ?? fallback;
+// Món nổi bật chung của mọi quán (thẻ lớn đầu mục Món đặc trưng): cua-hang.json > starDish (vi), cua-hang-i18n.json > starDish (ngôn ngữ khác).
+type StarText = { name: string; sub?: string; price: string; description: string; alt: string };
+const starBase = data.starDish as StarText & { file: string };
+const star: StarText | undefined = lang === "vi" ? starBase : (i18n.starDish as Record<string, StarText>)[lang];
 const dishes = (s.dishes ?? data.dishes).slice(0, 4);
 // Chữ còn [ngoặc vuông] hoặc để trống = chưa điền: ẩn trên web thật, chỉ hiện khi kiểm tra (?debug_tracking=1).
 const isPlaceholder = (v?: string | null) => !v || /\[[^\]]*\]/.test(v);
@@ -72,9 +81,11 @@ const featured = (s.featuredProducts ?? []).map(getProduct);
 // Chữ hạt / hương vị của gói cà phê theo ngôn ngữ (src/content/i18n/products.json).
 const productText = Object.fromEntries(featured.map((p) => [p.slug, localizeProduct(p, lang)]));
 // Quán đã có ảnh không gian thì chỉ hiện các ô có ảnh; chưa có ảnh nào thì ẩn cả khối (bản kiểm tra hiện đủ 6 khung giữ chỗ).
-const allSpace = [1, 2, 3, 4, 5, 6];
+const allSpace = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 const haveSpace = allSpace.filter((n) => storePhoto(s.slug, `khong-gian-${n}`));
-const spaceSlots = haveSpace.length > 0 ? haveSpace : allSpace;
+const spaceSlots = haveSpace.length > 0 ? haveSpace : allSpace.slice(0, 6);
+// Quầy bar (nếu quán có ảnh quay-bar-N): một dải ảnh riêng ngay dưới thư viện, chỉ giới thiệu như một phần của không gian.
+const barSlots = [1, 2, 3, 4].filter((n) => storePhoto(s.slug, `quay-bar-${n}`));
 const spaceReady = haveSpace.length > 0;
 const highlight = (id: string) => tr?.amenities?.[id] ?? data.amenities.find((a) => a.id === id)?.highlight ?? amenityLabel(id);
 
@@ -208,7 +219,7 @@ const amenityIcon: Record<string, string> = {
             label="hero quán"
             width={1600}
             height={1000}
-            alt={fill(t.photoAlt, { name })}
+            alt={photoAlt("hero", fill(t.photoAlt, { name }))}
             sizes="(min-width: 900px) 52vw, 100vw"
             loading="eager"
             quality={70}
@@ -240,6 +251,21 @@ const amenityIcon: Record<string, string> = {
         <section class="container lp-sec" aria-labelledby="dishes-title" data-vi-tri="trang_quan_mon">
           <h2 id="dishes-title" class="font-heading lp-h2">{t.dishesTitle}</h2>
           <ul class="lp-dishes">
+            {star && (
+              <li class="dish dish--star" data-mon="coconut-coffee-frappe">
+                <PhotoSlot slug={s.slug} file={starBase.file} label="món nổi bật" width={800} height={800} alt={star.alt} sizes="(min-width: 640px) 300px, 40vw" />
+                <div class="dish__body">
+                  <h3 class="dish__name">{star.name}</h3>
+                  {star.sub && <p class="dish__sub">{star.sub}</p>}
+                  <p class="dish__price dish__price--sizes">
+                    {star.price.split(" · ").map((part) => (
+                      <span>{part}</span>
+                    ))}
+                  </p>
+                  <p class="dish__desc">{star.description}</p>
+                </div>
+              </li>
+            )}
             {dishesView.map((d, i) => (
               <li class="dish">
                 <PhotoSlot
@@ -303,7 +329,7 @@ const amenityIcon: Record<string, string> = {
     <DebugOnly hide={!spaceReady}>
     <section class="container lp-sec" aria-labelledby="space-title" data-vi-tri="trang_quan_khong_gian">
       <h2 id="space-title" class="font-heading lp-h2">{t.spaceTitle}</h2>
-      <ul class="lp-space">
+      <ul class:list={["lp-space", { "lp-space--many": spaceSlots.length > 8 }]}>
         {
           spaceSlots.map((n) => (
             <li>
@@ -313,7 +339,7 @@ const amenityIcon: Record<string, string> = {
                 label="không gian"
                 width={1200}
                 height={900}
-                alt={fill(t.spaceAlt, { name, n })}
+                alt={photoAlt(`khong-gian-${n}`, fill(t.spaceAlt, { name, n }))}
                 sizes="(min-width: 900px) 400px, 78vw"
                 zoom
                 zoomLabel={t.lightboxOpen}
@@ -322,6 +348,30 @@ const amenityIcon: Record<string, string> = {
           ))
         }
       </ul>
+      {
+        barSlots.length > 0 && (
+          <>
+            <h3 class="font-heading lp-h3">{t.barTitle}</h3>
+            <ul class:list={["lp-space", "lp-space--bar"]}>
+              {barSlots.map((n) => (
+                <li>
+                  <PhotoSlot
+                    slug={s.slug}
+                    file={`quay-bar-${n}`}
+                    label="quầy bar"
+                    width={1200}
+                    height={900}
+                    alt={photoAlt(`quay-bar-${n}`, fill(t.spaceAlt, { name, n }))}
+                    sizes="(min-width: 900px) 400px, 78vw"
+                    zoom
+                    zoomLabel={t.lightboxOpen}
+                  />
+                </li>
+              ))}
+            </ul>
+          </>
+        )
+      }
     </section>
     </DebugOnly>
 
@@ -860,7 +910,50 @@ const amenityIcon: Record<string, string> = {
     color: var(--color-text-muted);
   }
 
+  /* Món nổi bật chung: thẻ rộng cả hàng, ảnh bên trái, chữ bên phải. */
+  .dish--star {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+    gap: var(--space-xs);
+    align-items: center;
+    padding: var(--space-2xs);
+    background: var(--color-paper-deep);
+    border-radius: 14px;
+  }
+
+  .dish--star .dish__name {
+    margin-top: 0;
+  }
+
+  .dish--star .dish__body {
+    display: grid;
+    gap: var(--space-3xs);
+  }
+
+  .dish--star .dish__price {
+    color: var(--color-primary);
+  }
+
+  /* Giá theo cỡ (M / L): mỗi cỡ một cụm, không bị ngắt giữa chừng. */
+  .dish__price--sizes {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.9em;
+  }
+
+  .dish__price--sizes span {
+    white-space: nowrap;
+  }
+
   /* ---------- E. không gian ---------- */
+  .lp-h3 {
+    margin-top: var(--space-md);
+    margin-bottom: var(--space-2xs);
+    font-size: var(--text-body-lg);
+    color: var(--color-primary);
+  }
+
   .lp-space {
     display: flex;
     gap: var(--space-2xs);
@@ -1147,12 +1240,22 @@ const amenityIcon: Record<string, string> = {
       flex: none;
     }
 
+    .dish--star {
+      grid-template-columns: 200px minmax(0, 1fr);
+      gap: var(--space-sm);
+      padding: var(--space-xs);
+    }
+
     .lp-hero__cta {
       grid-template-columns: 1.6fr 1fr;
     }
   }
 
   @media (min-width: 900px) {
+    .lp-space--many {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
     .lp-others {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }

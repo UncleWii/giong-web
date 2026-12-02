@@ -206,5 +206,57 @@
    "le": "Розница",
    "leAria": "Купить кофе в Zalo, +84 90 149 9914"
   }
+ },
+ "ja": {
+  "skip": "メインコンテンツへスキップ",
+  "logoAria": "Gióng ホームへ",
+  "navAria": "メインナビゲーション",
+  "menuOpen": "メニューを開く",
+  "nav": {
+   "home": "ホーム",
+   "farm": "農園・焙煎所",
+   "products": "コーヒー",
+   "stores": "店舗",
+   "wholesale": "卸売",
+   "menu": "メニュー",
+   "story": "私たちについて",
+   "storyGiong": "Gióngの物語",
+   "thienLy": "ティエンリーの旅（ベトナム語）",
+   "knowledge": "コーヒーガイド（ベトナム語）"
+  },
+  "footer": {
+   "stores": "店舗一覧",
+   "regions": {
+    "Hà Nội": "ハノイ",
+    "Hồ Chí Minh": "ホーチミン",
+    "Đà Nẵng": "ダナン",
+    "Khánh Hòa": "カインホア"
+   },
+   "directions": "道順",
+   "directionsAria": "{name}への道順を見る",
+   "contact": "お問い合わせ",
+   "company": "Eco Gióng株式会社",
+   "tax": "納税番号",
+   "hotline": "ホットライン",
+   "email": "メール",
+   "offices": "オフィス:",
+   "copyright": "©",
+   "policiesAria": "規約・ポリシー",
+   "policies": [
+    "プライバシーポリシー（ベトナム語）",
+    "会員規約（ベトナム語）",
+    "返品・返金（ベトナム語）",
+    "お支払い（ベトナム語）",
+    "配送・検品（ベトナム語）",
+    "製品の自己宣言（ベトナム語）"
+   ]
+  },
+  "zalo": {
+   "aria": "Zaloでお問い合わせ",
+   "si": "卸売",
+   "siAria": "Zaloで卸売のお問い合わせ、+84 94 105 9999",
+   "le": "小売",
+   "leAria": "Zaloでコーヒー豆を購入、+84 90 149 9914"
+  }
  }
 }

@@ -1,5 +1,5 @@
 ---
-// Thanh gợi ý nhỏ dưới header khi ngôn ngữ trình duyệt của khách (ko / en / ru) khác ngôn ngữ trang đang xem.
+// Thanh gợi ý nhỏ dưới header khi ngôn ngữ trình duyệt của khách (ko / en / ru / ja) khác ngôn ngữ trang đang xem.
 // Chỉ gợi ý, không tự chuyển trang; không dựa vào IP.
 // Không phải popup, không che nội dung; bấm ✕ thì không hiện lại (nhớ trong localStorage).
 import Flag from "./Flag.astro";
@@ -22,6 +22,7 @@ const { lang, alternates } = Astro.props;
       data-alt-en={alternates.en}
       data-alt-ko={alternates.ko}
       data-alt-ru={alternates.ru}
+      data-alt-ja={alternates.ja}
       data-vi-tri="goi_y_trinh_duyet"
       hidden
     >
@@ -30,6 +31,7 @@ const { lang, alternates } = Astro.props;
           <span class="langbar__flag" data-flag="ko"><Flag code="ko" uid="s-ko" /></span>
           <span class="langbar__flag" data-flag="en"><Flag code="en" uid="s-en" /></span>
           <span class="langbar__flag" data-flag="ru"><Flag code="ru" uid="s-ru" /></span>
+          <span class="langbar__flag" data-flag="ja"><Flag code="ja" uid="s-ja" /></span>
           <span data-lang-suggest-text></span>
           <span aria-hidden="true">→</span>
         </a>
@@ -46,15 +48,15 @@ const { lang, alternates } = Astro.props;
   if (bar) {
     const pageLang = bar.dataset.pageLang ?? "vi";
     const browser = (navigator.languages?.[0] ?? navigator.language ?? "").toLowerCase();
-    const want = (["ko", "en", "ru"] as const).find((l) => browser.startsWith(l)) ?? "";
-    const target = want ? { ko: bar.dataset.altKo, en: bar.dataset.altEn, ru: bar.dataset.altRu }[want] : undefined;
+    const want = (["ko", "en", "ru", "ja"] as const).find((l) => browser.startsWith(l)) ?? "";
+    const target = want ? { ko: bar.dataset.altKo, en: bar.dataset.altEn, ru: bar.dataset.altRu, ja: bar.dataset.altJa }[want] : undefined;
     const key = `giong-lang-dismiss-${want}`;
     let dismissed = false;
     try {
       dismissed = localStorage.getItem(key) === "1";
     } catch {}
     if (want && want !== pageLang && target && !dismissed) {
-      const text = { ko: "한국어 페이지로 보기", en: "View in English", ru: "Русский: открыть эту страницу" }[want];
+      const text = { ko: "한국어 페이지로 보기", en: "View in English", ru: "Русский: открыть эту страницу", ja: "日本語で見る" }[want];
       const link = bar.querySelector<HTMLAnchorElement>("[data-lang-suggest-link]")!;
       link.href = target;
       link.search = location.search; // giữ gclid, utm…

@@ -10,6 +10,7 @@ import vi from "../../content/cau-chuyen-giong.json";
 import en from "../../content/i18n/cau-chuyen-giong.en.json";
 import ko from "../../content/i18n/cau-chuyen-giong.ko.json";
 import ru from "../../content/i18n/cau-chuyen-giong.ru.json";
+import ja from "../../content/i18n/cau-chuyen-giong.ja.json";
 import ui from "../../content/i18n/pages.json";
 import { alternatesFor, localize, type Lang } from "../../lib/lang";
 
@@ -18,7 +19,7 @@ interface Props {
 }
 
 const { lang = "vi" } = Astro.props;
-const data = { vi, en, ko, ru }[lang];
+const data = { vi, en, ko, ru, ja }[lang];
 const t = ui[lang].story;
 const productsHref = localize("/san-pham", lang);
 

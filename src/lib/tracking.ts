@@ -144,10 +144,10 @@ function loadGoogleAnalytics() {
   if (GADS_ID) w.gtag("config", GADS_ID);
 }
 
-// Ngôn ngữ của trang đang xem: lấy từ <html lang> (vi / en / ko / ru). Trang chưa có bản dịch = vi.
+// Ngôn ngữ của trang đang xem: lấy từ <html lang> (vi / en / ko / ru / ja). Trang chưa có bản dịch = vi.
 const pageLang = (): string => {
   const l = (document.documentElement.lang || "vi").slice(0, 2).toLowerCase();
-  return l === "en" || l === "ko" || l === "ru" ? l : "vi";
+  return l === "en" || l === "ko" || l === "ru" || l === "ja" ? l : "vi";
 };
 
 /** Gửi một sự kiện về cả Meta Pixel và GA4. Sự kiện không có trong bảng sẽ bị bỏ qua. */
@@ -191,8 +191,8 @@ function viTriOf(el: HTMLElement): string {
   const own = el.closest<HTMLElement>("[data-vi-tri]")?.dataset.viTri;
   if (own) return own;
   if (el.closest("footer")) return "footer";
-  // Bỏ tiền tố ngôn ngữ (/en, /ko, /ru) để vi_tri giống nhau ở mọi ngôn ngữ.
-  const path = location.pathname.replace(/^\/(en|ko|ru)(?=\/|$)/, "").replace(/\/+$/, "") || "/";
+  // Bỏ tiền tố ngôn ngữ (/en, /ko, /ru, /ja) để vi_tri giống nhau ở mọi ngôn ngữ.
+  const path = location.pathname.replace(/^\/(en|ko|ru|ja)(?=\/|$)/, "").replace(/\/+$/, "") || "/";
   if (path === "/") return "trang_chu";
   if (path === "/san-pham") return "san_pham_danh_sach";
   if (path.startsWith("/san-pham/")) return "san_pham_chi_tiet";

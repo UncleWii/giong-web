@@ -1,0 +1,114 @@
+{
+ "page": "ホームページ",
+ "sections": [
+  {
+   "id": "khong-gian-chung",
+   "order": 1,
+   "label": "みんなの空間",
+   "headline": "コーヒーと文化、そのどちらも味わえる場所",
+   "body": [
+    "Gióngは、コーヒーと空間、そしてベトナムの文化体験が出会う場所です。",
+    "コーヒーを味わい、人と出会い、ベトナムの物語をより身近に感じていただける場所です。"
+   ],
+   "image": "giong-236"
+  },
+  {
+   "id": "cau-chuyen-san-pham",
+   "order": 2,
+   "label": "私たちのコーヒー",
+   "headline": "ひと袋ごとに、ベトナムらしさを。",
+   "body": [
+    "Gióngの商品は、おいしい一杯であるだけでなく、土地と人々、そして作り手の想いの一部を運びます。"
+   ],
+   "image": "home-giong-gia-robusta",
+   "cta": "コーヒーを見る",
+   "ctaHref": "/san-pham"
+  },
+  {
+   "id": "cau-chuyen-giong",
+   "order": 3,
+   "label": "Gióngの物語",
+   "headline": "ひと粒のコーヒー豆に、ベトナムの魂を。",
+   "body": [
+    "Gióngは単なる飲食ブランドではありません。ベトナムの農の伝統を深く愛する人たちが集まっています。私たちのすべての活動は、高品質なベトナムコーヒーを世界に届けたいという一つの願いから始まります。"
+   ],
+   "image": "giong-197",
+   "teaser": "Gióngをつくる人たち",
+   "cta": "Gióngの物語を読む",
+   "ctaHref": "/cau-chuyen-giong"
+  },
+  {
+   "id": "duong-thien-ly",
+   "order": 4,
+   "label": "Đường Thiên Lý",
+   "headline": "Gióngのコーヒーが始まる場所",
+   "body": [
+    "いくつもの土地を巡り、人々と出会い、ベトナムの多様さと個性をかたちづくる物語を見つける旅です。"
+   ],
+   "image": "dilinh-ngay1-89",
+   "images": [
+    "dilinh-ngay1-89",
+    "thienly-caphe"
+   ],
+   "rotateMs": 2000,
+   "ribbon": "ティエンリーの旅",
+   "accent": "Forward,\nForward Together",
+   "cta": "ティエンリーの旅（ベトナム語）",
+   "ctaHref": "/duong-thien-ly"
+  },
+  {
+   "id": "farm-xuong-rang",
+   "order": 5,
+   "label": "農園・焙煎所",
+   "headline": "農園から、あなたの一杯へ。",
+   "body": [
+    "Gióngは、産地から焙煎所まで、コーヒーづくりを自ら担っています。すべての工程を管理し、一回ごとの品質を一定に保ちます。"
+   ],
+   "image": "giongfarm-231",
+   "images": [
+    "giongfarm-231",
+    "home-xuong-rang",
+    "giong-farm"
+   ],
+   "teaser": "栽培と焙煎にとどまらず、ここはGióngがコーヒーの栽培と焙煎を学び、探究する場所です。",
+   "cta": "農園と焙煎所を見る",
+   "ctaHref": "/farm-xuong-rang"
+  },
+  {
+   "id": "cau-chuyen-cua-hang",
+   "order": 6,
+   "label": "私たちのカフェ",
+   "headline": "ベトナム各地のGióngのカフェ",
+   "body": [
+    "Gióngのカフェはそれぞれ、その土地の文化を取り込んだ独自の建築言語を持つ、旅の途中の立ち寄り先です。"
+   ],
+   "image": "giong-hoian",
+   "images": [
+    "giong-hoian",
+    "giong-nhatrang",
+    "giong-57"
+   ],
+   "teaser": "どのカフェにも、空間が語る物語があります。",
+   "cta": "お近くのGióngを探す",
+   "ctaHref": "/cua-hang"
+  },
+  {
+   "id": "cung-cap-si",
+   "order": 7,
+   "label": "卸売",
+   "headline": "レストラン・ホテル・オフィス・HORECA向けのコーヒー卸売",
+   "image": "giong-caphesi-vanphong",
+   "images": [
+    "giong-caphesi-vanphong",
+    "giong-caphesi",
+    "giong-caphesi-2"
+   ],
+   "rotateMs": 1500,
+   "body": [
+    "Ngựa Ôは、カフェ、レストラン、ホテル、取引先に、クリーンで高品質な純焙煎のベトナムコーヒーを供給しています。農園から焙煎所までの閉じたサプライチェーンにより、安定した品質と柔軟な条件で、3kgからご注文いただけます。"
+   ],
+   "cta": "卸売について（ベトナム語）",
+   "ctaHref": "/ngua-o"
+  }
+ ]
+}

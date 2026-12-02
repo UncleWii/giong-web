@@ -15,6 +15,7 @@ const names: Record<Lang, { code: string; name: string }> = {
   en: { code: "EN", name: "English" },
   ko: { code: "KO", name: "한국어" },
   ru: { code: "RU", name: "Русский" },
+  ja: { code: "JA", name: "日本語" },
 };
 const available = LANGS.filter((l) => alternates[l]);
 const shortLabel = (l: Lang) => (l === "ko" ? "한국어" : names[l].code);
@@ -22,8 +23,8 @@ const shortLabel = (l: Lang) => (l === "ko" ? "한국어" : names[l].code);
 
 {
   available.length > 1 && (
-    <div class:list={["langswitch", { "langswitch--many": available.length > 3 }]} data-lang-switch data-vi-tri="header">
-      <ul class="langswitch__group" aria-label="Language · Ngôn ngữ · 언어 · Язык">
+    <div class:list={["langswitch", { "langswitch--many": available.length > 3, "langswitch--five": available.length > 4 }]} data-lang-switch data-vi-tri="header">
+      <ul class="langswitch__group" aria-label="Language · Ngôn ngữ · 언어 · Язык · 言語">
         {available.map((l) => (
           <li>
             {l === lang ? (
@@ -253,6 +254,17 @@ const shortLabel = (l: Lang) => (l === "ko" ? "한국어" : names[l].code);
     }
 
     .langswitch--many .langswitch__menu {
+      display: block;
+    }
+  }
+
+  /* Trang có 5 ngôn ngữ (quán Hội An, menu, câu chuyện): cần thêm chỗ, dưới 1400px dùng nút gọn + danh sách. */
+  @media (min-width: 1240px) and (max-width: 1399px) {
+    .langswitch--five .langswitch__group {
+      display: none;
+    }
+
+    .langswitch--five .langswitch__menu {
       display: block;
     }
   }

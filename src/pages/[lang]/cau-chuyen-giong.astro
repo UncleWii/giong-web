@@ -2,7 +2,7 @@
 import StoryPage from "../../components/pages/StoryPage.astro";
 
 export function getStaticPaths() {
-  return (["en", "ko", "ru"] as const).map((lang) => ({ params: { lang }, props: { lang } }));
+  return (["en", "ko", "ru", "ja"] as const).map((lang) => ({ params: { lang }, props: { lang } }));
 }
 
 const { lang } = Astro.props;

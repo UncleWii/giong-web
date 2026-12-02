@@ -11,14 +11,15 @@ import TextLink from "../TextLink.astro";
 import vi from "../../content/farm-xuong-rang.json";
 import en from "../../content/i18n/farm-xuong-rang.en.json";
 import ko from "../../content/i18n/farm-xuong-rang.ko.json";
-import { alternatesFor, localize, type CoreLang } from "../../lib/lang";
+import ja from "../../content/i18n/farm-xuong-rang.ja.json";
+import { alternatesFor, localize, type Lang } from "../../lib/lang";
 
 interface Props {
-  lang?: CoreLang;
+  lang?: Lang;
 }
 
 const { lang = "vi" } = Astro.props;
-const { hero, chain, station, roastery, cta, cta2, alts, storyLink, meta } = { vi, en, ko }[lang];
+const { hero, chain, station, roastery, cta, cta2, alts, storyLink, meta } = { vi, en, ko, ja }[lang as "vi" | "en" | "ko" | "ja"];
 
 const farmFiles = import.meta.glob<{ default: ImageMetadata }>(
   "../../assets/images/Giong-ca*-nongtrai*.jpg",

@@ -181,7 +181,23 @@
         "giong-gia",
         "nang-can",
         "cheo"
-      ]
+      ],
+      "photoAlts": {
+        "hero": "Gióng Hội An – sân trong ngôi nhà cổ với hành lang gỗ, mái ngói và cây tre giữa phố cổ",
+        "khong-gian-1": "Gióng Hội An – mặt tiền nhà cổ mái ngói phủ rêu nhìn từ phố, xích lô đi ngang",
+        "khong-gian-2": "Gióng Hội An – đèn lồng và khung gỗ trong gian nhà cổ, khách ngồi nghỉ",
+        "khong-gian-3": "Gióng Hội An – khách thưởng thức đồ uống tại khu ngồi ngoài trời",
+        "khong-gian-4": "Gióng Hội An – cửa gỗ mở ra phố cổ Hội An nhìn từ trong quán",
+        "khong-gian-5": "Gióng Hội An – đèn lồng đỏ treo trong sân và hành lang gỗ",
+        "khong-gian-6": "Gióng Hội An – hành lang gỗ chạm con tiện và mái ngói truyền thống",
+        "khong-gian-7": "Gióng Hội An – gian quán dài với quầy, ghế cao và sàn gạch đỏ",
+        "khong-gian-8": "Gióng Hội An – ô cửa sổ gỗ con tiện cổ trong nhà cổ",
+        "khong-gian-9": "Gióng Hội An – cửa gỗ nhìn ra giàn hoa giấy",
+        "khong-gian-10": "Gióng Hội An – khách xem bản đồ vùng nguyên liệu cà phê của Gióng trong quán",
+        "khong-gian-11": "Gióng Hội An – đèn lồng và cửa sổ gỗ trong không gian nhà cổ về chiều",
+        "quay-bar-1": "Gióng Hội An – quầy bar ốp gạch xanh nhìn từ sân trong",
+        "quay-bar-2": "Gióng Hội An – quầy bar ốp gạch xanh trong quán, khách đang chọn món"
+      }
     },
     {
       "id": "nha-trang",
@@ -245,5 +261,13 @@
     "othersTitle": "Các quán Gióng khác",
     "featuredZaloNote": "Nhắn Zalo mua lẻ"
   },
-  "zaloRetail": "0901499914"
+  "zaloRetail": "0901499914",
+  "starDish": {
+    "_ghiChu": "Món nổi bật chung cho mọi quán (thẻ lớn đầu mục Món đặc trưng). Sửa giá ở đây (bản vi) và ở cua-hang-i18n.json > starDish (các ngôn ngữ khác). Ảnh: src/assets/cua-hang/_chung/mon-cot-dua.webp",
+    "file": "mon-cot-dua",
+    "name": "Cà phê cốt dừa đá xay",
+    "price": "M 120.000đ · L 130.000đ",
+    "description": "Cà phê xay đá mát lạnh cùng cốt dừa béo thơm.",
+    "alt": "Cà phê cốt dừa đá xay (coconut coffee) tại Gióng"
+  }
 }
