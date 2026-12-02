@@ -11,6 +11,7 @@ import vi from "../../content/san-pham.json";
 import en from "../../content/i18n/san-pham.en.json";
 import ko from "../../content/i18n/san-pham.ko.json";
 import ru from "../../content/i18n/san-pham.ru.json";
+import ja from "../../content/i18n/san-pham.ja.json";
 import { alternatesFor, localize, type Lang } from "../../lib/lang";
 
 interface Props {
@@ -18,7 +19,7 @@ interface Props {
 }
 
 const { lang = "vi" } = Astro.props;
-const data = { vi, en, ko, ru }[lang];
+const data = { vi, en, ko, ru, ja }[lang];
 const ui = data.ui;
 const url = (slug: string) => localize(`${productUrl(slug)}/`, lang);
 const withText = (slug: string) => {

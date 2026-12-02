@@ -3,7 +3,7 @@ import ProductPage from "../../../components/pages/ProductPage.astro";
 import { products } from "../../../lib/products";
 
 export function getStaticPaths() {
-  return (["en", "ko", "ru"] as const).flatMap((lang) => products.map((product) => ({ params: { lang, slug: product.slug }, props: { product, lang } })));
+  return (["en", "ko", "ru", "ja"] as const).flatMap((lang) => products.map((product) => ({ params: { lang, slug: product.slug }, props: { product, lang } })));
 }
 
 const { product, lang } = Astro.props;

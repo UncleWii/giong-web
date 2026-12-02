@@ -265,6 +265,25 @@
     "giong-gia": "中部高原産ロブスタのブレンド。中深煎り、ナチュラル精製。力強くなめらかでコクがあり、チョコレートの風味。",
     "nang-can": "中部高原産アラビカのブレンド。中深煎り、ナチュラル精製。フルーツとキャラメルのやさしい風味。"
    }
+  },
+  "product": {
+   "crumb": "コーヒー",
+   "bean": "豆",
+   "origin": "産地",
+   "altitude": "栽培標高",
+   "notes": "味わいのノート",
+   "certs": "認証",
+   "iso": "ISO 22000認証",
+   "fda": "FDA Approved — Food and Drug Administration",
+   "organic": "オーガニック製品 — Vietnam Certified Organic (VCO)",
+   "vat": "税込価格",
+   "more": "こちらもおすすめ",
+   "all": "すべてのコーヒー",
+   "buy": "Shopeeで購入",
+   "descSeries": "Gióngのベトナムコーヒー {name}（{series}）。",
+   "descNotes": "味わい：{notes}。",
+   "descPrice": "価格 {price}（税込）。",
+   "descBuy": "Shopeeで購入できます。"
   }
  }
 }

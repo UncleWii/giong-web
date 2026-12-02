@@ -49,7 +49,7 @@ const SAME_PATH = [/^\/$/, /^\/farm-xuong-rang\/$/, /^\/cua-hang\/$/, /^\/ngua-o
 const RU_PATHS = [/^\/menu\/$/, /^\/cau-chuyen-giong\/$/, /^\/san-pham\/$/, /^\/san-pham\/[^/]+\/$/];
 
 /** Trang trong số đó đã có bản tiếng Nhật. */
-const JA_PATHS = [/^\/$/, /^\/farm-xuong-rang\/$/, /^\/menu\/$/, /^\/cau-chuyen-giong\/$/];
+const JA_PATHS = [/^\/$/, /^\/farm-xuong-rang\/$/, /^\/menu\/$/, /^\/cau-chuyen-giong\/$/, /^\/san-pham\/$/, /^\/san-pham\/[^/]+\/$/];
 
 const withSlash = (p: string) => (p.endsWith("/") ? p : `${p}/`);
 

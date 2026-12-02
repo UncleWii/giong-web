@@ -27,15 +27,18 @@ const icons = base.notes.map(noteIcon);
 const related = products.filter((p) => p.slug !== product.slug && p.category === product.category).slice(0, 3);
 const others = (related.length ? related : products.filter((p) => p.slug !== product.slug).slice(0, 3)).map((p) => localizeProduct(p, lang));
 
+const ja = lang === "ja";
 const description = [
-  ui.descSeries.replace("{name}", product.name).replace("{series}", product.seriesTitle),
-  product.bean && `${product.bean}.`,
-  notes.length && ui.descNotes.replace("{notes}", notes.join(", ")),
+  ja && product.name.includes(product.seriesTitle)
+    ? `Gióngのベトナムコーヒー ${product.name}。`
+    : ui.descSeries.replace("{name}", product.name).replace("{series}", product.seriesTitle),
+  product.bean && `${product.bean}${ja ? "。" : "."}`,
+  notes.length && ui.descNotes.replace("{notes}", notes.join(ja ? "、" : ", ")),
   ui.descPrice.replace("{price}", formatPrice(product.price, lang)),
   ui.descBuy,
 ]
   .filter(Boolean)
-  .join(" ");
+  .join(ja ? "" : " ");
 
 const jsonLd = {
   "@context": "https://schema.org",

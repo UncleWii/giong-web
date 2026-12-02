@@ -1,0 +1,118 @@
+{
+ "hero": {
+  "title": "コーヒー",
+  "image": "giongfarm-127"
+ },
+ "singleOrigin": {
+  "title": "シングルオリジンコーヒー",
+  "text": "Gióngのベトナムコーヒーは、産地を絞ったシングルオリジンの豆だけを使い、添加物を加えずクリーンに焙煎しています。一袋ごとに、ベトナム各地の名産地が育んだ味わいの物語を詰めて、毎日の暮らしにお届けします。"
+ },
+ "buyLabel": "Shopeeで購入",
+ "tabs": [
+  {
+   "id": "hat-bot",
+   "label": "豆・粉"
+  },
+  {
+   "id": "hoa-tan",
+   "label": "インスタント・ドリップバッグ"
+  },
+  {
+   "id": "horeca",
+   "label": "業務用・卸（HoReCa）"
+  },
+  {
+   "id": "merch",
+   "label": "グッズ"
+  }
+ ],
+ "series": [
+  {
+   "title": "Classic Series",
+   "intro": "ベトナムの人々の粘り強さに着想を得たシリーズ。中部高原の肥沃な大地で育った豆を、どんな好みにも合うよう焙煎度を丁寧に描き分けました。",
+   "items": [
+    "giong-gia",
+    "nang-can",
+    "thien-ly"
+   ]
+  },
+  {
+   "title": "Robusta Series",
+   "intro": "ベトナム産ファインロブスタ。自然・大地・人をたたえる、個性豊かな3つの地域のロブスタです。山の森だけが生む、濃厚な味わいと厚み、シルクのようになめらかな口当たりをお楽しみください。",
+   "items": [
+    "thien",
+    "dia",
+    "nhan"
+   ]
+  },
+  {
+   "title": "Arabica Series",
+   "intro": "高原のアラビカが、ベトナムの伝統芸能と出会う。三幕の物語のように、上品に、力強く、いつまでも余韻が残ります。",
+   "items": [
+    "ho",
+    "cheo",
+    "tuong"
+   ]
+  },
+  {
+   "title": "Blend Series",
+   "intro": "ベトナム統一50周年を記念して生まれたQuyết Tiến。2種類のコーヒーのブレンドというだけでなく、統一の象徴です。北と南、異なる言葉と顔ぶれが、いまはひとつのベトナムになりました。",
+   "items": [
+    "quyet-tien"
+   ]
+  }
+ ],
+ "instant": {
+  "title": "インスタントコーヒー",
+  "items": [
+   "hoa-tan-3in1"
+  ]
+ },
+ "horeca": {
+  "title": "レストラン・ホテル・オフィス・HoReCa向け 業務用コーヒー卸",
+  "text": "Ngựa Ôは、カフェ、レストラン、ホテル、取引先の皆さまへ、品質の高いベトナム産コーヒーをお届けしています。農園から焙煎までを一貫して管理しているため、品質が安定し、柔軟な条件に対応できます。ご注文は3kgから承ります。",
+  "cta": "卸売について（英語）",
+  "href": "/ngua-o"
+ },
+ "comingSoon": "近日発売",
+ "labels": {
+  "bean": "豆",
+  "notes": "味わい",
+  "price": "価格"
+ },
+ "filters": [
+  {
+   "id": "all",
+   "label": "すべて"
+  },
+  {
+   "id": "robusta",
+   "label": "ロブスタ"
+  },
+  {
+   "id": "arabica",
+   "label": "アラビカ"
+  },
+  {
+   "id": "blend",
+   "label": "ブレンド"
+  },
+  {
+   "id": "organic",
+   "label": "オーガニック"
+  }
+ ],
+ "detailLabel": "詳細を見る",
+ "ui": {
+  "metaTitle": "ベトナムコーヒー豆｜ロブスタ・アラビカ・焙煎豆の通販",
+  "metaDescription": "Gióngのベトナムコーヒー豆・粉。シングルオリジンのロブスタとアラビカを、添加物なしで新鮮に焙煎。インスタントコーヒーもあります。価格は税込、ご注文はShopeeから。",
+  "tabsAria": "商品グループ",
+  "filterTitle": "コーヒーの種類で絞り込み",
+  "filterAria": "コーヒー豆・粉の絞り込み",
+  "clear": "解除",
+  "statusAll": "全{n}商品を表示中",
+  "statusFiltered": "「{label}」：{total}件中{n}件を表示",
+  "bagAlt": "コーヒー {name} のパッケージ",
+  "shopeeAria": "{name}をShopeeで購入"
+ }
+}
