@@ -7,6 +7,13 @@
   "title": "Single origin",
   "text": "Meet Gióng’s single-origin coffee beans: high quality, pure roasted, with nothing added. Every bag is a piece of Vietnamese culture and a harmony of flavours gathered from the country’s renowned growing regions, ready to keep you company every day."
  },
+ "natural": {
+  "title": "Natural Vietnamese coffee — nothing added",
+  "text": "In Vietnam, many coffees are roasted with butter, sugar, flavorings or colorings to make them darker and stronger. Gióng beans are different: 100% coffee, roasted plain, with nothing added. What you taste comes only from the bean, the soil and the roast — the bold, chocolatey body of Fine Robusta from the Central Highlands, or the bright, fruity notes of Arabica from Cầu Đất and Điện Biên. Every bag is ISO 22000 and FDA certified.",
+  "organicText": "Looking for organic? {link} carries the Vietnam Certified Organic label.",
+  "organicSlug": "nhan",
+  "organicLabel": "Nhân"
+ },
  "buyLabel": "Buy on Shopee",
  "tabs": [
   {
@@ -105,7 +112,7 @@
  "detailLabel": "View details",
  "ui": {
   "metaTitle": "Vietnamese coffee beans – Fine Robusta & Arabica, single origin",
-  "metaDescription": "Gióng pure-roasted Vietnamese coffee beans: single-origin Fine Robusta and Arabica, Classic and Blend series, plus instant coffee. Prices include VAT; buy on Shopee.",
+  "metaDescription": "Natural Vietnamese coffee beans by Gióng: 100% pure roasted Fine Robusta & Arabica, single origin. No butter, no flavoring, no additives. Buy on Shopee.",
   "tabsAria": "Product groups",
   "filterTitle": "Filter by coffee type",
   "filterAria": "Filter whole bean and ground coffee",

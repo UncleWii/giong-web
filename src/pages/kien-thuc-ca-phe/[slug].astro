@@ -6,7 +6,7 @@ import ProductCards from "../../components/ProductCards.astro";
 import { getProduct } from "../../lib/products";
 
 export async function getStaticPaths() {
-  const posts = (await getCollection("kienThuc", (p) => !p.data.draft)).sort(
+  const posts = (await getCollection("kienThuc", (p) => !p.data.draft && p.data.date <= new Date())).sort(
     (a, b) => b.data.date.getTime() - a.data.date.getTime()
   );
   return posts.map((post, i) => ({

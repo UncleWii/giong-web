@@ -27,6 +27,10 @@ const withText = (slug: string) => {
   return { ...localizeProduct(base, lang), base };
 };
 
+// Đoạn "Natural coffee" (chỉ bản en có): nhắm từ khóa "natural coffee vietnam" = cà phê nguyên chất, không tẩm ướp.
+const natural = (data as { natural?: { title: string; text: string; organicText: string; organicSlug: string; organicLabel: string } }).natural;
+const organicParts = natural ? natural.organicText.split("{link}") : [];
+
 const { hero, singleOrigin, tabs, horeca, comingSoon, labels, filters, detailLabel, buyLabel } = data;
 
 // Danh sách sản phẩm đọc từ src/lib/products.ts (nguồn dữ liệu duy nhất).
@@ -55,6 +59,13 @@ const filterCount = (id: string) =>
   <section class="single container-narrow" aria-labelledby="single-title">
     <h2 id="single-title" class="font-heading single__title">{singleOrigin.title}</h2>
     <p class="single__text">{singleOrigin.text}</p>
+    {natural && (
+      <>
+        <h2 id="natural-title" class="font-heading single__title single__title--sub">{natural.title}</h2>
+        <p class="single__text">{natural.text}</p>
+        <p class="single__text">{organicParts[0]}<a href={url(natural.organicSlug)}>{natural.organicLabel}</a>{organicParts[1]}</p>
+      </>
+    )}
   </section>
 
   <section class="catalog" data-tabs data-status-all={ui.statusAll} data-status-filtered={ui.statusFiltered}>
@@ -272,6 +283,15 @@ const filterCount = (id: string) =>
     margin-bottom: var(--space-sm);
   }
 
+  .single__title--sub {
+    margin-top: var(--space-lg, 2.5rem);
+    font-size: var(--text-h2);
+  }
+  .single__text a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
   .single__text {
     font-size: var(--text-body-lg);
     color: var(--color-text-muted);
