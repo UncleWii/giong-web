@@ -173,6 +173,10 @@ export function track(event: string, params: Params = {}, done?: () => void) {
     const ga: Params = { ...data };
     if (Array.isArray(ga.content_ids)) ga.content_ids = ga.content_ids.join(",");
     w.gtag("event", event, { ...ga, ...(debug ? { debug_mode: true } : {}), ...(done ? { event_callback: finish, event_timeout: 350 } : {}) });
+    // Thêm một sự kiện GA4 mang tên sản phẩm (mua_ngay_giong_gia…) để thấy rõ trong báo cáo, không cần cài gì trong GA4.
+    // click_mua_ngay ở trên giữ nguyên (tổng số, Meta AddToCart, chuyển đổi Google Ads đều tính theo nó).
+    const productId = event === "click_mua_ngay" && Array.isArray(data.content_ids) ? data.content_ids[0] : undefined;
+    if (productId) w.gtag("event", `mua_ngay_${slug(productId)}`, { ...ga, ...(debug ? { debug_mode: true } : {}) });
   }
   // Google Ads: chuyển đổi cho hành động chính (chỉ khi đã đặt mã + nhãn).
   const label = GADS_ID ? GADS_LABELS[event] : undefined;
