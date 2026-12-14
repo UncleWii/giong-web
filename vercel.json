@@ -395,6 +395,16 @@
       "statusCode": 301
     },
     {
+      "source": "/en/dich-vu-thue-phong-hop-khong-gian-workshop-event",
+      "destination": "/en/cua-hang/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/dich-vu-thue-phong-hop-khong-gian-workshop-event/",
+      "destination": "/en/cua-hang/",
+      "statusCode": 301
+    },
+    {
       "source": "/tai-app-bagang",
       "destination": "/",
       "statusCode": 301
