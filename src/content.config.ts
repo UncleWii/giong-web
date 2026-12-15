@@ -14,6 +14,10 @@ const kienThuc = defineCollection({
       cover: image(),
       coverAlt: z.string().default(""),
       draft: z.boolean().default(false),
+      /** Ngôn ngữ bài: vi → /kien-thuc-ca-phe/<slug>, en → /en/coffee-knowledge/<slug> (file đặt trong thư mục en/). */
+      lang: z.enum(["vi", "en"]).default("vi"),
+      /** Slug (đường dẫn cuối) của bản dịch ở ngôn ngữ kia, nếu có → gắn hreflang hai chiều. */
+      pair: z.string().optional(),
     }),
 });
 

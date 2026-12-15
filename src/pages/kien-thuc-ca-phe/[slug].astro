@@ -6,7 +6,7 @@ import ProductCards from "../../components/ProductCards.astro";
 import { getProduct } from "../../lib/products";
 
 export async function getStaticPaths() {
-  const posts = (await getCollection("kienThuc", (p) => !p.data.draft && p.data.date <= new Date())).sort(
+  const posts = (await getCollection("kienThuc", (p) => p.data.lang === "vi" && !p.data.draft && p.data.date <= new Date())).sort(
     (a, b) => b.data.date.getTime() - a.data.date.getTime()
   );
   return posts.map((post, i) => ({
@@ -17,6 +17,14 @@ export async function getStaticPaths() {
 
 const { post, prev, next } = Astro.props;
 const { Content } = await render(post);
+
+// Bản tiếng Anh (nếu có và đã tới ngày đăng) → hreflang hai chiều.
+const enPair = post.data.pair
+  ? (await getCollection("kienThuc", (p) => p.data.lang === "en" && !p.data.draft && p.data.date <= new Date())).find(
+      (p) => p.id.replace(/^en\//, "") === post.data.pair
+    )
+  : undefined;
+const alternates = enPair ? { vi: `/kien-thuc-ca-phe/${post.id}`, en: `/en/coffee-knowledge/${post.data.pair}/` } : {};
 
 // Bài "Arabica vs Robusta": gợi ý sản phẩm theo gu.
 const isRoastGuide = post.id === "su-khac-nhau-giua-arabica-va-robusta";
@@ -35,7 +43,7 @@ const jsonLd = {
 };
 ---
 
-<BaseLayout title={post.data.title} description={post.data.description} ogType="article" pageCategory="kien_thuc">
+<BaseLayout title={post.data.title} description={post.data.description} ogType="article" pageCategory="kien_thuc" alternates={alternates}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
   <article class="post container-narrow">

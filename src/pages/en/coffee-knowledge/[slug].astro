@@ -1,0 +1,168 @@
+---
+import { Image } from "astro:assets";
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import ProductCards from "../../../components/ProductCards.astro";
+import { getProduct } from "../../../lib/products";
+
+export async function getStaticPaths() {
+  const posts = (await getCollection("kienThuc", (p) => p.data.lang === "en" && !p.data.draft && p.data.date <= new Date())).sort(
+    (a, b) => b.data.date.getTime() - a.data.date.getTime()
+  );
+  return posts.map((post, i) => ({
+    params: { slug: post.id.replace(/^en\//, "") },
+    props: { post, prev: posts[i + 1], next: posts[i - 1] },
+  }));
+}
+
+const { post, prev, next } = Astro.props;
+const { Content } = await render(post);
+const slugOf = (p: { id: string }) => p.id.replace(/^en\//, "");
+
+// Bản tiếng Việt (nếu có và đã tới ngày đăng) → hreflang hai chiều.
+const viPair = post.data.pair
+  ? (await getCollection("kienThuc", (p) => p.data.lang === "vi" && !p.data.draft && p.data.date <= new Date())).find(
+      (p) => p.id === post.data.pair
+    )
+  : undefined;
+const alternates = viPair ? { vi: `/kien-thuc-ca-phe/${post.data.pair}`, en: `/en/coffee-knowledge/${slugOf(post)}/` } : {};
+const isRoastGuide = false;
+const likeBold: ReturnType<typeof getProduct>[] = [];
+const likeBright: ReturnType<typeof getProduct>[] = [];
+const fmt = new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" });
+const url = new URL(Astro.url.pathname, Astro.site).toString();
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.date.toISOString(),
+  mainEntityOfPage: url,
+  publisher: { "@type": "Organization", name: "Gióng" },
+};
+---
+
+<BaseLayout title={post.data.title} description={post.data.description} ogType="article" pageCategory="kien_thuc" lang="en" alternates={alternates}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <article class="post container-narrow">
+    <nav class="post__crumbs" aria-label="Breadcrumb">
+      <a href="/en/coffee-knowledge/">Coffee guides</a>
+    </nav>
+    <h1 class="font-heading post__title">{post.data.title}</h1>
+    <time class="post__date" datetime={post.data.date.toISOString()}>{fmt.format(post.data.date)}</time>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    {
+      isRoastGuide && (
+        <section class="pick" aria-label="Chọn cà phê theo gu">
+          <ProductCards
+            products={likeBold}
+            heading="Thích đậm"
+            note="Robusta đậm đà, thân dày, hậu vị sâu."
+          />
+          <ProductCards
+            products={likeBright}
+            heading="Thích chua thanh"
+            note="Arabica chua dịu, thơm, nhiều tầng hương trái cây."
+          />
+        </section>
+      )
+    }
+
+    <nav class="post__pager" aria-label="More articles">
+      {prev && <a class="post__prev" href={`/en/coffee-knowledge/${slugOf(prev)}/`}>← {prev.data.title}</a>}
+      {next && <a class="post__next" href={`/en/coffee-knowledge/${slugOf(next)}/`}>{next.data.title} →</a>}
+    </nav>
+  </article>
+</BaseLayout>
+
+<style>
+  .post {
+    padding-block: var(--space-lg) var(--space-xl);
+  }
+
+  .post__crumbs a {
+    font-size: var(--text-small);
+    font-weight: 700;
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+
+  .post__title {
+    font-size: var(--text-h1);
+    line-height: var(--leading-tight);
+    color: var(--color-primary);
+    margin-block: var(--space-sm) var(--space-2xs);
+  }
+
+  .post__date {
+    display: block;
+    font-size: var(--text-small);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-md);
+  }
+
+  .prose :global(p) {
+    margin-bottom: var(--space-sm);
+    font-size: var(--text-body-lg);
+  }
+
+  .prose :global(h2) {
+    font-family: var(--font-heading);
+    font-size: var(--text-h2);
+    color: var(--color-primary);
+    margin: var(--space-md) 0 var(--space-xs);
+  }
+
+  .prose :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-block: var(--space-md);
+  }
+
+  .prose :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: var(--space-sm);
+    font-size: var(--text-small);
+  }
+
+  .prose :global(th),
+  .prose :global(td) {
+    text-align: left;
+    padding: 0.7em 0.9em;
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+
+  .prose :global(th) {
+    color: var(--color-primary);
+  }
+
+  .post__pager {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    margin-top: var(--space-lg);
+    padding-top: var(--space-sm);
+    border-top: var(--border-width) solid var(--color-border);
+  }
+
+  .post__pager a {
+    font-weight: 700;
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+
+  .post__next {
+    margin-left: auto;
+    text-align: right;
+  }
+</style>

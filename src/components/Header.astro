@@ -32,7 +32,7 @@ const navItems: NavItem[] = [
     children: [
       { label: n.storyGiong, href: localize("/cau-chuyen-giong", lang) },
       { label: n.thienLy, href: "/duong-thien-ly" },
-      { label: n.knowledge, href: "/kien-thuc-ca-phe" },
+      { label: n.knowledge, href: lang === "en" ? "/en/coffee-knowledge/" : "/kien-thuc-ca-phe" },
     ],
   },
 ];
