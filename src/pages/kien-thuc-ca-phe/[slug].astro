@@ -6,7 +6,7 @@ import ProductCards from "../../components/ProductCards.astro";
 import { getProduct } from "../../lib/products";
 
 export async function getStaticPaths() {
-  const posts = (await getCollection("kienThuc", (p) => p.data.lang === "vi" && !p.data.draft && p.data.date <= new Date())).sort(
+  const posts = (await getCollection("kienThuc", (p) => p.data.lang === "vi" && !p.data.draft && p.data.date.getTime() <= Date.now() + 7 * 3600 * 1000)).sort(
     (a, b) => b.data.date.getTime() - a.data.date.getTime()
   );
   return posts.map((post, i) => ({
@@ -20,7 +20,7 @@ const { Content } = await render(post);
 
 // Bản tiếng Anh (nếu có và đã tới ngày đăng) → hreflang hai chiều.
 const enPair = post.data.pair
-  ? (await getCollection("kienThuc", (p) => p.data.lang === "en" && !p.data.draft && p.data.date <= new Date())).find(
+  ? (await getCollection("kienThuc", (p) => p.data.lang === "en" && !p.data.draft && p.data.date.getTime() <= Date.now() + 7 * 3600 * 1000)).find(
       (p) => p.id.replace(/^en\//, "") === post.data.pair
     )
   : undefined;
