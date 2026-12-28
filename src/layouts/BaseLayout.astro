@@ -29,7 +29,11 @@ const altEntries = Object.entries(alternates) as [Lang, string][];
 const hasAlternates = altEntries.length > 1;
 const siteName = "Gióng";
 const fullTitle = brandedTitle || title === siteName ? title : `${title} · ${siteName}`;
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+// Một URL chuẩn cho mỗi trang: luôn có dấu "/" ở cuối (giống sitemap), để Google không tách
+// /trang và /trang/ thành hai trang. Tệp có đuôi (.pdf…) giữ nguyên.
+const rawPath = Astro.url.pathname;
+const canonicalPath = rawPath.endsWith("/") || /\.[a-z0-9]+$/i.test(rawPath) ? rawPath : `${rawPath}/`;
+const canonicalURL = new URL(canonicalPath, Astro.site);
 const ogImageURL = new URL(image, Astro.site);
 ---
 
